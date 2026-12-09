@@ -1,0 +1,62 @@
+{
+  "sensors": {
+    "expected": [
+      "376",
+      "376",
+      "11936785",
+      "12384170"
+    ],
+    "upstream_scratch": {
+      "implementation": "@scratch/scratch-vm@15.3.0 node distribution",
+      "stage": "Stage",
+      "output": [
+        376,
+        376,
+        11936785,
+        12384170
+      ]
+    },
+    "integrated_candidate": [
+      "376",
+      "376",
+      "11936785",
+      "12384170"
+    ],
+    "xyo_hotspot": [
+      "376",
+      "376",
+      "11936785",
+      "12384170"
+    ]
+  },
+  "staggered": {
+    "expected": [
+      "376",
+      "376",
+      "12309132",
+      "10076605"
+    ],
+    "upstream_scratch": {
+      "implementation": "@scratch/scratch-vm@15.3.0 node distribution",
+      "stage": "Stage",
+      "output": [
+        376,
+        376,
+        12309132,
+        10076605
+      ]
+    },
+    "integrated_candidate": [
+      "376",
+      "376",
+      "12309132",
+      "10076605"
+    ],
+    "xyo_hotspot": [
+      "376",
+      "376",
+      "12309132",
+      "10076605"
+    ]
+  }
+}

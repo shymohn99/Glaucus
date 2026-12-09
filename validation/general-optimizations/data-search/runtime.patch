@@ -1,0 +1,24 @@
+diff --git a/glaucus.cjs b/glaucus.cjs
+index 30c36b7..fc14d2c 100644
+--- a/glaucus.cjs
++++ b/glaucus.cjs
+@@ -90,7 +90,8 @@ function primitives() {
+     const indices = new WeakMap();
+     const clearIndex = list => indices.delete(list);
+     function numericKey(v) {
+-        return typeof v === 'string' && v.trim() === '' ? NaN : Number(v);
++        const value = Number(v);
++        return value === 0 && typeof v === 'string' && v.trim() === '' ? NaN : value;
+     }
+     function find(list, key) {
+         if (list.length < 32) {
+@@ -113,6 +114,9 @@ function primitives() {
+             info.length=list.length;
+         }
+         const num=numericKey(key), byNumber=Number.isNaN(num)?0:(info.numbers.get(num)??0);
++        // A finite numeric scalar has no additional case-insensitive text
++        // matches. Booleans, whitespace and nonfinite values still need both.
++        if (Number.isFinite(num) && (typeof key === 'number' || typeof key === 'string')) return byNumber;
+         const byText=info.text.get(String(key).toLowerCase())??0;
+         if(byText && !cmp(list[byText-1],key)) return byNumber ? Math.min(byText,byNumber) : byText;
+         return byNumber;

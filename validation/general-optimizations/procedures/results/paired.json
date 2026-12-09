@@ -1,0 +1,718 @@
+{
+  "config": {
+    "started_utc": "2026-12-09T08:29:40.770011+00:00",
+    "node": "v24.22.3",
+    "kernel": "6.18.64",
+    "cpu": 4,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "cli_sha256": {
+      "base": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+      "candidate": "314bdbd8a80077d4f1d95e221888fed2e345ff059fdf7f76f0ef89f5281c398c",
+      "xyo": "aab4db0e7323b5dc430444ba09e67b51e64c858fbf4b31400e102c00fca26dd6"
+    },
+    "runtime_file_sha256": {
+      "base": {
+        "glaucus.cjs": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+        "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+        "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+        "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+        "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+        "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+      },
+      "candidate": {
+        "glaucus.cjs": "314bdbd8a80077d4f1d95e221888fed2e345ff059fdf7f76f0ef89f5281c398c",
+        "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+        "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+        "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+        "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+        "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+      }
+    },
+    "pairs": 6,
+    "fps": 30,
+    "xyo_modes": [
+      "hotspot",
+      "default"
+    ],
+    "method": "For every application and opponent, alternate candidate-first and opponent-first fresh-process pairs. Measure startup, loading, compilation, execution, complete output and exit. Every result must equal the independently computed Python output before accepting its timing."
+  },
+  "cases": {
+    "sensors": {
+      "count": 1000000,
+      "expected": [
+        "672888",
+        "390392",
+        "609608",
+        "1059",
+        "3163",
+        "1208",
+        "3380",
+        "1236",
+        "3219",
+        "1143",
+        "3194",
+        "1186",
+        "3305",
+        "3523",
+        "1321",
+        "3503",
+        "1369",
+        "3362",
+        "1296",
+        "3357"
+      ],
+      "sha256": "c5861e684c6bc5c5b26ffe3d2e6c8d20234e21c0b2772ed1954437d36b614a60",
+      "comparisons": {
+        "base": {
+          "pairs": [
+            {
+              "order": [
+                "candidate",
+                "base"
+              ],
+              "utc": "2026-12-09T08:29:41.121234+00:00",
+              "wall_ms": {
+                "candidate": 130.181721,
+                "base": 212.4477
+              },
+              "output_sha256": {
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "base": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "base",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:43.123447+00:00",
+              "wall_ms": {
+                "base": 298.208378,
+                "candidate": 117.072709
+              },
+              "output_sha256": {
+                "base": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "base"
+              ],
+              "utc": "2026-12-09T08:29:44.868421+00:00",
+              "wall_ms": {
+                "candidate": 112.847584,
+                "base": 209.924013
+              },
+              "output_sha256": {
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "base": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "base",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:46.518514+00:00",
+              "wall_ms": {
+                "base": 216.590005,
+                "candidate": 125.298181
+              },
+              "output_sha256": {
+                "base": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "base"
+              ],
+              "utc": "2026-12-09T08:29:48.279157+00:00",
+              "wall_ms": {
+                "candidate": 108.159427,
+                "base": 195.492455
+              },
+              "output_sha256": {
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "base": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "base",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:49.849662+00:00",
+              "wall_ms": {
+                "base": 248.064954,
+                "candidate": 137.386638
+              },
+              "output_sha256": {
+                "base": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            }
+          ],
+          "median_ms": {
+            "base": 214.51885249999998,
+            "candidate": 121.185445
+          },
+          "candidate_speedup": 1.770170109950085,
+          "candidate_wins": 6
+        },
+        "xyo_hotspot": {
+          "pairs": [
+            {
+              "order": [
+                "xyo_hotspot",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:41.464806+00:00",
+              "wall_ms": {
+                "xyo_hotspot": 314.287784,
+                "candidate": 168.847625
+              },
+              "output_sha256": {
+                "xyo_hotspot": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_hotspot"
+              ],
+              "utc": "2026-12-09T08:29:43.539644+00:00",
+              "wall_ms": {
+                "candidate": 105.036845,
+                "xyo_hotspot": 149.97129
+              },
+              "output_sha256": {
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "xyo_hotspot": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_hotspot",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:45.191994+00:00",
+              "wall_ms": {
+                "xyo_hotspot": 133.955285,
+                "candidate": 106.597094
+              },
+              "output_sha256": {
+                "xyo_hotspot": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_hotspot"
+              ],
+              "utc": "2026-12-09T08:29:46.861982+00:00",
+              "wall_ms": {
+                "candidate": 107.450725,
+                "xyo_hotspot": 131.435844
+              },
+              "output_sha256": {
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "xyo_hotspot": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_hotspot",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:48.583881+00:00",
+              "wall_ms": {
+                "xyo_hotspot": 132.249595,
+                "candidate": 110.273765
+              },
+              "output_sha256": {
+                "xyo_hotspot": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_hotspot"
+              ],
+              "utc": "2026-12-09T08:29:50.236341+00:00",
+              "wall_ms": {
+                "candidate": 112.334175,
+                "xyo_hotspot": 141.339648
+              },
+              "output_sha256": {
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "xyo_hotspot": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            }
+          ],
+          "median_ms": {
+            "candidate": 108.862245,
+            "xyo_hotspot": 137.6474665
+          },
+          "candidate_speedup": 1.2644187753063516,
+          "candidate_wins": 6
+        },
+        "xyo_default": {
+          "pairs": [
+            {
+              "order": [
+                "candidate",
+                "xyo_default"
+              ],
+              "utc": "2026-12-09T08:29:41.948625+00:00",
+              "wall_ms": {
+                "candidate": 138.517902,
+                "xyo_default": 216.517696
+              },
+              "output_sha256": {
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "xyo_default": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_default",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:43.795577+00:00",
+              "wall_ms": {
+                "xyo_default": 201.082779,
+                "candidate": 104.013927
+              },
+              "output_sha256": {
+                "xyo_default": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_default"
+              ],
+              "utc": "2026-12-09T08:29:45.433425+00:00",
+              "wall_ms": {
+                "candidate": 101.061231,
+                "xyo_default": 180.765729
+              },
+              "output_sha256": {
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "xyo_default": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_default",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:47.101979+00:00",
+              "wall_ms": {
+                "xyo_default": 194.128811,
+                "candidate": 122.182809
+              },
+              "output_sha256": {
+                "xyo_default": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_default"
+              ],
+              "utc": "2026-12-09T08:29:48.827477+00:00",
+              "wall_ms": {
+                "candidate": 106.337482,
+                "xyo_default": 181.794314
+              },
+              "output_sha256": {
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "xyo_default": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_default",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:50.491236+00:00",
+              "wall_ms": {
+                "xyo_default": 189.972048,
+                "candidate": 123.607497
+              },
+              "output_sha256": {
+                "xyo_default": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2",
+                "candidate": "8c500d4cb387069a75b6e94278ddb21d610b2fa494fc357f903ecc8b950193f2"
+              },
+              "all_outputs_match_reference": true
+            }
+          ],
+          "median_ms": {
+            "xyo_default": 192.0504295,
+            "candidate": 114.2601455
+          },
+          "candidate_speedup": 1.680817302127451,
+          "candidate_wins": 6
+        }
+      }
+    },
+    "ledger": {
+      "count": 1000000,
+      "expected": [
+        "992632072",
+        "320553",
+        "1000000"
+      ],
+      "sha256": "8d47a3db5fae9094deac68002eb215324c0444a2d31541312d05b11c73d694dc",
+      "comparisons": {
+        "base": {
+          "pairs": [
+            {
+              "order": [
+                "base",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:42.304462+00:00",
+              "wall_ms": {
+                "base": 216.762236,
+                "candidate": 100.877454
+              },
+              "output_sha256": {
+                "base": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "base"
+              ],
+              "utc": "2026-12-09T08:29:44.101434+00:00",
+              "wall_ms": {
+                "candidate": 97.65566,
+                "base": 200.214597
+              },
+              "output_sha256": {
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "base": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "base",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:45.716101+00:00",
+              "wall_ms": {
+                "base": 197.278035,
+                "candidate": 106.213013
+              },
+              "output_sha256": {
+                "base": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "base"
+              ],
+              "utc": "2026-12-09T08:29:47.419671+00:00",
+              "wall_ms": {
+                "candidate": 130.568833,
+                "base": 257.249033
+              },
+              "output_sha256": {
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "base": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "base",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:49.116597+00:00",
+              "wall_ms": {
+                "base": 190.290716,
+                "candidate": 100.969573
+              },
+              "output_sha256": {
+                "base": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "base"
+              ],
+              "utc": "2026-12-09T08:29:50.806660+00:00",
+              "wall_ms": {
+                "candidate": 124.838879,
+                "base": 239.586314
+              },
+              "output_sha256": {
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "base": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            }
+          ],
+          "median_ms": {
+            "candidate": 103.59129300000001,
+            "base": 208.4884165
+          },
+          "candidate_speedup": 2.012605600935978,
+          "candidate_wins": 6
+        },
+        "xyo_hotspot": {
+          "pairs": [
+            {
+              "order": [
+                "candidate",
+                "xyo_hotspot"
+              ],
+              "utc": "2026-12-09T08:29:42.622920+00:00",
+              "wall_ms": {
+                "candidate": 105.211959,
+                "xyo_hotspot": 115.126877
+              },
+              "output_sha256": {
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "xyo_hotspot": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_hotspot",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:44.400251+00:00",
+              "wall_ms": {
+                "xyo_hotspot": 118.962768,
+                "candidate": 99.344534
+              },
+              "output_sha256": {
+                "xyo_hotspot": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_hotspot"
+              ],
+              "utc": "2026-12-09T08:29:46.020489+00:00",
+              "wall_ms": {
+                "candidate": 130.242345,
+                "xyo_hotspot": 123.254249
+              },
+              "output_sha256": {
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "xyo_hotspot": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_hotspot",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:47.808790+00:00",
+              "wall_ms": {
+                "xyo_hotspot": 120.910775,
+                "candidate": 109.245139
+              },
+              "output_sha256": {
+                "xyo_hotspot": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_hotspot"
+              ],
+              "utc": "2026-12-09T08:29:49.408852+00:00",
+              "wall_ms": {
+                "candidate": 96.572562,
+                "xyo_hotspot": 114.826497
+              },
+              "output_sha256": {
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "xyo_hotspot": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_hotspot",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:51.172614+00:00",
+              "wall_ms": {
+                "xyo_hotspot": 119.481166,
+                "candidate": 113.959913
+              },
+              "output_sha256": {
+                "xyo_hotspot": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            }
+          ],
+          "median_ms": {
+            "xyo_hotspot": 119.221967,
+            "candidate": 107.22854899999999
+          },
+          "candidate_speedup": 1.1118491121240484,
+          "candidate_wins": 5
+        },
+        "xyo_default": {
+          "pairs": [
+            {
+              "order": [
+                "xyo_default",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:42.844073+00:00",
+              "wall_ms": {
+                "xyo_default": 127.365247,
+                "candidate": 151.106227
+              },
+              "output_sha256": {
+                "xyo_default": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_default"
+              ],
+              "utc": "2026-12-09T08:29:44.619535+00:00",
+              "wall_ms": {
+                "candidate": 110.68637,
+                "xyo_default": 137.335938
+              },
+              "output_sha256": {
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "xyo_default": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_default",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:46.275028+00:00",
+              "wall_ms": {
+                "xyo_default": 132.760128,
+                "candidate": 109.781271
+              },
+              "output_sha256": {
+                "xyo_default": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_default"
+              ],
+              "utc": "2026-12-09T08:29:48.039890+00:00",
+              "wall_ms": {
+                "candidate": 104.454964,
+                "xyo_default": 133.900192
+              },
+              "output_sha256": {
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "xyo_default": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "xyo_default",
+                "candidate"
+              ],
+              "utc": "2026-12-09T08:29:49.621300+00:00",
+              "wall_ms": {
+                "xyo_default": 128.150775,
+                "candidate": 99.100781
+              },
+              "output_sha256": {
+                "xyo_default": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            },
+            {
+              "order": [
+                "candidate",
+                "xyo_default"
+              ],
+              "utc": "2026-12-09T08:29:51.407427+00:00",
+              "wall_ms": {
+                "candidate": 101.016586,
+                "xyo_default": 139.149194
+              },
+              "output_sha256": {
+                "candidate": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d",
+                "xyo_default": "836f1398332c488d8fe8f9409ea56a78f3a6ba06ae5b8127df40de817fb0df9d"
+              },
+              "all_outputs_match_reference": true
+            }
+          ],
+          "median_ms": {
+            "candidate": 107.11811750000001,
+            "xyo_default": 133.33016
+          },
+          "candidate_speedup": 1.2447022325611725,
+          "candidate_wins": 5
+        }
+      }
+    }
+  },
+  "finished_utc": "2026-12-09T08:29:51.648949+00:00",
+  "source_hashes_unchanged": true
+}

@@ -1,0 +1,72 @@
+{
+  "sensors": {
+    "raw": [
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 513.1132320002507,
+        "candidate": 441.9830520000687
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 460.69372900092276,
+        "baseline": 519.5904820011492
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 510.5711500000325,
+        "candidate": 450.48965900059557
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 492.4566750014492,
+        "baseline": 575.3767500009417
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 465.48340099980123,
+        "candidate": 481.8602670002292
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 432.57663899930776,
+        "baseline": 528.0726520013559
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 529.3446480009152,
+        "candidate": 439.47869899966463
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 462.00259599936544,
+        "baseline": 544.5910969992838
+      }
+    ],
+    "baseline": 523.8315670012526,
+    "candidate": 455.59169400075916
+  }
+}

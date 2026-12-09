@@ -1,0 +1,134 @@
+{
+  "sensors": [
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "wall_ms": 1520.3848849996575,
+        "cpu_ms": 1209.5949999999993,
+        "output_matches": true
+      },
+      "candidate": {
+        "wall_ms": 1408.9674999995623,
+        "cpu_ms": 1112.2510000000007,
+        "output_matches": true
+      }
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "wall_ms": 1414.2035170007148,
+        "cpu_ms": 1099.8449999999998,
+        "output_matches": true
+      },
+      "baseline": {
+        "wall_ms": 1584.830644998874,
+        "cpu_ms": 1258.0810000000001,
+        "output_matches": true
+      }
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "wall_ms": 1570.7801730004576,
+        "cpu_ms": 1233.9849999999997,
+        "output_matches": true
+      },
+      "candidate": {
+        "wall_ms": 1490.540308999698,
+        "cpu_ms": 1180.7109999999996,
+        "output_matches": true
+      }
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "wall_ms": 1431.7634910003108,
+        "cpu_ms": 1118.9199999999996,
+        "output_matches": true
+      },
+      "baseline": {
+        "wall_ms": 1572.6897789991199,
+        "cpu_ms": 1225.8730000000019,
+        "output_matches": true
+      }
+    }
+  ],
+  "staggered": [
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "wall_ms": 1106.85849499896,
+        "cpu_ms": 888.3319999999993,
+        "output_matches": true
+      },
+      "baseline": {
+        "wall_ms": 1275.9652880013164,
+        "cpu_ms": 1012.4100000000004,
+        "output_matches": true
+      }
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "wall_ms": 1364.1787430005934,
+        "cpu_ms": 1081.0259999999994,
+        "output_matches": true
+      },
+      "candidate": {
+        "wall_ms": 1143.296463000297,
+        "cpu_ms": 899.839000000001,
+        "output_matches": true
+      }
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "wall_ms": 1234.0639110007032,
+        "cpu_ms": 972.5819999999993,
+        "output_matches": true
+      },
+      "baseline": {
+        "wall_ms": 1249.3296129996452,
+        "cpu_ms": 986.7300000000007,
+        "output_matches": true
+      }
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "wall_ms": 1266.3561209992622,
+        "cpu_ms": 1001.1029999999985,
+        "output_matches": true
+      },
+      "candidate": {
+        "wall_ms": 1151.9515519994457,
+        "cpu_ms": 918.7430000000011,
+        "output_matches": true
+      }
+    }
+  ]
+}

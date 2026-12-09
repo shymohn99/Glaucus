@@ -1,0 +1,85 @@
+{
+  "sources_sha256": {
+    "baseline": {
+      "glaucus.cjs": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+      "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+      "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+      "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+      "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+      "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+    },
+    "candidate": {
+      "glaucus.cjs": "314bdbd8a80077d4f1d95e221888fed2e345ff059fdf7f76f0ef89f5281c398c",
+      "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+      "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+      "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+      "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+      "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+    },
+    "xyo_hotspot": {
+      "executable": "aab4db0e7323b5dc430444ba09e67b51e64c858fbf4b31400e102c00fca26dd6"
+    }
+  },
+  "cpu": 3,
+  "fps": 30,
+  "cases": {
+    "sensors": {
+      "project_sha256": "3001ff603125674735bbbd19cc2c4f80afe5aa7636241e6ab9a01bca76a9ef0c",
+      "expected_output": [
+        "320000",
+        "320000",
+        "10477971802",
+        "112375590139"
+      ]
+    },
+    "staggered": {
+      "project_sha256": "3c3900776b7b3f287a2c3b90a30ebdf5e8adab055c289763501c01c58bc7c562",
+      "expected_output": [
+        "320000",
+        "320000",
+        "10483959683",
+        "79758283815"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "case": "sensors",
+      "engine": "xyo_hotspot",
+      "order": [
+        "xyo_hotspot",
+        "baseline",
+        "candidate"
+      ],
+      "wall_ms": 73423.62085000059,
+      "cpu_ms": 64753.179000000004,
+      "output": [
+        "320000",
+        "320000",
+        "10477971802",
+        "112375590139"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 1,
+      "case": "staggered",
+      "engine": "xyo_hotspot",
+      "order": [
+        "candidate",
+        "xyo_hotspot",
+        "baseline"
+      ],
+      "wall_ms": 55610.23647299953,
+      "cpu_ms": 48914.9,
+      "output": [
+        "320000",
+        "320000",
+        "10483959683",
+        "79758283815"
+      ],
+      "output_matches": true
+    }
+  ]
+}

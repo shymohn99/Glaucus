@@ -1,0 +1,41 @@
+{
+  "generated_utc": "2026-12-09T08:26:18.984878+00:00",
+  "cases": {
+    "numeric-directory": {
+      "sha256": "703c2c5b9d60d298d348b6da7bd9cf423ca59767f9a9d0124c3a73ab97d2915e",
+      "expected": [
+        "142141",
+        "6667693927",
+        "22220"
+      ],
+      "arguments": [
+        4000000,
+        false
+      ]
+    },
+    "growing-numeric-strings": {
+      "sha256": "f207c0370e9658226a5966bb4cfd4c8bf988fce4dd3d3b3de1621c5806e74452",
+      "expected": [
+        "561055",
+        "1017477057",
+        "26827",
+        "2080"
+      ],
+      "arguments": [
+        2048
+      ]
+    },
+    "text-directory": {
+      "sha256": "4be43477ea4e2eaab30e112ad3546c978974a1533669b76c5540a5a3227fb8c5",
+      "expected": [
+        "142141",
+        "6667693927",
+        "22220"
+      ],
+      "arguments": [
+        4000000,
+        true
+      ]
+    }
+  }
+}

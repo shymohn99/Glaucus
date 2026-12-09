@@ -1,0 +1,547 @@
+{
+  "started_utc": "2026-12-09T08:34:36.465880+00:00",
+  "complete": true,
+  "cpu": 3,
+  "pairs": 4,
+  "fps": 30,
+  "node": "v24.22.3",
+  "timing": "Fresh process launch through exit, plus child user and system CPU time",
+  "sources_sha256": {
+    "baseline": {
+      "glaucus.cjs": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+      "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+      "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+      "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+      "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+      "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+    },
+    "candidate": {
+      "glaucus.cjs": "314bdbd8a80077d4f1d95e221888fed2e345ff059fdf7f76f0ef89f5281c398c",
+      "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+      "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+      "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+      "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+      "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+    },
+    "xyo_hotspot": {
+      "executable": "aab4db0e7323b5dc430444ba09e67b51e64c858fbf4b31400e102c00fca26dd6"
+    }
+  },
+  "cases": {
+    "sensors": {
+      "project_sha256": "5e825f9acd058526c72a056027359b88dc4a38c1f60a4c4d9e5692a232a4afc7",
+      "expected_output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ]
+    },
+    "staggered": {
+      "project_sha256": "83717632d050b0da53c0ba9f2a99347c15a74b019affbcd94b52e2d273dd2662",
+      "expected_output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "case": "sensors",
+      "engine": "xyo_hotspot",
+      "order": [
+        "xyo_hotspot",
+        "baseline",
+        "candidate"
+      ],
+      "wall_ms": 3955.1446289988235,
+      "cpu_ms": 3448.527,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 1,
+      "case": "sensors",
+      "engine": "baseline",
+      "order": [
+        "xyo_hotspot",
+        "baseline",
+        "candidate"
+      ],
+      "wall_ms": 273.2756999994308,
+      "cpu_ms": 230.53300000000027,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 1,
+      "case": "sensors",
+      "engine": "candidate",
+      "order": [
+        "xyo_hotspot",
+        "baseline",
+        "candidate"
+      ],
+      "wall_ms": 234.0841580007691,
+      "cpu_ms": 211.79600000000008,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 1,
+      "case": "staggered",
+      "engine": "candidate",
+      "order": [
+        "candidate",
+        "xyo_hotspot",
+        "baseline"
+      ],
+      "wall_ms": 195.68042399987462,
+      "cpu_ms": 178.73599999999993,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 1,
+      "case": "staggered",
+      "engine": "xyo_hotspot",
+      "order": [
+        "candidate",
+        "xyo_hotspot",
+        "baseline"
+      ],
+      "wall_ms": 2677.4102599993057,
+      "cpu_ms": 2334.585,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 1,
+      "case": "staggered",
+      "engine": "baseline",
+      "order": [
+        "candidate",
+        "xyo_hotspot",
+        "baseline"
+      ],
+      "wall_ms": 289.9770250005531,
+      "cpu_ms": 266.035,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 2,
+      "case": "sensors",
+      "engine": "candidate",
+      "order": [
+        "candidate",
+        "xyo_hotspot",
+        "baseline"
+      ],
+      "wall_ms": 246.72606399872166,
+      "cpu_ms": 226.75200000000015,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 2,
+      "case": "sensors",
+      "engine": "xyo_hotspot",
+      "order": [
+        "candidate",
+        "xyo_hotspot",
+        "baseline"
+      ],
+      "wall_ms": 3265.371651999885,
+      "cpu_ms": 2856.109,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 2,
+      "case": "sensors",
+      "engine": "baseline",
+      "order": [
+        "candidate",
+        "xyo_hotspot",
+        "baseline"
+      ],
+      "wall_ms": 221.61961500023608,
+      "cpu_ms": 190.53999999999942,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 2,
+      "case": "staggered",
+      "engine": "baseline",
+      "order": [
+        "baseline",
+        "candidate",
+        "xyo_hotspot"
+      ],
+      "wall_ms": 218.41809400029888,
+      "cpu_ms": 193.67699999999982,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 2,
+      "case": "staggered",
+      "engine": "candidate",
+      "order": [
+        "baseline",
+        "candidate",
+        "xyo_hotspot"
+      ],
+      "wall_ms": 259.1869340012636,
+      "cpu_ms": 239.75900000000033,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 2,
+      "case": "staggered",
+      "engine": "xyo_hotspot",
+      "order": [
+        "baseline",
+        "candidate",
+        "xyo_hotspot"
+      ],
+      "wall_ms": 2941.705193999951,
+      "cpu_ms": 2586.6680000000006,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 3,
+      "case": "sensors",
+      "engine": "baseline",
+      "order": [
+        "baseline",
+        "candidate",
+        "xyo_hotspot"
+      ],
+      "wall_ms": 232.95081299875164,
+      "cpu_ms": 204.3480000000003,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 3,
+      "case": "sensors",
+      "engine": "candidate",
+      "order": [
+        "baseline",
+        "candidate",
+        "xyo_hotspot"
+      ],
+      "wall_ms": 298.5287410010642,
+      "cpu_ms": 259.9489999999999,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 3,
+      "case": "sensors",
+      "engine": "xyo_hotspot",
+      "order": [
+        "baseline",
+        "candidate",
+        "xyo_hotspot"
+      ],
+      "wall_ms": 3539.5045900004334,
+      "cpu_ms": 3142.0989999999993,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 3,
+      "case": "staggered",
+      "engine": "xyo_hotspot",
+      "order": [
+        "xyo_hotspot",
+        "candidate",
+        "baseline"
+      ],
+      "wall_ms": 2501.3951519995317,
+      "cpu_ms": 2170.559000000001,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 3,
+      "case": "staggered",
+      "engine": "candidate",
+      "order": [
+        "xyo_hotspot",
+        "candidate",
+        "baseline"
+      ],
+      "wall_ms": 197.83019600072294,
+      "cpu_ms": 178.09600000000003,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 3,
+      "case": "staggered",
+      "engine": "baseline",
+      "order": [
+        "xyo_hotspot",
+        "candidate",
+        "baseline"
+      ],
+      "wall_ms": 197.7892390004854,
+      "cpu_ms": 180.79499999999882,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 4,
+      "case": "sensors",
+      "engine": "xyo_hotspot",
+      "order": [
+        "xyo_hotspot",
+        "candidate",
+        "baseline"
+      ],
+      "wall_ms": 3483.9750649989583,
+      "cpu_ms": 3101.522999999999,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 4,
+      "case": "sensors",
+      "engine": "candidate",
+      "order": [
+        "xyo_hotspot",
+        "candidate",
+        "baseline"
+      ],
+      "wall_ms": 234.07309899994289,
+      "cpu_ms": 206.96999999999954,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 4,
+      "case": "sensors",
+      "engine": "baseline",
+      "order": [
+        "xyo_hotspot",
+        "candidate",
+        "baseline"
+      ],
+      "wall_ms": 224.78378099913243,
+      "cpu_ms": 190.05800000000096,
+      "output": [
+        "20000",
+        "20000",
+        "655062883",
+        "1552170878"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 4,
+      "case": "staggered",
+      "engine": "baseline",
+      "order": [
+        "baseline",
+        "xyo_hotspot",
+        "candidate"
+      ],
+      "wall_ms": 262.2713450000447,
+      "cpu_ms": 236.57199999999955,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 4,
+      "case": "staggered",
+      "engine": "xyo_hotspot",
+      "order": [
+        "baseline",
+        "xyo_hotspot",
+        "candidate"
+      ],
+      "wall_ms": 2647.219733999009,
+      "cpu_ms": 2320.4020000000014,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    },
+    {
+      "pair": 4,
+      "case": "staggered",
+      "engine": "candidate",
+      "order": [
+        "baseline",
+        "xyo_hotspot",
+        "candidate"
+      ],
+      "wall_ms": 217.91329300140205,
+      "cpu_ms": 192.90199999999845,
+      "output": [
+        "20000",
+        "20000",
+        "654992399",
+        "1101222948"
+      ],
+      "output_matches": true
+    }
+  ],
+  "summary": {
+    "sensors": {
+      "median_ms": {
+        "wall_ms": {
+          "baseline": 228.86729699894204,
+          "candidate": 240.40511099974538,
+          "xyo_hotspot": 3511.739827499696
+        },
+        "cpu_ms": {
+          "baseline": 197.44399999999985,
+          "candidate": 219.27400000000011,
+          "xyo_hotspot": 3121.810999999999
+        }
+      },
+      "candidate_faster_than_baseline_pairs": {
+        "wall_ms": 1,
+        "cpu_ms": 1
+      }
+    },
+    "staggered": {
+      "median_ms": {
+        "wall_ms": {
+          "baseline": 240.34471950017178,
+          "candidate": 207.8717445010625,
+          "xyo_hotspot": 2662.3149969991573
+        },
+        "cpu_ms": {
+          "baseline": 215.12449999999967,
+          "candidate": 185.8189999999992,
+          "xyo_hotspot": 2327.4935000000005
+        }
+      },
+      "candidate_faster_than_baseline_pairs": {
+        "wall_ms": 2,
+        "cpu_ms": 3
+      }
+    }
+  },
+  "finished_utc": "2026-12-09T08:35:05.308113+00:00"
+}

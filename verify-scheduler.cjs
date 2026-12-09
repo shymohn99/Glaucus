@@ -106,6 +106,34 @@ async function liveBroadcastChannels() {
         sendInput([1,[11,'PULSE','pulse']]),stage.emit(v('hits')));
     assert.deepEqual(await collect(f),['2','3','5']);
 }
+async function listenerRetirementOrder() {
+    const f=fixture(),{n,v,text,ref}=f;
+    const stage=f.target('stage',true,{serial:0,retire:-1});
+    for(const name of ['A','B']) {
+        const actor=f.target(name,false,{id:0});
+        actor.chain(actor.block('control_start_as_clone'),actor.add('serial',n(1)),actor.set('id',v('serial')));
+        for(const suffix of ['a','b']) {
+            const label=ref(actor.block('operator_join',{STRING1:text(name+suffix),STRING2:v('id')}));
+            const conditional=actor.block('control_if',{
+                CONDITION:actor.equal(v('id'),v('retire')),
+                SUBSTACK:ref(actor.block('control_delete_this_clone'))
+            });
+            actor.chain(actor.receive('record'),conditional,actor.emit(label));
+        }
+    }
+    stage.chain(stage.flag(),stage.repeat(2,stage.clone('A'),stage.clone('B')),stage.send('record',true),
+        stage.set('retire',n(2)),stage.send('record',true),stage.set('retire',n(4)),stage.send('record',true),
+        stage.clone('B'),stage.set('retire',n(1)),stage.send('record',true));
+    const rows=actors=>actors.flatMap(([name,id])=>[name+'a'+id,name+'b'+id]);
+    // A deleted clone's second hat is already queued. It must be cancelled, and
+    // pooled replacements join after surviving actors from both sprite types.
+    assert.deepEqual(await collect(f),[
+        ...rows([['A',0],['B',0],['A',1],['B',2],['A',3],['B',4]]),
+        ...rows([['A',0],['B',0],['A',1],['A',3],['B',4]]),
+        ...rows([['A',0],['B',0],['A',1],['A',3]]),
+        ...rows([['A',0],['B',0],['A',3],['B',5]])
+    ]);
+}
 async function framePacing() {
     const f=fixture(),{n,v,ref}=f;
     const stage=f.target('stage',true,{x:0});
@@ -125,6 +153,7 @@ async function framePacing() {
         await tailBroadcast();
         await framePacing();
         await liveBroadcastChannels();
+        await listenerRetirementOrder();
     }
-    console.log('Seven scheduler projects matched all 22 expected outputs in each of two configurations.');
+    console.log('Eight scheduler projects matched all 60 expected outputs in each of two configurations.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

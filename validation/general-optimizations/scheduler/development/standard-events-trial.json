@@ -1,0 +1,282 @@
+{
+  "single": {
+    "raw": [
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 203.17787300155032,
+        "candidate": 206.55771699966863
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 217.0238660000905,
+        "baseline": 209.43277700098406
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 218.80455700011225,
+        "candidate": 223.1248530006269
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 216.85120099937194,
+        "baseline": 251.40109499989194
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 214.47949200046423,
+        "candidate": 237.19968700061145
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 221.27229400030046,
+        "baseline": 221.07744999993884
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 208.13132200055406,
+        "candidate": 207.5794880001922
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 209.67261400073767,
+        "baseline": 210.2139630005695
+      }
+    ],
+    "baseline": 212.34672750051686,
+    "candidate": 216.93753349973122
+  },
+  "dynamic": {
+    "raw": [
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 249.142598000617,
+        "baseline": 273.0184829997597
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 304.81288800001494,
+        "candidate": 258.6196070005826
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 248.94652500006487,
+        "baseline": 248.10967099983827
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 269.5402709996415,
+        "candidate": 254.58830799834686
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 245.99098700127797,
+        "baseline": 258.1214249985351
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 303.55901999973867,
+        "candidate": 267.06533300057345
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 293.6301490008191,
+        "baseline": 298.7082409999857
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 258.2901910009241,
+        "candidate": 283.50222500012023
+      }
+    ],
+    "baseline": 271.2793769997006,
+    "candidate": 256.60395749946474
+  },
+  "multi": {
+    "raw": [
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 289.2522160000226,
+        "candidate": 257.4138630006928
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 277.4294419996295,
+        "baseline": 293.2879859999957
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 299.1441419999319,
+        "candidate": 277.5331639986689
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 263.3825730008539,
+        "baseline": 294.9096850006754
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 261.4624649995676,
+        "candidate": 270.51942800062534
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 277.563650999582,
+        "baseline": 277.7847510005813
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 300.190282998301,
+        "candidate": 278.6182159998134
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 269.9982340000133,
+        "baseline": 288.41694200127677
+      }
+    ],
+    "baseline": 291.27010100000916,
+    "candidate": 273.9744350001274
+  },
+  "burst": {
+    "raw": [
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 376.6327650009771,
+        "baseline": 316.1195160009811
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 352.3596879986144,
+        "candidate": 383.30607600073563
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 331.0307970004942,
+        "baseline": 294.47802100003173
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 354.3422479997389,
+        "candidate": 337.30181500141043
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 305.4328070011252,
+        "baseline": 269.73141099915665
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 340.2709040001355,
+        "candidate": 302.1351460010919
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 293.7578620003478,
+        "baseline": 327.3827339999116
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 281.97229000033985,
+        "candidate": 281.241274000422
+      }
+    ],
+    "baseline": 321.75112500044634,
+    "candidate": 318.2318020008097
+  }
+}

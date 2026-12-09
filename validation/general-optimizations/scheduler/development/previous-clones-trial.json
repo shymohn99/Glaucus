@@ -1,0 +1,142 @@
+{
+  "independent": {
+    "raw": [
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 490.7190689991694,
+        "candidate": 546.5613130018028
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 503.2442160008941,
+        "baseline": 464.4414489994233
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 512.9657100005716,
+        "candidate": 633.864198000083
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 509.45984099962516,
+        "baseline": 593.0882100001327
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 557.8338329996768,
+        "candidate": 508.3942950004712
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 514.8198400002002,
+        "baseline": 533.1529569994018
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 537.2718580001674,
+        "candidate": 483.48424899995734
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 455.68374100002984,
+        "baseline": 473.73613299896533
+      }
+    ],
+    "baseline": 523.0593334999867,
+    "candidate": 508.92706800004817
+  },
+  "phases": {
+    "raw": [
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 424.7748359994148,
+        "baseline": 459.60699999886856
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 452.73014799931843,
+        "candidate": 453.19516000017757
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 449.50875299946347,
+        "baseline": 436.2501109990262
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 455.15352899928985,
+        "candidate": 415.6493539994699
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 420.65734599964344,
+        "baseline": 412.7315549994819
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 457.7471769989643,
+        "candidate": 401.6038560002926
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 372.40124299933086,
+        "baseline": 372.8941080007644
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 391.0392099987803,
+        "candidate": 386.50159899952996
+      }
+    ],
+    "baseline": 444.4901294991723,
+    "candidate": 418.15334999955667
+  }
+}

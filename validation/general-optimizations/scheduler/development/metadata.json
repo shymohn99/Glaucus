@@ -1,0 +1,9 @@
+{
+  "base_commit": "4767e5ca062d17efc6f7265dcf4565caf2443f4c",
+  "node": "v24.22.3",
+  "source_sha256": {
+    "upgrade-main/glaucus.cjs": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+    "next-scheduler/glaucus.cjs": "78f4352692c2e3dfb961ea0dacc5dce8d41bc799b35f1470bf6290af87012304",
+    "next-scheduler-audit/scheduler.patch": "59d8f664f9d93c358a8aceefba3e2dca86b24693b3b3a7a3dc6a452446240512"
+  }
+}

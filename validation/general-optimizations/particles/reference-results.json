@@ -1,0 +1,1369 @@
+{
+  "utc": "2026-12-09T08:39:04.340509+00:00",
+  "source_sha256": {
+    "baseline": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+    "candidate": "314bdbd8a80077d4f1d95e221888fed2e345ff059fdf7f76f0ef89f5281c398c",
+    "xyo": "aab4db0e7323b5dc430444ba09e67b51e64c858fbf4b31400e102c00fca26dd6"
+  },
+  "scratch_vm_version": "15.3.0",
+  "scratch_vm_sha256": "0f38598b8dd0297797690413139b1651b17252111c987e0beafab22929b726bb",
+  "text_encoding_version": "0.7.0",
+  "text_encoding_files": {
+    "text-encoding/package.json": "eb57f12b90b43f185acda405a89d1da3014da8e36e5d10338d19ad0d2609f8e4",
+    "text-encoding/index.js": "4612bbafba8c69cf1dd707fc9a0b41aa2b99fb2172a3d84c8b8b61b4360f24a2",
+    "text-encoding/lib/encoding.js": "0ed30aa51a2e9cb7e0426140519aeb990039b3781aa18b6439eaf7c2c56da18e",
+    "text-encoding/lib/encoding-indexes.js": "ba4ae09a842c1fb5b55d9811c4acc03784ae44152fa9b7c89eb834bd4cdccfbc"
+  },
+  "cases": {
+    "particles": {
+      "input_sha256": "ec7386e32ebd42d6d797efd7f391328f1d55a8fec763fca77c40bc20b0c7a1ce",
+      "graph_and_initial_state_unchanged": true,
+      "expected": [
+        "1200000",
+        "92",
+        "78",
+        "270",
+        "2930",
+        "3675",
+        "1445",
+        "494",
+        "2318",
+        "583",
+        "3808",
+        "1628",
+        "425",
+        "1333",
+        "469",
+        "3941",
+        "3474",
+        "628",
+        "658",
+        "3924",
+        "1149",
+        "109",
+        "854",
+        "3907",
+        "676",
+        "92",
+        "761",
+        "2772",
+        "1137",
+        "147",
+        "305",
+        "277",
+        "849",
+        "746",
+        "384",
+        "305",
+        "699",
+        "1848",
+        "454",
+        "595",
+        "2276",
+        "453",
+        "3149",
+        "3299",
+        "434",
+        "957",
+        "1441",
+        "1569",
+        "3432",
+        "1061",
+        "558",
+        "2147",
+        "512",
+        "1257",
+        "2597",
+        "2152",
+        "1685",
+        "2430",
+        "795",
+        "1139",
+        "3453",
+        "700",
+        "642",
+        "620",
+        "1181",
+        "1278",
+        "1313",
+        "2696",
+        "2251",
+        "857",
+        "1236",
+        "371",
+        "1711",
+        "649",
+        "204",
+        "3257",
+        "1275",
+        "1844",
+        "782",
+        "932",
+        "3985",
+        "1383",
+        "765",
+        "320",
+        "1120",
+        "3000",
+        "3745",
+        "1338",
+        "525",
+        "1510",
+        "230",
+        "2666",
+        "508",
+        "2371",
+        "808",
+        "936",
+        "1384",
+        "1831",
+        "1097",
+        "1171",
+        "474",
+        "3527",
+        "2559",
+        "1473",
+        "1647",
+        "2392",
+        "1289",
+        "1646",
+        "3437",
+        "1385",
+        "1319",
+        "1867",
+        "2230",
+        "2953",
+        "3103",
+        "2658",
+        "2808",
+        "1173",
+        "1914",
+        "1481",
+        "1913",
+        "1228",
+        "1770",
+        "2624",
+        "466",
+        "616",
+        "3647",
+        "2084",
+        "2087",
+        "3502",
+        "9",
+        "25",
+        "-1",
+        "7",
+        "10",
+        "31",
+        "-6",
+        "31",
+        "10",
+        "-11",
+        "25",
+        "2",
+        "-27",
+        "13",
+        "-12",
+        "-31",
+        "-31",
+        "9",
+        "-13",
+        "-8",
+        "0",
+        "5",
+        "31",
+        "-12",
+        "31",
+        "6",
+        "10",
+        "-9",
+        "21",
+        "26",
+        "31",
+        "-31",
+        "19",
+        "26",
+        "-25",
+        "10",
+        "16",
+        "-16",
+        "0",
+        "-2",
+        "-16",
+        "-9",
+        "26",
+        "-31",
+        "15",
+        "-9",
+        "-6",
+        "-31",
+        "-1",
+        "-12",
+        "-8",
+        "0",
+        "9",
+        "15",
+        "-10",
+        "-2",
+        "2",
+        "31",
+        "-11",
+        "-2",
+        "29",
+        "-31",
+        "31",
+        "-5",
+        "31",
+        "4",
+        "10",
+        "16",
+        "27",
+        "3",
+        "12",
+        "-14",
+        "-8",
+        "-3",
+        "-27",
+        "15",
+        "-11",
+        "-4",
+        "1",
+        "-31",
+        "-15",
+        "-9",
+        "-11",
+        "9",
+        "17",
+        "23",
+        "1",
+        "-29",
+        "14",
+        "-13",
+        "-3",
+        "0",
+        "11",
+        "-13",
+        "-20",
+        "2",
+        "31",
+        "1",
+        "-11",
+        "-6",
+        "6",
+        "-23",
+        "-13",
+        "-5",
+        "24",
+        "-25",
+        "17",
+        "16",
+        "24",
+        "-31",
+        "11",
+        "-12",
+        "-5",
+        "1",
+        "8",
+        "12",
+        "-31",
+        "21",
+        "-29",
+        "15",
+        "-24",
+        "-7",
+        "3",
+        "10",
+        "-16",
+        "-5",
+        "29",
+        "4"
+      ],
+      "results": {
+        "baseline": {
+          "output_count": 258,
+          "matches": true,
+          "output_sha256": "97ea8a97982a4ffa1181d2e41a0d9fadbfd0599280b2f316ecca082e2bb47f4c",
+          "differences": []
+        },
+        "candidate": {
+          "output_count": 258,
+          "matches": true,
+          "output_sha256": "97ea8a97982a4ffa1181d2e41a0d9fadbfd0599280b2f316ecca082e2bb47f4c",
+          "differences": []
+        },
+        "xyo_hotspot": {
+          "output_count": 258,
+          "matches": false,
+          "output_sha256": "77d8d651d29ad67410a8c68a161ce558f2d5f0f40ba1d78e4ee558b7dc063140",
+          "differences": [
+            {
+              "output_index": 2,
+              "expected": "78",
+              "observed": "1166"
+            },
+            {
+              "output_index": 3,
+              "expected": "270",
+              "observed": "703"
+            },
+            {
+              "output_index": 12,
+              "expected": "425",
+              "observed": "858"
+            },
+            {
+              "output_index": 14,
+              "expected": "469",
+              "observed": "933"
+            },
+            {
+              "output_index": 17,
+              "expected": "628",
+              "observed": "659"
+            },
+            {
+              "output_index": 18,
+              "expected": "658",
+              "observed": "689"
+            },
+            {
+              "output_index": 26,
+              "expected": "761",
+              "observed": "1194"
+            },
+            {
+              "output_index": 30,
+              "expected": "305",
+              "observed": "1393"
+            },
+            {
+              "output_index": 31,
+              "expected": "277",
+              "observed": "1365"
+            },
+            {
+              "output_index": 33,
+              "expected": "746",
+              "observed": "777"
+            },
+            {
+              "output_index": 34,
+              "expected": "384",
+              "observed": "1472"
+            },
+            {
+              "output_index": 35,
+              "expected": "305",
+              "observed": "1393"
+            },
+            {
+              "output_index": 36,
+              "expected": "699",
+              "observed": "1163"
+            },
+            {
+              "output_index": 38,
+              "expected": "454",
+              "observed": "1542"
+            },
+            {
+              "output_index": 39,
+              "expected": "595",
+              "observed": "1121"
+            },
+            {
+              "output_index": 41,
+              "expected": "453",
+              "observed": "979"
+            },
+            {
+              "output_index": 44,
+              "expected": "434",
+              "observed": "1522"
+            },
+            {
+              "output_index": 45,
+              "expected": "957",
+              "observed": "988"
+            },
+            {
+              "output_index": 49,
+              "expected": "1061",
+              "observed": "1092"
+            },
+            {
+              "output_index": 50,
+              "expected": "558",
+              "observed": "1084"
+            },
+            {
+              "output_index": 62,
+              "expected": "642",
+              "observed": "1730"
+            },
+            {
+              "output_index": 63,
+              "expected": "620",
+              "observed": "1739"
+            },
+            {
+              "output_index": 66,
+              "expected": "1313",
+              "observed": "1746"
+            },
+            {
+              "output_index": 69,
+              "expected": "857",
+              "observed": "1945"
+            },
+            {
+              "output_index": 70,
+              "expected": "1236",
+              "observed": "1669"
+            },
+            {
+              "output_index": 76,
+              "expected": "1275",
+              "observed": "1739"
+            },
+            {
+              "output_index": 81,
+              "expected": "1383",
+              "observed": "1414"
+            },
+            {
+              "output_index": 84,
+              "expected": "1120",
+              "observed": "1646"
+            },
+            {
+              "output_index": 87,
+              "expected": "1338",
+              "observed": "1771"
+            },
+            {
+              "output_index": 89,
+              "expected": "1510",
+              "observed": "1974"
+            },
+            {
+              "output_index": 96,
+              "expected": "1384",
+              "observed": "1910"
+            },
+            {
+              "output_index": 98,
+              "expected": "1097",
+              "observed": "2185"
+            },
+            {
+              "output_index": 99,
+              "expected": "1171",
+              "observed": "1697"
+            },
+            {
+              "output_index": 103,
+              "expected": "1473",
+              "observed": "1937"
+            },
+            {
+              "output_index": 106,
+              "expected": "1289",
+              "observed": "2377"
+            },
+            {
+              "output_index": 107,
+              "expected": "1646",
+              "observed": "2110"
+            },
+            {
+              "output_index": 109,
+              "expected": "1385",
+              "observed": "2473"
+            },
+            {
+              "output_index": 110,
+              "expected": "1319",
+              "observed": "2407"
+            },
+            {
+              "output_index": 111,
+              "expected": "1867",
+              "observed": "1898"
+            },
+            {
+              "output_index": 118,
+              "expected": "1914",
+              "observed": "1945"
+            },
+            {
+              "output_index": 119,
+              "expected": "1481",
+              "observed": "2569"
+            },
+            {
+              "output_index": 120,
+              "expected": "1913",
+              "observed": "2377"
+            },
+            {
+              "output_index": 122,
+              "expected": "1770",
+              "observed": "2296"
+            },
+            {
+              "output_index": 128,
+              "expected": "2087",
+              "observed": "2520"
+            }
+          ]
+        },
+        "xyo_default": {
+          "output_count": 258,
+          "matches": false,
+          "output_sha256": "77d8d651d29ad67410a8c68a161ce558f2d5f0f40ba1d78e4ee558b7dc063140",
+          "differences": [
+            {
+              "output_index": 2,
+              "expected": "78",
+              "observed": "1166"
+            },
+            {
+              "output_index": 3,
+              "expected": "270",
+              "observed": "703"
+            },
+            {
+              "output_index": 12,
+              "expected": "425",
+              "observed": "858"
+            },
+            {
+              "output_index": 14,
+              "expected": "469",
+              "observed": "933"
+            },
+            {
+              "output_index": 17,
+              "expected": "628",
+              "observed": "659"
+            },
+            {
+              "output_index": 18,
+              "expected": "658",
+              "observed": "689"
+            },
+            {
+              "output_index": 26,
+              "expected": "761",
+              "observed": "1194"
+            },
+            {
+              "output_index": 30,
+              "expected": "305",
+              "observed": "1393"
+            },
+            {
+              "output_index": 31,
+              "expected": "277",
+              "observed": "1365"
+            },
+            {
+              "output_index": 33,
+              "expected": "746",
+              "observed": "777"
+            },
+            {
+              "output_index": 34,
+              "expected": "384",
+              "observed": "1472"
+            },
+            {
+              "output_index": 35,
+              "expected": "305",
+              "observed": "1393"
+            },
+            {
+              "output_index": 36,
+              "expected": "699",
+              "observed": "1163"
+            },
+            {
+              "output_index": 38,
+              "expected": "454",
+              "observed": "1542"
+            },
+            {
+              "output_index": 39,
+              "expected": "595",
+              "observed": "1121"
+            },
+            {
+              "output_index": 41,
+              "expected": "453",
+              "observed": "979"
+            },
+            {
+              "output_index": 44,
+              "expected": "434",
+              "observed": "1522"
+            },
+            {
+              "output_index": 45,
+              "expected": "957",
+              "observed": "988"
+            },
+            {
+              "output_index": 49,
+              "expected": "1061",
+              "observed": "1092"
+            },
+            {
+              "output_index": 50,
+              "expected": "558",
+              "observed": "1084"
+            },
+            {
+              "output_index": 62,
+              "expected": "642",
+              "observed": "1730"
+            },
+            {
+              "output_index": 63,
+              "expected": "620",
+              "observed": "1739"
+            },
+            {
+              "output_index": 66,
+              "expected": "1313",
+              "observed": "1746"
+            },
+            {
+              "output_index": 69,
+              "expected": "857",
+              "observed": "1945"
+            },
+            {
+              "output_index": 70,
+              "expected": "1236",
+              "observed": "1669"
+            },
+            {
+              "output_index": 76,
+              "expected": "1275",
+              "observed": "1739"
+            },
+            {
+              "output_index": 81,
+              "expected": "1383",
+              "observed": "1414"
+            },
+            {
+              "output_index": 84,
+              "expected": "1120",
+              "observed": "1646"
+            },
+            {
+              "output_index": 87,
+              "expected": "1338",
+              "observed": "1771"
+            },
+            {
+              "output_index": 89,
+              "expected": "1510",
+              "observed": "1974"
+            },
+            {
+              "output_index": 96,
+              "expected": "1384",
+              "observed": "1910"
+            },
+            {
+              "output_index": 98,
+              "expected": "1097",
+              "observed": "2185"
+            },
+            {
+              "output_index": 99,
+              "expected": "1171",
+              "observed": "1697"
+            },
+            {
+              "output_index": 103,
+              "expected": "1473",
+              "observed": "1937"
+            },
+            {
+              "output_index": 106,
+              "expected": "1289",
+              "observed": "2377"
+            },
+            {
+              "output_index": 107,
+              "expected": "1646",
+              "observed": "2110"
+            },
+            {
+              "output_index": 109,
+              "expected": "1385",
+              "observed": "2473"
+            },
+            {
+              "output_index": 110,
+              "expected": "1319",
+              "observed": "2407"
+            },
+            {
+              "output_index": 111,
+              "expected": "1867",
+              "observed": "1898"
+            },
+            {
+              "output_index": 118,
+              "expected": "1914",
+              "observed": "1945"
+            },
+            {
+              "output_index": 119,
+              "expected": "1481",
+              "observed": "2569"
+            },
+            {
+              "output_index": 120,
+              "expected": "1913",
+              "observed": "2377"
+            },
+            {
+              "output_index": 122,
+              "expected": "1770",
+              "observed": "2296"
+            },
+            {
+              "output_index": 128,
+              "expected": "2087",
+              "observed": "2520"
+            }
+          ]
+        }
+      }
+    },
+    "particles-short": {
+      "input_sha256": "f2c654a94f6cdebfa8f46753a4204a96d3fe14833eedd6d9e3cd2cdb6cc70fd7",
+      "graph_and_initial_state_unchanged": true,
+      "expected": [
+        "4096",
+        "7",
+        "4002",
+        "301",
+        "4087",
+        "247",
+        "420",
+        "209",
+        "4011",
+        "552",
+        "424",
+        "3810",
+        "450",
+        "175",
+        "444",
+        "601",
+        "3923",
+        "659",
+        "689",
+        "541",
+        "3911",
+        "23",
+        "276",
+        "481",
+        "645",
+        "4056",
+        "792",
+        "501",
+        "690",
+        "15",
+        "284",
+        "329",
+        "818",
+        "483",
+        "320",
+        "369",
+        "674",
+        "823",
+        "348",
+        "881",
+        "542",
+        "662",
+        "40",
+        "277",
+        "498",
+        "988",
+        "1036",
+        "281",
+        "454",
+        "1092",
+        "748",
+        "237",
+        "426",
+        "679",
+        "948",
+        "1169",
+        "398",
+        "651",
+        "840",
+        "1108",
+        "386",
+        "655",
+        "748",
+        "793",
+        "822",
+        "611",
+        "1344",
+        "1005",
+        "1226",
+        "751",
+        "1268",
+        "993",
+        "1262",
+        "475",
+        "696",
+        "901",
+        "1250",
+        "1439",
+        "652",
+        "889",
+        "1094",
+        "1414",
+        "592",
+        "813",
+        "1500",
+        "1351",
+        "1604",
+        "1361",
+        "1102",
+        "1483",
+        "1560",
+        "757",
+        "1042",
+        "1215",
+        "1516",
+        "761",
+        "1494",
+        "1251",
+        "1246",
+        "1323",
+        "922",
+        "1127",
+        "1444",
+        "1452",
+        "894",
+        "1147",
+        "1300",
+        "1621",
+        "1874",
+        "1279",
+        "1340",
+        "1898",
+        "1782",
+        "1043",
+        "1280",
+        "1501",
+        "1738",
+        "1927",
+        "1780",
+        "1452",
+        "1886",
+        "1979",
+        "1704",
+        "1381",
+        "1666",
+        "1903",
+        "1116",
+        "1417",
+        "2118",
+        "1811",
+        "31",
+        "24",
+        "-1",
+        "6",
+        "13",
+        "21",
+        "-4",
+        "-31",
+        "10",
+        "-14",
+        "25",
+        "0",
+        "-25",
+        "14",
+        "-10",
+        "29",
+        "31",
+        "11",
+        "-13",
+        "-6",
+        "1",
+        "8",
+        "-31",
+        "-9",
+        "30",
+        "5",
+        "12",
+        "-12",
+        "-21",
+        "-14",
+        "-31",
+        "17",
+        "-24",
+        "-16",
+        "-25",
+        "13",
+        "-26",
+        "28",
+        "3",
+        "-21",
+        "-14",
+        "-7",
+        "-16",
+        "31",
+        "14",
+        "-10",
+        "-3",
+        "31",
+        "-20",
+        "-13",
+        "-6",
+        "1",
+        "8",
+        "15",
+        "-9",
+        "-2",
+        "5",
+        "-31",
+        "-12",
+        "-5",
+        "-14",
+        "-7",
+        "17",
+        "-8",
+        "31",
+        "6",
+        "13",
+        "-26",
+        "28",
+        "3",
+        "10",
+        "-14",
+        "-7",
+        "0",
+        "-25",
+        "14",
+        "-10",
+        "-3",
+        "4",
+        "31",
+        "-13",
+        "-6",
+        "-30",
+        "8",
+        "15",
+        "23",
+        "-2",
+        "-27",
+        "12",
+        "-12",
+        "-5",
+        "2",
+        "9",
+        "-15",
+        "24",
+        "-1",
+        "-11",
+        "-18",
+        "-11",
+        "-4",
+        "3",
+        "-21",
+        "-14",
+        "-7",
+        "-17",
+        "-25",
+        "14",
+        "-26",
+        "-19",
+        "31",
+        "11",
+        "-13",
+        "-6",
+        "1",
+        "8",
+        "15",
+        "23",
+        "-19",
+        "-27",
+        "12",
+        "20",
+        "-5",
+        "2",
+        "9",
+        "-15",
+        "-8",
+        "31",
+        "6"
+      ],
+      "results": {
+        "baseline": {
+          "output_count": 258,
+          "matches": true,
+          "output_sha256": "1c7e6dd0ea07c06e311d0613d97a7abaeade5046f0f32d40fdc88e98819bd9c5",
+          "differences": []
+        },
+        "candidate": {
+          "output_count": 258,
+          "matches": true,
+          "output_sha256": "1c7e6dd0ea07c06e311d0613d97a7abaeade5046f0f32d40fdc88e98819bd9c5",
+          "differences": []
+        },
+        "xyo_hotspot": {
+          "output_count": 258,
+          "matches": false,
+          "output_sha256": "8c36b5153d4fa5b4231636e8165eb0c28b743aa7ff0ba3aaa8c9fd25f7bd6301",
+          "differences": [
+            {
+              "output_index": 2,
+              "expected": "4002",
+              "observed": "3940"
+            },
+            {
+              "output_index": 9,
+              "expected": "552",
+              "observed": "583"
+            },
+            {
+              "output_index": 14,
+              "expected": "444",
+              "observed": "475"
+            },
+            {
+              "output_index": 24,
+              "expected": "645",
+              "observed": "676"
+            },
+            {
+              "output_index": 30,
+              "expected": "284",
+              "observed": "253"
+            },
+            {
+              "output_index": 31,
+              "expected": "329",
+              "observed": "298"
+            },
+            {
+              "output_index": 32,
+              "expected": "818",
+              "observed": "849"
+            },
+            {
+              "output_index": 34,
+              "expected": "320",
+              "observed": "289"
+            },
+            {
+              "output_index": 35,
+              "expected": "369",
+              "observed": "338"
+            },
+            {
+              "output_index": 36,
+              "expected": "674",
+              "observed": "705"
+            },
+            {
+              "output_index": 38,
+              "expected": "348",
+              "observed": "317"
+            },
+            {
+              "output_index": 41,
+              "expected": "662",
+              "observed": "693"
+            },
+            {
+              "output_index": 44,
+              "expected": "498",
+              "observed": "467"
+            },
+            {
+              "output_index": 50,
+              "expected": "748",
+              "observed": "779"
+            },
+            {
+              "output_index": 59,
+              "expected": "1108",
+              "observed": "1139"
+            },
+            {
+              "output_index": 62,
+              "expected": "748",
+              "observed": "717"
+            },
+            {
+              "output_index": 63,
+              "expected": "793",
+              "observed": "762"
+            },
+            {
+              "output_index": 69,
+              "expected": "751",
+              "observed": "720"
+            },
+            {
+              "output_index": 76,
+              "expected": "1250",
+              "observed": "1281"
+            },
+            {
+              "output_index": 84,
+              "expected": "1500",
+              "observed": "1531"
+            },
+            {
+              "output_index": 89,
+              "expected": "1483",
+              "observed": "1514"
+            },
+            {
+              "output_index": 98,
+              "expected": "1246",
+              "observed": "1215"
+            },
+            {
+              "output_index": 99,
+              "expected": "1323",
+              "observed": "1354"
+            },
+            {
+              "output_index": 103,
+              "expected": "1452",
+              "observed": "1483"
+            },
+            {
+              "output_index": 106,
+              "expected": "1300",
+              "observed": "1269"
+            },
+            {
+              "output_index": 107,
+              "expected": "1621",
+              "observed": "1652"
+            },
+            {
+              "output_index": 109,
+              "expected": "1279",
+              "observed": "1248"
+            },
+            {
+              "output_index": 110,
+              "expected": "1340",
+              "observed": "1309"
+            },
+            {
+              "output_index": 119,
+              "expected": "1452",
+              "observed": "1421"
+            },
+            {
+              "output_index": 120,
+              "expected": "1886",
+              "observed": "1917"
+            }
+          ]
+        },
+        "xyo_default": {
+          "output_count": 258,
+          "matches": false,
+          "output_sha256": "8c36b5153d4fa5b4231636e8165eb0c28b743aa7ff0ba3aaa8c9fd25f7bd6301",
+          "differences": [
+            {
+              "output_index": 2,
+              "expected": "4002",
+              "observed": "3940"
+            },
+            {
+              "output_index": 9,
+              "expected": "552",
+              "observed": "583"
+            },
+            {
+              "output_index": 14,
+              "expected": "444",
+              "observed": "475"
+            },
+            {
+              "output_index": 24,
+              "expected": "645",
+              "observed": "676"
+            },
+            {
+              "output_index": 30,
+              "expected": "284",
+              "observed": "253"
+            },
+            {
+              "output_index": 31,
+              "expected": "329",
+              "observed": "298"
+            },
+            {
+              "output_index": 32,
+              "expected": "818",
+              "observed": "849"
+            },
+            {
+              "output_index": 34,
+              "expected": "320",
+              "observed": "289"
+            },
+            {
+              "output_index": 35,
+              "expected": "369",
+              "observed": "338"
+            },
+            {
+              "output_index": 36,
+              "expected": "674",
+              "observed": "705"
+            },
+            {
+              "output_index": 38,
+              "expected": "348",
+              "observed": "317"
+            },
+            {
+              "output_index": 41,
+              "expected": "662",
+              "observed": "693"
+            },
+            {
+              "output_index": 44,
+              "expected": "498",
+              "observed": "467"
+            },
+            {
+              "output_index": 50,
+              "expected": "748",
+              "observed": "779"
+            },
+            {
+              "output_index": 59,
+              "expected": "1108",
+              "observed": "1139"
+            },
+            {
+              "output_index": 62,
+              "expected": "748",
+              "observed": "717"
+            },
+            {
+              "output_index": 63,
+              "expected": "793",
+              "observed": "762"
+            },
+            {
+              "output_index": 69,
+              "expected": "751",
+              "observed": "720"
+            },
+            {
+              "output_index": 76,
+              "expected": "1250",
+              "observed": "1281"
+            },
+            {
+              "output_index": 84,
+              "expected": "1500",
+              "observed": "1531"
+            },
+            {
+              "output_index": 89,
+              "expected": "1483",
+              "observed": "1514"
+            },
+            {
+              "output_index": 98,
+              "expected": "1246",
+              "observed": "1215"
+            },
+            {
+              "output_index": 99,
+              "expected": "1323",
+              "observed": "1354"
+            },
+            {
+              "output_index": 103,
+              "expected": "1452",
+              "observed": "1483"
+            },
+            {
+              "output_index": 106,
+              "expected": "1300",
+              "observed": "1269"
+            },
+            {
+              "output_index": 107,
+              "expected": "1621",
+              "observed": "1652"
+            },
+            {
+              "output_index": 109,
+              "expected": "1279",
+              "observed": "1248"
+            },
+            {
+              "output_index": 110,
+              "expected": "1340",
+              "observed": "1309"
+            },
+            {
+              "output_index": 119,
+              "expected": "1452",
+              "observed": "1421"
+            },
+            {
+              "output_index": 120,
+              "expected": "1886",
+              "observed": "1917"
+            }
+          ]
+        },
+        "scratch_vm": {
+          "output_count": 258,
+          "matches": true,
+          "output_sha256": "ce510660ebc8c082ff3e5af219c5df2cbdb2c2d529eb246af428ba9e3593b9c4"
+        }
+      }
+    }
+  },
+  "runtime_file_sha256": {
+    "baseline": {
+      "glaucus.cjs": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+      "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+      "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+      "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+      "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+      "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+    },
+    "candidate": {
+      "glaucus.cjs": "314bdbd8a80077d4f1d95e221888fed2e345ff059fdf7f76f0ef89f5281c398c",
+      "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+      "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+      "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+      "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+      "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+    }
+  },
+  "scratch_runner_sha256": "47dd5831d8352678f1b322d2cdc64cfc58e077d48e435dcbb6f6cfee22e8c3eb",
+  "scratch_command": "NODE_PATH=\"$PWD/next-compiler-lab/reference-deps:$NODE_PATH\" node audit-validity/run-scratch.cjs audit-validity/runtime/dist/node/scratch-vm.js next-eval/particles-short.sb3",
+  "fixture_correction": "The generator now includes one inert SVG backdrop to satisfy the upstream SB3 schema. Block graphs, variables, lists and independent expected outputs match the originals."
+}

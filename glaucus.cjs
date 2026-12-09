@@ -4,7 +4,7 @@
 
 const {planRecurrence,constantLoop,scalarSource} = require('./loop-plans.cjs');
 
-// Glaucus VM 0.3.1. Build and execute headless Scratch 3 block graphs.
+// Glaucus VM 0.3.2-dev. Build and execute headless Scratch 3 block graphs.
 
 const {markerPlan,freshList,markedItems,emitMarkerLoop}=require('./marker-loops.cjs');
 const {analyzeFixedPoint,sameList} = require('./fixed-point.cjs');
@@ -90,7 +90,8 @@ function primitives() {
     const indices = new WeakMap();
     const clearIndex = list => indices.delete(list);
     function numericKey(v) {
-        return typeof v === 'string' && v.trim() === '' ? NaN : Number(v);
+        const value = Number(v);
+        return value === 0 && typeof v === 'string' && v.trim() === '' ? NaN : value;
     }
     function find(list, key) {
         if (list.length < 32) {
@@ -113,6 +114,9 @@ function primitives() {
             info.length=list.length;
         }
         const num=numericKey(key), byNumber=Number.isNaN(num)?0:(info.numbers.get(num)??0);
+        // A finite numeric scalar has no additional case-insensitive text
+        // matches. Booleans, whitespace and nonfinite values still need both.
+        if (Number.isFinite(num) && (typeof key === 'number' || typeof key === 'string')) return byNumber;
         const byText=info.text.get(String(key).toLowerCase())??0;
         if(byText && !cmp(list[byText-1],key)) return byNumber ? Math.min(byText,byNumber) : byText;
         return byNumber;
@@ -129,11 +133,21 @@ function primitives() {
 }
 
 function makeScheduler(options) {
-    const tasks=[], originals=[], typesByName=new Map(), listeners=new Map(), dirtyListeners=new Set();
+    const tasks=[], originals=[], typesByName=new Map(), listeners=new Map();
     let clones=0, stopped=false, deadTasks=false, epoch=0;
     let deadline=Infinity, frameBudget=0, soloCredit=0, ticks=0, current=null, timer=options.now();
     const retired=[];
     let pooled=0;
+    // Preserve registration order while removing only the retiring actor's
+    // subscriptions. Broadcasts never scan entries belonging to deleted clones.
+    function subscribe(r,list) {
+        r.listeners=list;
+        r.previous=list.last;
+        r.next=null;
+        if(list.last) list.last.next=r;
+        else list.first=r;
+        list.last=r;
+    }
     function newActor(type,slots,lists,clone) {
         const pool=clone && type.pool;
         if(pool && pool.length) {
@@ -142,7 +156,7 @@ function makeScheduler(options) {
             a.slots=slots;
             a.lists=lists;
             a.alive=true;
-            if(type.events.size) for(const r of a.receivers) if(r.listeners) r.listeners.push(r);
+            if(type.events.size) for(const r of a.receivers) if(r.listeners) subscribe(r,r.listeners);
             return a;
         }
         const a={type,slots,lists,clone,alive:true,receivers:[],flag:[],cloned:[]};
@@ -155,8 +169,8 @@ function makeScheduler(options) {
         for(const hat of type.cloned) a.cloned.push(receiver(hat));
         for(const [key,hats] of type.events) {
             let list=listeners.get(key);
-            if(!list) {list=[];listeners.set(key,list);}
-            for(const hat of hats) {const r=receiver(hat);r.listeners=list;list.push(r);}
+            if(!list) {list={first:null,last:null};listeners.set(key,list);}
+            for(const hat of hats) subscribe(receiver(hat),list);
         }
         return a;
     }
@@ -187,10 +201,7 @@ function makeScheduler(options) {
     }
     function sendTo(list,wait=false) {
         const group=wait?{pending:0}:null;
-        if(list) for(let i=0;i<list.length;i++) {
-            const r=list[i];
-            if(r.a.alive) start(r,group);
-        }
+        if(list) for(let r=list.first;r;r=r.next) start(r,group);
         return group;
     }
     function send(name,wait=false) {
@@ -210,8 +221,17 @@ function makeScheduler(options) {
         a.alive=false;
         retired.push(a);
         --clones;deadTasks=true;
-        for(const r of a.receivers) if(r.active) finish(r.active);
-        for(const key of a.type.events.keys()) dirtyListeners.add(key);
+        for(const r of a.receivers) {
+            if(r.active) finish(r.active);
+            if(r.listeners) {
+                if(r.previous) r.previous.next=r.next;
+                else r.listeners.first=r.next;
+                if(r.next) r.next.previous=r.previous;
+                else r.listeners.last=r.previous;
+                r.previous=null;
+                r.next=null;
+            }
+        }
     }
     function stopOthers(a) {
         for(const r of a.receivers) if(r.active && r.active!==current) finish(r.active);
@@ -278,13 +298,6 @@ function makeScheduler(options) {
             deadTasks=false;
         }
         if(!retired.length) return;
-        for(const key of dirtyListeners) {
-            const list=listeners.get(key);
-            let n=0;
-            for(const r of list) if(r.a.alive) list[n++]=r;
-            list.length=n;
-        }
-        dirtyListeners.clear();
         for(const a of retired) {
             if(pooled===300) break;
             a.slots=null;
@@ -329,7 +342,7 @@ function makeScheduler(options) {
                         i=t.end-1;
                     } else previousWait=null;
                 }
-                if(deadTasks || dirtyListeners.size) compact();
+                if(deadTasks) compact();
             } while(tasks.length && !stopped && (roundStart=options.now())<budget);
             if(tasks.length && !stopped) await options.sleep(Math.max(0,begin+frame-options.now()));
         }
@@ -738,7 +751,7 @@ function compileProject(project, settings={}) {
             return sharedPredicates.get(js);
         }
         function sendCode(input,wait=false) {
-            // A literal broadcast name denotes the same live receiver array for
+            // A literal broadcast name denotes the same live receiver collection for
             // the lifetime of the project, even as its clones come and go.
             let name;
             if(Array.isArray(input) && (input[0]===10 || input[0]===11)) name=String(input[1]??'');
@@ -752,19 +765,36 @@ function compileProject(project, settings={}) {
         const nonSuspendingStatements=new Set(['data_setvariableto','data_changevariableby','data_addtolist','data_deletealloflist',
             'data_deleteoflist','data_replaceitemoflist','data_insertatlist','looks_say','looks_think',
             'sensing_resettimer','control_stop','control_create_clone_of','control_delete_this_clone','event_broadcast']);
-        function isNonSuspending(first) {
+        function isNonSuspending(first, followCalls=false) {
             const seen=new Set();
             for(let id=first;id;id=blocks[id].next) {
                 const b=blocks[id];
                 if(seen.has(id) || !b) return false;
                 seen.add(id);
                 if(b.opcode==='control_if' || b.opcode==='control_if_else') {
-                    if(!isNonSuspending(b.inputs.SUBSTACK?.[1]) || !isNonSuspending(b.inputs.SUBSTACK2?.[1])) return false;
+                    if(!isNonSuspending(b.inputs.SUBSTACK?.[1],followCalls) ||
+                        !isNonSuspending(b.inputs.SUBSTACK2?.[1],followCalls)) return false;
+                } else if(followCalls && b.opcode==='procedures_call') {
+                    const called=procedures.get(b.mutation?.proccode);
+                    if(called && !isDirectProcedure(called)) return false;
                 } else if(!nonSuspendingStatements.has(b.opcode)) return false;
             }
             return true;
         }
-        for(const proc of procedures.values()) proc.direct=isNonSuspending(proc.start);
+        let directDepth=0;
+        function isDirectProcedure(proc) {
+            if(proc.direct!==undefined) return proc.direct;
+            // Keep unusually deep call graphs within the compiler's own stack.
+            if(directDepth>=256) return false;
+            // A call back into the current traversal keeps the entire cycle on
+            // the generator path. Only completed acyclic callees can be direct.
+            proc.direct=false;
+            ++directDepth;
+            proc.direct=isNonSuspending(proc.start,true);
+            --directDepth;
+            return proc.direct;
+        }
+        for(const proc of procedures.values()) isDirectProcedure(proc);
         function compileQuickHat(hat) {
             const start=hat.b.next;
             const first=blocks[start];
@@ -964,7 +994,7 @@ function compileProject(project, settings={}) {
                 if(b.opcode!=='data_setvariableto') seeds.clear();
             }
         }
-        // A leaf procedure with no suspension point needs no generator frame.
+        // A procedure whose complete call graph cannot suspend needs no generator frame.
         inProcedure=true;
         for(const data of procedures.values()) {
             args=data.names;
@@ -1051,7 +1081,7 @@ async function cli(argv) {
     const fs = require('node:fs'), zlib = require('node:zlib');
     const {performance} = require('node:perf_hooks');
     let file, printList, fps=30, optimizeLoops=true, nativeLoops=true, diagnostics;
-    if(argv.includes('--version')) {console.log('Glaucus VM 0.3.1');return;}
+    if(argv.includes('--version')) {console.log('Glaucus VM 0.3.2-dev');return;}
     if(argv.includes('--help')||argv.includes('-h')) {
         console.log('Usage: node glaucus.cjs PROJECT.sb3 [--print-list NAME] [--fps 30] [--no-loop-optimization] [--no-native-loops] [--diagnostics]');return;
     }
