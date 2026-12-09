@@ -1,0 +1,210 @@
+{
+  "started_utc": "2026-12-09T08:01:02.512821+00:00",
+  "config": {
+    "node": "v24.22.3",
+    "cpumodel": "AMD EPYC 9V74 80-Core Processor",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": 4,
+    "xyo_settings": {
+      "XYO_JIT_MODE": "hotspot"
+    },
+    "glaucus_sources": {
+      "glaucus.cjs": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+      "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+      "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+      "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+      "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+      "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+    },
+    "xyo_executable_sha256": "aab4db0e7323b5dc430444ba09e67b51e64c858fbf4b31400e102c00fca26dd6",
+    "cli_options": [
+      "--fps",
+      "30",
+      "--print-list",
+      "output"
+    ],
+    "method": "Alternate first-launch order in each case, six entirely new CLI processes per implementation per case by default, time from immediately before subprocess.run through process exit."
+  },
+  "cases": {
+    "event_catalogue": {
+      "file": "event-catalogue-4000.sb3",
+      "sha256": "9b3d5e0ee30122a06d493abadca5e63002af0c89e03e70fad3d9c4d7be932508",
+      "expected": [
+        "4000",
+        "16004000",
+        "event-0",
+        "event-3963"
+      ],
+      "pairs": [
+        {
+          "order": [
+            "Glaucus",
+            "xyo"
+          ],
+          "utc": "2026-12-09T08:01:02.512974+00:00",
+          "wall_ms": {
+            "Glaucus": 132.363225,
+            "xyo": 1222.07671
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "Glaucus"
+          ],
+          "utc": "2026-12-09T08:01:04.108029+00:00",
+          "wall_ms": {
+            "xyo": 1016.359189,
+            "Glaucus": 91.004336
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "Glaucus",
+            "xyo"
+          ],
+          "utc": "2026-12-09T08:01:05.454103+00:00",
+          "wall_ms": {
+            "Glaucus": 111.556178,
+            "xyo": 1032.945401
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "Glaucus"
+          ],
+          "utc": "2026-12-09T08:01:06.816338+00:00",
+          "wall_ms": {
+            "xyo": 934.896938,
+            "Glaucus": 118.084992
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "Glaucus",
+            "xyo"
+          ],
+          "utc": "2026-12-09T08:01:08.143564+00:00",
+          "wall_ms": {
+            "Glaucus": 100.236882,
+            "xyo": 834.926619
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "Glaucus"
+          ],
+          "utc": "2026-12-09T08:01:09.300014+00:00",
+          "wall_ms": {
+            "xyo": 910.056261,
+            "Glaucus": 151.775785
+          },
+          "all_outputs_match_reference": true
+        }
+      ],
+      "medians_ms": {
+        "Glaucus": 114.820585,
+        "xyo": 975.6280635
+      },
+      "ratio_xyo_over_glaucus": 8.496978686356632,
+      "glaucus_faster_pairs": 6
+    },
+    "record_stream": {
+      "file": "record-stream.sb3",
+      "sha256": "268267f26df75ca3a83f4ae7a3e8c11554fa8f585d5148b064f9816aa55e0dd2",
+      "expected": [
+        "785570",
+        "2000000"
+      ],
+      "pairs": [
+        {
+          "order": [
+            "xyo",
+            "Glaucus"
+          ],
+          "utc": "2026-12-09T08:01:03.868091+00:00",
+          "wall_ms": {
+            "xyo": 105.414733,
+            "Glaucus": 133.470198
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "Glaucus",
+            "xyo"
+          ],
+          "utc": "2026-12-09T08:01:05.215926+00:00",
+          "wall_ms": {
+            "Glaucus": 126.748436,
+            "xyo": 110.868688
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "Glaucus"
+          ],
+          "utc": "2026-12-09T08:01:06.599305+00:00",
+          "wall_ms": {
+            "xyo": 117.813409,
+            "Glaucus": 98.555164
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "Glaucus",
+            "xyo"
+          ],
+          "utc": "2026-12-09T08:01:07.870099+00:00",
+          "wall_ms": {
+            "Glaucus": 126.499242,
+            "xyo": 143.826642
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "Glaucus"
+          ],
+          "utc": "2026-12-09T08:01:09.079394+00:00",
+          "wall_ms": {
+            "xyo": 102.547115,
+            "Glaucus": 117.194657
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "Glaucus",
+            "xyo"
+          ],
+          "utc": "2026-12-09T08:01:10.362618+00:00",
+          "wall_ms": {
+            "Glaucus": 126.807459,
+            "xyo": 114.694678
+          },
+          "all_outputs_match_reference": true
+        }
+      ],
+      "medians_ms": {
+        "Glaucus": 126.623839,
+        "xyo": 112.781683
+      },
+      "ratio_xyo_over_glaucus": 0.8906828594890414,
+      "glaucus_faster_pairs": 2
+    }
+  },
+  "finished_utc": "2026-12-09T08:01:10.604990+00:00",
+  "source_hash_unchanged": true
+}

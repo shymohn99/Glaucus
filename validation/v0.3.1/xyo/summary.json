@@ -1,0 +1,22 @@
+{
+  "hotspot": {
+    "score_glaucus": 23409746.714041382,
+    "score_xyo": 183320.13262392624,
+    "wall_seconds": {
+      "glaucus": 32.6415087565,
+      "xyo": 223.339862906
+    },
+    "wall_ratio": 6.842204034503328,
+    "rate_wins": 47
+  },
+  "default": {
+    "score_glaucus": 25408900.95436557,
+    "score_xyo": 161528.91200156786,
+    "wall_seconds": {
+      "glaucus": 32.262460484,
+      "xyo": 34.361858042
+    },
+    "wall_ratio": 1.0650724565487235,
+    "rate_wins": 47
+  }
+}

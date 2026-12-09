@@ -1,0 +1,74 @@
+{
+  "single": {
+    "expected": [
+      8,
+      35718
+    ],
+    "xyo_hotspot": [
+      8,
+      35718
+    ],
+    "glaucus_new": [
+      8,
+      35718
+    ],
+    "scratch_vm": [
+      8,
+      35718
+    ]
+  },
+  "dynamic": {
+    "expected": [
+      8,
+      35718
+    ],
+    "xyo_hotspot": [
+      8,
+      35718
+    ],
+    "glaucus_new": [
+      8,
+      35718
+    ],
+    "scratch_vm": [
+      8,
+      35718
+    ]
+  },
+  "multi": {
+    "expected": [
+      8,
+      10530
+    ],
+    "xyo_hotspot": [
+      8,
+      23351
+    ],
+    "glaucus_new": [
+      8,
+      10530
+    ],
+    "scratch_vm": [
+      8,
+      10530
+    ]
+  },
+  "burst": {
+    "expected": [
+      128,
+      13707
+    ],
+    "xyo_hotspot": [
+      128,
+      13707
+    ],
+    "glaucus_new": [
+      128,
+      13707
+    ],
+    "scratch_vm": [
+      128,
+      13707
+    ]
+  }
+}

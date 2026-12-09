@@ -103,6 +103,51 @@ async function main() {
             b.repeat(53,b.set('b',b.variable('a')),b.add('a',b.number(1))),b.report(b.variable('a')),b.report(b.variable('b')));
         await compare(project,[String(huge),String(huge)],'matrix');cases++;
     }
+    {
+        const b=builder(), field={LIST:['records','records']};
+        const search=item=>b.ref(b.block('data_itemnumoflist',{ITEM:item},field));
+        const find=text=>search(b.string(text));
+        const append=item=>b.block('data_addtolist',{ITEM:item},field);
+        const replace=(index,item)=>b.block('data_replaceitemoflist',{INDEX:index,ITEM:item},field);
+        const remove=index=>b.block('data_deleteoflist',{INDEX:index},field);
+        const insert=(index,item)=>b.block('data_insertatlist',{INDEX:index,ITEM:item},field);
+        const truth=b.ref(b.block('operator_equals',{OPERAND1:b.number(4),OPERAND2:b.number(4)}));
+        const project=b.project(append(b.string('001')),b.report(find('1')),
+            append(b.string('')),append(b.number(0)),append(truth),append(b.string('MiXeD')),
+            b.report(find('')),b.report(find('0')),b.report(find('TRUE')),b.report(find('mixed')),
+            append(b.math('divide',b.number(0),b.number(0))),b.report(find('NaN')),
+            replace(find('001'),find('mixed')),b.report(find('001')),b.report(find('35')),
+            remove(find('mixed')),b.report(find('mixed')),b.report(find('NaN')),
+            insert(find('NaN'),b.string('inserted')),b.report(find('inserted')),b.report(find('NaN')),
+            b.block('data_deletealloflist',{},field),b.repeat(35,append(b.string('new'))),
+            b.report(find('mixed')),b.report(find('NEW')));
+        project.targets[0].lists.records=['records',Array.from({length:30},(_,i)=>'initial'+i)];
+        await compare(project,['31','32','33','34','35','36','34','31','0','35','35','36','0','1']);cases++;
+    }
+    {
+        const b=builder(), field={LIST:['records','records']};
+        const search=key=>b.report(b.ref(b.block('data_itemnumoflist',{ITEM:b.string(key)},field)));
+        const append=key=>b.block('data_addtolist',{ITEM:b.string(key)},field);
+        const remove=b.block('data_deleteoflist',{INDEX:b.string('last')},field);
+        const project=b.project(search('tail'),append('beyond limit'),search('beyond limit'),
+            remove,append('new tail'),search('tail'),search('NEW TAIL'));
+        project.targets[0].lists.records=['records',Array(199999).fill('prefix').concat('tail')];
+        await compare(project,['200000','0','0','200000']);cases++;
+    }
+    {
+        const b=builder(), script=[], expected=[];
+        for (const [left,right,result] of [
+            [1,1,0],[4294967295,65521,224],[4294967296,97,35],[4294967295,4294967295,0],
+            [4294967294,4294967295,4294967294],[-10,3,2],[10,-3,-2],[-10,-3,-1],
+            [8.5,2,0.5],[-3.5,2,0.5],[5,2.5,0],[5,0,NaN],[Infinity,7,NaN],['bad',5,0]
+        ]) {
+            script.push(b.set('left',b.number(left)),b.report(b.math('mod',b.variable('left'),b.number(right))));
+            expected.push(String(result));
+        }
+        script.push(b.report(b.math('divide',b.number(1),b.math('mod',b.number('-0'),b.number(7)))));
+        expected.push('-Infinity');
+        await compare(b.project(...script),expected);cases++;
+    }
     console.log(cases+' held-out projects matched the independent results with both compiler settings.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

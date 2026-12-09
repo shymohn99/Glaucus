@@ -27,9 +27,10 @@ assert.equal(report.setup.project_sha256,hash('performance.sb3'));
 assert.equal(report.setup.scoring_sha256,hash('official/scoring.ts'));
 assert.equal(report.setup.categories_sha256,hash('official/benchmarks.ts'));
 assert.equal(report.setup.runtime_sha256,report.setup.runtime_sources['glaucus.cjs']);
-// These four measured sources retain the exact bytes used in the archived run.
+// Verify the original sources for the archived run, including its versioned loop planner.
 for(const file of ['loop-plans.cjs','marker-loops.cjs','fixed-point.cjs','native-warp.c']){
-    assert.equal(hash(file),report.setup.runtime_sources[file],file);
+    const measured=file==='loop-plans.cjs'?'versions/0.3.0/'+file:file;
+    assert.equal(hash(measured),report.setup.runtime_sources[file],file);
 }
 const labels=['glaucus','xyo'],n=report.setup.repetitions;
 assert.equal(n,3);

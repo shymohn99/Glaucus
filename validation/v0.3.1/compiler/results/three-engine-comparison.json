@@ -1,0 +1,319 @@
+{
+  "started_utc": "2026-12-09T08:03:49.906766+00:00",
+  "node": "v24.22.3",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "xyo_mode": "hotspot",
+  "rounds": 6,
+  "engine_sha256": {
+    "glaucus": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+    "previous": "fbcb49f3ee49c77d64a8f0184285f86c868ee568c36cdff67613f9bf26b5a1ed",
+    "xyo": "aab4db0e7323b5dc430444ba09e67b51e64c858fbf4b31400e102c00fca26dd6"
+  },
+  "project_options": [
+    "--fps",
+    "30",
+    "--print-list",
+    "output"
+  ],
+  "cases": {
+    "catalogue": {
+      "file": "event-catalogue-4000.sb3",
+      "sha256": "9b3d5e0ee30122a06d493abadca5e63002af0c89e03e70fad3d9c4d7be932508",
+      "expected": [
+        "4000",
+        "16004000",
+        "event-0",
+        "event-3963"
+      ],
+      "samples": [
+        {
+          "order": [
+            "glaucus",
+            "previous",
+            "xyo"
+          ],
+          "wall_ms": {
+            "glaucus": 105.730167,
+            "previous": 814.165048,
+            "xyo": 859.571801
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "glaucus",
+            "xyo",
+            "previous"
+          ],
+          "wall_ms": {
+            "glaucus": 95.244153,
+            "xyo": 753.913159,
+            "previous": 898.965588
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "previous",
+            "glaucus",
+            "xyo"
+          ],
+          "wall_ms": {
+            "previous": 1024.4108,
+            "glaucus": 90.461471,
+            "xyo": 730.850229
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "previous",
+            "xyo",
+            "glaucus"
+          ],
+          "wall_ms": {
+            "previous": 780.178992,
+            "xyo": 783.955444,
+            "glaucus": 108.657172
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "glaucus",
+            "previous"
+          ],
+          "wall_ms": {
+            "xyo": 757.715982,
+            "glaucus": 115.150672,
+            "previous": 930.348769
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "previous",
+            "glaucus"
+          ],
+          "wall_ms": {
+            "xyo": 757.385986,
+            "previous": 903.641608,
+            "glaucus": 92.837651
+          },
+          "all_outputs_match_reference": true
+        }
+      ],
+      "medians_ms": {
+        "glaucus": 100.48715999999999,
+        "previous": 901.303598,
+        "xyo": 757.550984
+      }
+    },
+    "records": {
+      "file": "record-stream.sb3",
+      "sha256": "268267f26df75ca3a83f4ae7a3e8c11554fa8f585d5148b064f9816aa55e0dd2",
+      "expected": [
+        "785570",
+        "2000000"
+      ],
+      "samples": [
+        {
+          "order": [
+            "glaucus",
+            "xyo",
+            "previous"
+          ],
+          "wall_ms": {
+            "glaucus": 92.741111,
+            "xyo": 94.386421,
+            "previous": 182.62391
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "previous",
+            "glaucus",
+            "xyo"
+          ],
+          "wall_ms": {
+            "previous": 202.196824,
+            "glaucus": 106.184218,
+            "xyo": 102.755163
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "previous",
+            "xyo",
+            "glaucus"
+          ],
+          "wall_ms": {
+            "previous": 137.880871,
+            "xyo": 100.143333,
+            "glaucus": 136.093436
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "glaucus",
+            "previous"
+          ],
+          "wall_ms": {
+            "xyo": 100.619076,
+            "glaucus": 87.844737,
+            "previous": 139.833861
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "previous",
+            "glaucus"
+          ],
+          "wall_ms": {
+            "xyo": 91.833029,
+            "previous": 137.171044,
+            "glaucus": 84.357584
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "glaucus",
+            "previous",
+            "xyo"
+          ],
+          "wall_ms": {
+            "glaucus": 87.079384,
+            "previous": 154.178562,
+            "xyo": 89.023424
+          },
+          "all_outputs_match_reference": true
+        }
+      ],
+      "medians_ms": {
+        "glaucus": 90.292924,
+        "previous": 147.0062115,
+        "xyo": 97.264877
+      }
+    },
+    "fractional": {
+      "file": "fractional-motion.sb3",
+      "sha256": "ddbcb8c197161b9f19b796acd7f4b67209a40de7fbac8c4170880d1286d1fdcf",
+      "expected": [
+        "108.5",
+        "495.625",
+        "288.75",
+        "15.625",
+        "143.75",
+        "494.625",
+        "310.125",
+        "376.5",
+        "130.25",
+        "259.375",
+        "451.375",
+        "222.25",
+        "108.5",
+        "384.75",
+        "335.625",
+        "315.75",
+        "161.625",
+        "341.75"
+      ],
+      "samples": [
+        {
+          "order": [
+            "previous",
+            "glaucus",
+            "xyo"
+          ],
+          "wall_ms": {
+            "previous": 662.177802,
+            "glaucus": 616.597144,
+            "xyo": 464.586618
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "previous",
+            "xyo",
+            "glaucus"
+          ],
+          "wall_ms": {
+            "previous": 613.697561,
+            "xyo": 452.446086,
+            "glaucus": 640.863006
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "glaucus",
+            "previous"
+          ],
+          "wall_ms": {
+            "xyo": 454.82385,
+            "glaucus": 690.15546,
+            "previous": 593.205683
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "xyo",
+            "previous",
+            "glaucus"
+          ],
+          "wall_ms": {
+            "xyo": 457.863795,
+            "previous": 603.962381,
+            "glaucus": 609.980516
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "glaucus",
+            "previous",
+            "xyo"
+          ],
+          "wall_ms": {
+            "glaucus": 580.973311,
+            "previous": 608.119557,
+            "xyo": 493.274611
+          },
+          "all_outputs_match_reference": true
+        },
+        {
+          "order": [
+            "glaucus",
+            "xyo",
+            "previous"
+          ],
+          "wall_ms": {
+            "glaucus": 628.191395,
+            "xyo": 489.408385,
+            "previous": 601.52785
+          },
+          "all_outputs_match_reference": true
+        }
+      ],
+      "medians_ms": {
+        "glaucus": 622.3942695000001,
+        "previous": 606.040969,
+        "xyo": 461.2252065
+      }
+    }
+  },
+  "finished_utc": "2026-12-09T08:04:16.146424+00:00"
+}

@@ -9,7 +9,7 @@
 
 ## Reproducing the historical measurements
 
-The reports on this branch use the current Glaucus name for the runtime label and entry-point filename. The timings, checksums, source digests and scores are those recorded before the rename. The original reports are available at the exact release commit in [head-to-head.json](https://github.com/shymohn99/Glaucus/blob/d04dac8be3adf1e37fbf355733057ab02e9bbdeb/results/head-to-head.json) and [input-version.json](https://github.com/shymohn99/Glaucus/blob/d04dac8be3adf1e37fbf355733057ab02e9bbdeb/results/input-version.json).
+The v0.3.0 reports under `results/` use the current Glaucus name for the runtime label and entry-point filename. The timings, checksums, source digests and scores are those recorded before the rename. The original reports are available at the exact release commit in [head-to-head.json](https://github.com/shymohn99/Glaucus/blob/d04dac8be3adf1e37fbf355733057ab02e9bbdeb/results/head-to-head.json) and [input-version.json](https://github.com/shymohn99/Glaucus/blob/d04dac8be3adf1e37fbf355733057ab02e9bbdeb/results/input-version.json).
 
 The command `node verify-results.mjs` verifies both relabeled reports byte for byte against hashes derived from those originals, then recomputes the scores and compares the deterministic checksums. This works offline, including from the distribution ZIP. For the current checkout, `sha256sum -c SHA256SUMS` verifies the renamed source files. To inspect the precise historical sources whose bytes changed during renaming, use the Git blobs below.
 

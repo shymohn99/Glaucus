@@ -4,7 +4,7 @@
 
 const {planRecurrence,constantLoop,scalarSource} = require('./loop-plans.cjs');
 
-// Glaucus VM 0.3.0. Build and execute headless Scratch 3 block graphs.
+// Glaucus VM 0.3.1. Build and execute headless Scratch 3 block graphs.
 
 const {markerPlan,freshList,markedItems,emitMarkerLoop}=require('./marker-loops.cjs');
 const {analyzeFixedPoint,sameList} = require('./fixed-point.cjs');
@@ -32,6 +32,13 @@ function primitives() {
         return x < y ? -1 : x > y ? 1 : 0;
     }
     const mod = (a, b) => { const r = a % b; return r / b < 0 ? r + b : r; };
+    function positiveIntegerMod(a, divisor) {
+        // V8 can strength-reduce integer remainder by a literal divisor. Keep
+        // the floating-point path for fractions, signed zero and larger values.
+        const word = a >>> 0;
+        if (a > 0 && a === word) return word % divisor;
+        return mod(a, divisor);
+    }
     // An exact integer argument is a reusable key. Keep the storage bounded for animations.
     function roundTrig(value) {
         if (value===0) return 0;
@@ -92,13 +99,18 @@ function primitives() {
         }
         let info=indices.get(list);
         if(!info) {
-            info={numbers:new Map(),text:new Map()};
-            for(let i=0;i<list.length;i++) {
+            info={length:0,numbers:new Map(),text:new Map()};
+            indices.set(list,info);
+        }
+        // Appending cannot change the first position of an existing key. Index
+        // the new suffix on demand. Other edits invalidate the index on write.
+        if (info.length !== list.length) {
+            for(let i=info.length;i<list.length;i++) {
                 const v=list[i], num=numericKey(v), text=String(v).toLowerCase();
                 if(!Number.isNaN(num)&&!info.numbers.has(num)) info.numbers.set(num,i+1);
                 if(!info.text.has(text)) info.text.set(text,i+1);
             }
-            indices.set(list,info);
+            info.length=list.length;
         }
         const num=numericKey(key), byNumber=Number.isNaN(num)?0:(info.numbers.get(num)??0);
         const byText=info.text.get(String(key).toLowerCase())??0;
@@ -113,7 +125,7 @@ function primitives() {
         const integer = v => typeof v === 'string' ? !v.includes('.') : typeof v === 'boolean' || Number.isNaN(v) || v===parseInt(v,10);
         return integer(a) && integer(b) ? lo + Math.floor(Math.random() * (hi - lo + 1)) : lo + Math.random() * (hi - lo);
     }
-    return {freshList,markedItems,sameList, randomListReads:()=>randomListReads, days, num, nz, setNumberIndex, truth, cmp, mod, sin, cos, tan, clearIndex, index, get, set, insert, del, find, listText, random};
+    return {freshList,markedItems,sameList, randomListReads:()=>randomListReads, days, num, nz, setNumberIndex, truth, cmp, mod, positiveIntegerMod, sin, cos, tan, clearIndex, index, get, set, insert, del, find, listText, random};
 }
 
 function makeScheduler(options) {
@@ -173,14 +185,16 @@ function makeScheduler(options) {
         if(!r.hat.step) t.it=r.hat(r.a);
         tasks.push(t);
     }
-    function send(name,wait=false) {
+    function sendTo(list,wait=false) {
         const group=wait?{pending:0}:null;
-        const list=listeners.get(String(name).toLowerCase());
         if(list) for(let i=0;i<list.length;i++) {
             const r=list[i];
             if(r.a.alive) start(r,group);
         }
         return group;
+    }
+    function send(name,wait=false) {
+        return sendTo(listeners.get(String(name).toLowerCase()),wait);
     }
     function clone(a,name) {
         if(clones>=300) return;
@@ -232,12 +246,25 @@ function makeScheduler(options) {
         finish(next);
         current=sender;
         if(stopped || !sender.alive || tasks.length!==2) return false;
-        compact();
+        // Only the tail receiver finished. Its slot can be retired without scanning
+        // the sender or any listener tables. Deleted clones still need full cleanup.
+        if(retired.length) compact();
+        else {
+            tasks.pop();
+            recycle(next);
+            sender.end=1;
+            deadTasks=false;
+        }
         const now=options.now();
         if(now>=frameBudget) return false;
         ++epoch;
         deadline=now+500;
         return true;
+    }
+    function recycle(t) {
+        t.it=null;
+        t.wait=null;
+        t.r.spare=t;
     }
     function compact() {
         if(deadTasks) {
@@ -245,15 +272,12 @@ function makeScheduler(options) {
             for(let i=0;i<tasks.length;i++) {
                 const t=tasks[i];
                 if(t.alive) {tasks[n++]=t;t.end=n;}
-                else {
-                    t.it=null;
-                    t.wait=null;
-                    t.r.spare=t;
-                }
+                else recycle(t);
             }
             tasks.length=n;
             deadTasks=false;
         }
+        if(!retired.length) return;
         for(const key of dirtyListeners) {
             const list=listeners.get(key);
             let n=0;
@@ -315,7 +339,7 @@ function makeScheduler(options) {
         list.push(v);
         if(list===options.watch) options.print(String(v));
     }
-    return {install,send,clone,erase,stopOthers,poll,run,append,epoch:()=>epoch,pollRoom:()=>256-ticks,
+    return {install,send,sendTo,channel:key=>listeners.get(key),clone,erase,stopOthers,poll,run,append,epoch:()=>epoch,pollRoom:()=>256-ticks,
         solo,soloNow,
         soloRoom:()=>tasks.length===1 ? (options.now()+1<frameBudget ? 32 : 1) : 0,
         expired:()=>options.now()>=deadline,stop:()=>{stopped=true;},isLive:()=>current?.alive!==false,
@@ -372,7 +396,8 @@ function compileProject(project, settings={}) {
     if (!stage) throw Error('No Scratch stage');
     const slotMap = table => new Map(Object.entries(table || {}).map(([id, entry], i) => [id,{i,name:entry[0],initial:entry[1]}]));
     const globals = slotMap(stage.variables), sharedLists = slotMap(stage.lists);
-    const lines = ['"use strict";','const {num,nz,setNumberIndex,truth,cmp,mod,sin,cos,tan,get,set,insert,del,find,listText,days,random}=pr;'];
+    const lines = ['"use strict";','const {num,nz,setNumberIndex,truth,cmp,mod,positiveIntegerMod,sin,cos,tan,get,set,insert,del,find,listText,days,random}=pr;'];
+    const channels=new Map();
     let indent = 0, sequence = 0;
     const line = s => lines.push('  '.repeat(indent) + s);
     const open = s => {line(s + ' {'); ++indent;};
@@ -381,6 +406,16 @@ function compileProject(project, settings={}) {
     for (const {i,name,initial} of sharedLists.values()) {
         line(`const l${i}=${quote(initial)};`);
         line(`if(options.printList===${quote(name)}) options.watch=l${i};`);
+    }
+    const searchedLists=new Set();
+    // Inspect all targets once to include cross-sprite reads of stage lists.
+    for (const target of project.targets) {
+        for (const block of Object.values(target.blocks||{})) {
+            if (block?.opcode==='data_itemnumoflist'||block?.opcode==='data_listcontainsitem') {
+                const field=block.fields.LIST;
+                searchedLists.add(field[1]??field[0]);
+            }
+        }
     }
     for (const [ti,t] of project.targets.entries()) {
         const blocks = t.blocks || {};
@@ -414,16 +449,6 @@ function compileProject(project, settings={}) {
                 throw Error(`Unsupported event ${b.opcode}`);
             }
         }
-        const searchedLists=new Set();
-        // List identities are computed for the whole project below, including cross-sprite accesses.
-        for (const target of project.targets) {
-            for (const block of Object.values(target.blocks||{})) {
-                if (block?.opcode==='data_itemnumoflist'||block?.opcode==='data_listcontainsitem') {
-                    const field=block.fields.LIST;
-                    searchedLists.add(field[1]??field[0]);
-                }
-            }
-        }
         // Flatten small, parameter-free dispatchers whose only statements
         // are other parameter-free calls. No suspension point is removed.
         const wrappers=new Set(), inlining=new Set();
@@ -436,7 +461,7 @@ function compileProject(project, settings={}) {
             }
             if(!id) wrappers.add(proc);
         }
-        let args = [], warp = false;
+        let args = [], warp = false, inProcedure = false;
         function variable(ref) {
             return expr(storage(ref),known.has(slotKey(t,ti,ref))?'numeric':'?');
         }
@@ -476,7 +501,12 @@ function compileProject(project, settings={}) {
                 const op={operator_add:'+',operator_subtract:'-',operator_multiply:'*',operator_divide:'/'}[b.opcode];
                 return expr(`(${n('NUM1')}${op}${n('NUM2')})`,'numeric');
             }
-            case 'operator_mod':return expr(`mod(${n('NUM1')},${n('NUM2')})`,'numeric');
+            case 'operator_mod':{
+                const left=inp('NUM1'), right=inp('NUM2');
+                const divisor=Number(right.js);
+                const fast=right.type==='n' && Number.isInteger(divisor) && divisor>0 && divisor<=0xffffffff;
+                return expr(`${fast?'positiveIntegerMod':'mod'}(${numeric(left)},${numeric(right)})`,'numeric');
+            }
             case 'operator_round':return expr(`Math.round(${n('NUM')})`,'n');
             case 'operator_random':return expr(`random(${inp('FROM').js},${inp('TO').js})`,'numeric');
             case 'operator_equals':case 'operator_lt':case 'operator_gt':{
@@ -707,29 +737,42 @@ function compileProject(project, settings={}) {
             if(!sharedPredicates.has(js)) sharedPredicates.set(js,'ready'+sequence++);
             return sharedPredicates.get(js);
         }
-        function compileQuickHat(hat) {
-            const atomic=new Set(['data_setvariableto','data_changevariableby','data_addtolist','data_deletealloflist',
-                'data_deleteoflist','data_replaceitemoflist','data_insertatlist','looks_say','looks_think',
-                'sensing_resettimer','control_stop','control_create_clone_of','control_delete_this_clone','event_broadcast']);
-            function plain(first) {
-                const seen=new Set();
-                for(let id=first;id;id=blocks[id].next) {
-                    const b=blocks[id];
-                    if(seen.has(id) || !b) return false;
-                    seen.add(id);
-                    if(b.opcode==='control_if' || b.opcode==='control_if_else') {
-                        if(!plain(b.inputs.SUBSTACK?.[1]) || !plain(b.inputs.SUBSTACK2?.[1])) return false;
-                    } else if(!atomic.has(b.opcode)) return false;
-                }
-                return true;
+        function sendCode(input,wait=false) {
+            // A literal broadcast name denotes the same live receiver array for
+            // the lifetime of the project, even as its clones come and go.
+            let name;
+            if(Array.isArray(input) && (input[0]===10 || input[0]===11)) name=String(input[1]??'');
+            else if(typeof input==='string' && blocks[input]?.opcode==='event_broadcast_menu') name=String(blocks[input].fields.BROADCAST_OPTION[0]);
+            const suffix=wait?',true':'';
+            if(name===undefined) return `rt.send(${value(input).js}${suffix})`;
+            const key=name.toLowerCase();
+            if(!channels.has(key)) channels.set(key,'channel'+channels.size);
+            return `rt.sendTo(${channels.get(key)}${suffix})`;
+        }
+        const nonSuspendingStatements=new Set(['data_setvariableto','data_changevariableby','data_addtolist','data_deletealloflist',
+            'data_deleteoflist','data_replaceitemoflist','data_insertatlist','looks_say','looks_think',
+            'sensing_resettimer','control_stop','control_create_clone_of','control_delete_this_clone','event_broadcast']);
+        function isNonSuspending(first) {
+            const seen=new Set();
+            for(let id=first;id;id=blocks[id].next) {
+                const b=blocks[id];
+                if(seen.has(id) || !b) return false;
+                seen.add(id);
+                if(b.opcode==='control_if' || b.opcode==='control_if_else') {
+                    if(!isNonSuspending(b.inputs.SUBSTACK?.[1]) || !isNonSuspending(b.inputs.SUBSTACK2?.[1])) return false;
+                } else if(!nonSuspendingStatements.has(b.opcode)) return false;
             }
+            return true;
+        }
+        for(const proc of procedures.values()) proc.direct=isNonSuspending(proc.start);
+        function compileQuickHat(hat) {
             const start=hat.b.next;
             const first=blocks[start];
             const loop=first && ['control_repeat','control_repeat_until','control_while','control_wait_until'].includes(first.opcode);
             if(loop) {
-                if(!plain(first.inputs.SUBSTACK?.[1]) || !plain(first.next)) return false;
+                if(!isNonSuspending(first.inputs.SUBSTACK?.[1]) || !isNonSuspending(first.next)) return false;
                 if(first.opcode==='control_wait_until' && !sharedPredicate(first.inputs.CONDITION)) return false;
-            } else if(!plain(start)) return false;
+            } else if(!isNonSuspending(start)) return false;
             line(`function ${hat.sym}(){}`);
             open(`${hat.sym}.step=function(a,t)`);quickHatMode=true;
             if(loop) {
@@ -762,10 +805,6 @@ function compileProject(project, settings={}) {
                 const body=raw('SUBSTACK'), condition=()=>bool(input('CONDITION'));
                 const list=()=>storage(b.fields.LIST,true);
                 const slot=()=>storage(b.fields.VARIABLE);
-                if (['data_addtolist','data_deletealloflist','data_deleteoflist','data_replaceitemoflist','data_insertatlist'].includes(b.opcode)) {
-                    const f=b.fields.LIST;
-                    if(searchedLists.has(f[1]??f[0])) line(`pr.clearIndex(${list()});`);
-                }
                 switch(b.opcode) {
                 case 'data_setvariableto':{
                     const rhs=raw('VALUE');
@@ -890,12 +929,15 @@ function compileProject(project, settings={}) {
                 case 'control_stop':{
                     const scope=b.fields.STOP_OPTION[0];
                     if(scope==='all') line(quickHatMode?'rt.stop();return true;':'rt.stop();throw stoppedThread;');
-                    else if(scope==='this script') line(quickHatMode?'return true;':'throw stoppedThread;');
+                    else if(scope==='this script') {
+                        if(inProcedure) line('return;');
+                        else line(quickHatMode?'return true;':'throw stoppedThread;');
+                    }
                     else line('rt.stopOthers(a);');break;
                 }
-                case 'event_broadcast':line(`rt.send(${js('BROADCAST_INPUT')});if(!rt.isLive())${quickHatMode?'return true':'throw stoppedThread'};`);break;
+                case 'event_broadcast':line(`${sendCode(raw('BROADCAST_INPUT'))};if(!rt.isLive())${quickHatMode?'return true':'throw stoppedThread'};`);break;
                 case 'event_broadcastandwait':{
-                    const group=`receivers${sequence++}`;line(`const ${group}=rt.send(${js('BROADCAST_INPUT')},true);`);
+                    const group=`receivers${sequence++}`;line(`const ${group}=${sendCode(raw('BROADCAST_INPUT'),true)};`);
                     line(warp?`while(${group}.pending) yield;`:`while(${group}.pending){if(!rt.soloNow()) yield;}`);break;
                 }
                 case 'procedures_call':{
@@ -906,25 +948,37 @@ function compileProject(project, settings={}) {
                         break;
                     }
                     const params=called.ids.map((key,i)=>raw(key)==null?quote(called.defaults[i]??''):js(key));
-                    const suffix=warp||called.warp?'W':'N';
-                    line(`yield* ${called.sym}${suffix}(${['a',...params].join(',')});`);break;
+                    const name=called.direct?called.sym:called.sym+(warp||called.warp?'W':'N');
+                    const invoke=called.direct?'':'yield* ';
+                    line(`${invoke}${name}(${['a',...params].join(',')});`);break;
                 }
                 case 'sensing_resettimer':line('rt.reset();');break;
                 case 'looks_say':case 'looks_think':line(`options.say(${js('MESSAGE')});`);break;
                 default:throw Error(`Unsupported statement ${b.opcode} in ${t.name}`);
                 }
+                // List arguments can look up the same list and build its index before the write.
+                if (['data_deletealloflist','data_deleteoflist','data_replaceitemoflist','data_insertatlist'].includes(b.opcode)) {
+                    const f=b.fields.LIST;
+                    if(searchedLists.has(f[1]??f[0])) line(`pr.clearIndex(${list()});`);
+                }
                 if(b.opcode!=='data_setvariableto') seeds.clear();
             }
         }
+        // A leaf procedure with no suspension point needs no generator frame.
+        inProcedure=true;
         for(const data of procedures.values()) {
             args=data.names;
+            const params=['a',...args.map((_,i)=>'arg'+i)].join(',');
+            if(data.direct) {
+                open(`function ${data.sym}(${params})`);stack(data.start);close();
+                continue;
+            }
             for(const mode of data.warp?[true]:[false,true]) {
                 warp=mode;
-                const params=['a',...args.map((_,i)=>'arg'+i)].join(',');
                 open(`function* ${data.sym}${mode?'W':'N'}(${params})`);stack(data.start);close();
             }
         }
-        args=[];warp=false;
+        args=[];warp=false;inProcedure=false;
         for(const hat of hats) {
             if(compileQuickHat(hat)) continue;
             const {b,sym}=hat;
@@ -944,6 +998,7 @@ function compileProject(project, settings={}) {
         const initials=map=>[...map.values()].map(v=>v.initial);
         line(`rt.install(${type},${quote(initials(localVars))},${quote(initials(localLists))});`);
     }
+    for(const [key,sym] of channels) line(`const ${sym}=rt.channel(${quote(key)});`);
     lines.push('const stoppedThread=Symbol();','return rt.run();');
     return lines.join('\n');
 }
@@ -996,7 +1051,7 @@ async function cli(argv) {
     const fs = require('node:fs'), zlib = require('node:zlib');
     const {performance} = require('node:perf_hooks');
     let file, printList, fps=30, optimizeLoops=true, nativeLoops=true, diagnostics;
-    if(argv.includes('--version')) {console.log('Glaucus VM 0.3.0');return;}
+    if(argv.includes('--version')) {console.log('Glaucus VM 0.3.1');return;}
     if(argv.includes('--help')||argv.includes('-h')) {
         console.log('Usage: node glaucus.cjs PROJECT.sb3 [--print-list NAME] [--fps 30] [--no-loop-optimization] [--no-native-loops] [--diagnostics]');return;
     }

@@ -93,6 +93,19 @@ async function tailBroadcast() {
     peer.chain(peer.receive('nested'),peer.emit(text('nested')));
     assert.deepEqual(await collect(f),['call','nested','call','nested','end']);
 }
+async function liveBroadcastChannels() {
+    const f=fixture(),{n,v,text,ref}=f;
+    const stage=f.target('stage',true,{route:'pUlSe',hits:0}), mirror=f.target('mirror',false);
+    mirror.chain(mirror.receive('Pulse'),mirror.add('hits',n(1)));
+    mirror.chain(mirror.receive('retire'),mirror.block('control_delete_this_clone'));
+    const menu=stage.block('event_broadcast_menu',{},{BROADCAST_OPTION:['PuLsE','pulse']});
+    const sendInput=input=>stage.block('event_broadcastandwait',{BROADCAST_INPUT:input});
+    stage.chain(stage.flag(),stage.send('unused',true),stage.clone('mirror'),
+        sendInput(v('route')),stage.emit(v('hits')),stage.set('route',text('retire')),
+        sendInput(v('route')),sendInput(ref(menu)),stage.emit(v('hits')),stage.clone('mirror'),
+        sendInput([1,[11,'PULSE','pulse']]),stage.emit(v('hits')));
+    assert.deepEqual(await collect(f),['2','3','5']);
+}
 async function framePacing() {
     const f=fixture(),{n,v,ref}=f;
     const stage=f.target('stage',true,{x:0});
@@ -111,6 +124,7 @@ async function framePacing() {
         await otherScripts();
         await tailBroadcast();
         await framePacing();
+        await liveBroadcastChannels();
     }
-    console.log('Six scheduler projects matched all 19 expected outputs in each of two configurations.');
+    console.log('Seven scheduler projects matched all 22 expected outputs in each of two configurations.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

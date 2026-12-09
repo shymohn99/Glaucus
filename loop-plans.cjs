@@ -178,7 +178,7 @@ function constantLoop(blocks, first, countInput, seeds, resolve, emitValue, pr, 
     if(!slots.size || slots.size>40) return null;
     const cells=new Map([...slots].map(([name,i])=>[name,'cell['+i+']']));
     const expr=raw=>emitValue(raw,cells);
-    const code=['"use strict";','const {num,nz,truth,cmp,mod,sin,cos,tan}=pr;'];
+    const code=['"use strict";','const {num,nz,truth,cmp,mod,positiveIntegerMod,sin,cos,tan}=pr;'];
     let sequence=0;
     function emit(id) {
         for(;id;id=blocks[id].next) {

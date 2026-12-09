@@ -11,15 +11,19 @@ const root=dirname(fileURLToPath(import.meta.url));
 const suite=join(root,'performance.sb3');
 const checks=JSON.parse(readFileSync(join(root,'reference-checksums.json'),'utf8'));
 const args=process.argv.slice(2);
-let runs=3, xyo, history=false, out;
+let runs=3, xyo, xyoMode='hotspot', history=false, out;
 for(let i=0;i<args.length;i++) {
     if(args[i]==='--runs' && i+1<args.length) runs=Number(args[++i]);
     else if(args[i]==='--out' && i+1<args.length) out=resolve(args[++i]);
+    else if(args[i]==='--xyo-mode' && i+1<args.length) xyoMode=args[++i];
     else if(args[i]==='--history') history=true;
     else if(args[i]==='--xyo' && i+1<args.length) xyo=resolve(args[++i]);
-    else throw Error('Usage: node compare.mjs [--runs 3] [--out results.json] [--history] [--xyo /path/to/xyo]');
+    else throw Error('Usage: node compare.mjs [--runs 3] [--out results.json] [--history] [--xyo /path/to/xyo] [--xyo-mode hotspot|default]');
 }
 if(!Number.isInteger(runs)||runs<1) throw Error('runs must be a positive integer');
+if(!['hotspot','default'].includes(xyoMode)) throw Error('xyo-mode must be hotspot or default');
+const xyoEnvironment=Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('XYO_')));
+if(xyoMode==='hotspot') xyoEnvironment.XYO_JIT_MODE='hotspot';
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const median=xs=>{
     const values=xs.slice().sort((a,b)=>a-b), i=Math.floor(values.length/2);
@@ -34,7 +38,7 @@ function measure(label){
     const result=spawnSync(command,[...parameters,'--print-list','output','--fps','30'],{
         encoding:'utf8',timeout:600000,maxBuffer:8*1024*1024,
         cwd:isXyo?dirname(xyo):root,
-        env:isXyo?{...process.env,XYO_JIT_MODE:'hotspot'}:process.env
+        env:isXyo?xyoEnvironment:process.env
     });
     if(result.error||result.status!==0) throw Error(label+' failed: '+(result.error?.message||result.stderr||result.signal));
     const lines=result.stdout.trim().split(/\r?\n/);
@@ -62,7 +66,7 @@ const setup={
     runtime_sources:Object.fromEntries(['glaucus.cjs','loop-plans.cjs','marker-loops.cjs','fixed-point.cjs','native-plan.cjs','native-warp.c'].map(p=>[p,hash(join(root,p))])),
     scoring_sha256:hash(join(root,'official','scoring.ts')),categories_sha256:hash(join(root,'official','benchmarks.ts')),
     compiler:spawnSync('cc',['--version'],{encoding:'utf8'}).stdout?.split('\n')[0]??null,
-    xyo_sha256:xyo?hash(xyo):null,xyo_mode:xyo?'hotspot':null,labels,repetitions:runs
+    xyo_sha256:xyo?hash(xyo):null,xyo_mode:xyo?xyoMode:null,labels,repetitions:runs
 };
 let report={setup,runs:Object.fromEntries(labels.map(label=>[label,[]])),order:[],complete:false};
 if(out && existsSync(out)) {

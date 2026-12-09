@@ -1,0 +1,4174 @@
+{
+  "started": "2026-12-09T07:59:56.951Z",
+  "complete": true,
+  "settings": {
+    "orders": [
+      [
+        "base",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "base"
+      ],
+      [
+        "candidate",
+        "base"
+      ],
+      [
+        "base",
+        "candidate"
+      ]
+    ],
+    "source_sha256": {
+      "base": {
+        "glaucus.cjs": "fbcb49f3ee49c77d64a8f0184285f86c868ee568c36cdff67613f9bf26b5a1ed",
+        "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+        "loop-plans.cjs": "68b51fc8a0ea66d0a1a6852f2149c6ed48edd768b49a21dcb625845923bab8e0",
+        "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+        "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+        "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+      },
+      "candidate": {
+        "glaucus.cjs": "1aea748a8112430aa116af699afd886bc74e369ed883123ec04fc1efe72bbdc0",
+        "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
+        "loop-plans.cjs": "64295d70920793ac01b0132a4b7396d51a62220ed810d4b648c492488d90aa2b",
+        "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
+        "native-plan.cjs": "21c4153224d2fad11a8040943c1edc202cf619d00161f5152192d858920aebe9",
+        "native-warp.c": "37580e42cb5ee86214f2e1c907bafe7c7f12215a22573af599094be5aeb38ad8"
+      }
+    },
+    "sb3_sha256": "ddcfe6206eeee6bc94149ef37c7f1fe7573964e41ce086c55004328748f8de32",
+    "score_sha256": "a3f853f2848956e618b3a922b717b273c36b6b0d867fe7d9a5adfc8b4c9f99fd",
+    "registry_sha256": "3e3411e981fb55446d3d6309e5589399c56161bd48641750d86949afa5f418c8",
+    "score_version": 3,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "node": "v24.22.3",
+    "os": "6.18.64",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "affinity": "2",
+    "fps": 30
+  },
+  "runs": [
+    {
+      "round": 1,
+      "label": "base",
+      "started": "2026-12-09T07:59:56.964Z",
+      "finished": "2026-12-09T08:00:29.468Z",
+      "wall_seconds": 32.499619666,
+      "diagnostics": {
+        "compile_ms": 392.529658,
+        "native": true,
+        "native_sites": 40
+      },
+      "fixed_checks": 39,
+      "samples": {
+        "loops_empty": {
+          "ms": 603,
+          "ops": 778671160000,
+          "rate": 1291328438.809,
+          "peak": 1443132755.436,
+          "checksum": "40000"
+        },
+        "loops_repeat": {
+          "ms": 604,
+          "ops": 419633280000,
+          "rate": 694757152.185,
+          "peak": 737630320.818,
+          "checksum": "20000"
+        },
+        "loops_until": {
+          "ms": 603,
+          "ops": 409671860000,
+          "rate": 679389388.709,
+          "peak": 728663781.061,
+          "checksum": "20000"
+        },
+        "loops_while": {
+          "ms": 602,
+          "ops": 417965740000,
+          "rate": 694294983.916,
+          "peak": 714816983.538,
+          "checksum": "20000"
+        },
+        "loops_foreach": {
+          "ms": 603,
+          "ops": 426974800000,
+          "rate": 708084144.139,
+          "peak": 727586772.526,
+          "checksum": "200010000"
+        },
+        "loops_nested": {
+          "ms": 602,
+          "ops": 395325708400,
+          "rate": 656686972.371,
+          "peak": 707098929.184,
+          "checksum": "19600"
+        },
+        "loops_ifelse": {
+          "ms": 603,
+          "ops": 166244552000,
+          "rate": 275695735.019,
+          "peak": 293542028.458,
+          "checksum": "16001"
+        },
+        "vars_setchange": {
+          "ms": 604,
+          "ops": 197925420000,
+          "rate": 327691123.889,
+          "peak": 345643068.013,
+          "checksum": "10000"
+        },
+        "vars_many": {
+          "ms": 604,
+          "ops": 43065892000,
+          "rate": 71301152.478,
+          "peak": 76155374.323,
+          "checksum": "1588830"
+        },
+        "vars_local": {
+          "ms": 603,
+          "ops": 42055626000,
+          "rate": 69743980.072,
+          "peak": 72777625.58,
+          "checksum": "1588830"
+        },
+        "math_arith": {
+          "ms": 604,
+          "ops": 108056570000,
+          "rate": 178901622.979,
+          "peak": 186077234.62,
+          "checksum": "620203352"
+        },
+        "math_round": {
+          "ms": 602,
+          "ops": 169928848000,
+          "rate": 282273726.045,
+          "peak": 300162861.138,
+          "checksum": "47241333"
+        },
+        "math_trig": {
+          "ms": 603,
+          "ops": 104535365000,
+          "rate": 173358789.461,
+          "peak": 180087494.692,
+          "checksum": "421876317"
+        },
+        "math_expsqrt": {
+          "ms": 602,
+          "ops": 104725880000,
+          "rate": 173963189.352,
+          "peak": 181258766.531,
+          "checksum": "718102"
+        },
+        "math_nbody": {
+          "ms": 602,
+          "ops": 41521744000,
+          "rate": 68972970.327,
+          "peak": 71836798.048,
+          "checksum": "51200"
+        },
+        "math_mandel": {
+          "ms": 604,
+          "ops": 41193298099,
+          "rate": 68200831.155,
+          "peak": 70945866.046,
+          "checksum": "1957"
+        },
+        "math_collatz": {
+          "ms": 604,
+          "ops": 60091504080,
+          "rate": 99489254.63,
+          "peak": 109089555.475,
+          "checksum": "3142"
+        },
+        "math_compare": {
+          "ms": 604,
+          "ops": 96134595000,
+          "rate": 159163251.896,
+          "peak": 184364461.368,
+          "checksum": "5738"
+        },
+        "math_strcompare": {
+          "ms": 602,
+          "ops": 80050236000,
+          "rate": 132973763.151,
+          "peak": 144782195.139,
+          "checksum": "12000"
+        },
+        "str_join": {
+          "ms": 602,
+          "ops": 345165480000,
+          "rate": 573364365.666,
+          "peak": 625275060.76,
+          "checksum": "40000"
+        },
+        "str_letter": {
+          "ms": 602,
+          "ops": 196269160000,
+          "rate": 326028380.425,
+          "peak": 353473295.163,
+          "checksum": "1000"
+        },
+        "str_contains": {
+          "ms": 603,
+          "ops": 40404754000,
+          "rate": 67006215.953,
+          "peak": 69805219.8,
+          "checksum": "2004000"
+        },
+        "str_cast": {
+          "ms": 604,
+          "ops": 105126180000,
+          "rate": 174049983.445,
+          "peak": 181408667.607,
+          "checksum": "3125625"
+        },
+        "list_append": {
+          "ms": 604,
+          "ops": 204829880000,
+          "rate": 339122350.142,
+          "peak": 356797628.817,
+          "checksum": "11000"
+        },
+        "list_read": {
+          "ms": 603,
+          "ops": 210078070000,
+          "rate": 348388125.947,
+          "peak": 360236189.331,
+          "checksum": "499895000"
+        },
+        "list_replace": {
+          "ms": 604,
+          "ops": 190532340000,
+          "rate": 315450924.049,
+          "peak": 353567495.082,
+          "checksum": "99999"
+        },
+        "list_insdel": {
+          "ms": 607,
+          "ops": 94291215000,
+          "rate": 155339772.781,
+          "peak": 172295098.063,
+          "checksum": "6000"
+        },
+        "list_search": {
+          "ms": 604,
+          "ops": 3757718600,
+          "rate": 6221389.002,
+          "peak": 7416845.806,
+          "checksum": "5150"
+        },
+        "algo_sort": {
+          "ms": 604,
+          "ops": 86766000750,
+          "rate": 143652332.788,
+          "peak": 167796959.859,
+          "checksum": "150504"
+        },
+        "algo_sieve": {
+          "ms": 603,
+          "ops": 26718770000,
+          "rate": 44309728.321,
+          "peak": 55384189.938,
+          "checksum": "669"
+        },
+        "algo_matmul": {
+          "ms": 602,
+          "ops": 81600602112,
+          "rate": 135549121.157,
+          "peak": 146701185.484,
+          "checksum": "710"
+        },
+        "algo_fib": {
+          "ms": 602,
+          "ops": 173356555950,
+          "rate": 287967590.897,
+          "peak": 310614472.511,
+          "checksum": "2584"
+        },
+        "algo_ack": {
+          "ms": 602,
+          "ops": 48056137600,
+          "rate": 79827440.599,
+          "peak": 86143311.31,
+          "checksum": "61002432"
+        },
+        "algo_primes": {
+          "ms": 604,
+          "ops": 12165754800,
+          "rate": 20141980.062,
+          "peak": 21319421.614,
+          "checksum": "110"
+        },
+        "app_life": {
+          "ms": 605,
+          "ops": 9636458112,
+          "rate": 15928031.096,
+          "peak": 20718971.317,
+          "checksum": "53"
+        },
+        "app_brainfuck": {
+          "ms": 604,
+          "ops": 18976281597,
+          "rate": 31417687.752,
+          "peak": 34107835.215,
+          "checksum": "931125"
+        },
+        "app_raycast": {
+          "ms": 604,
+          "ops": 5877927040,
+          "rate": 9731668.211,
+          "peak": 11476584.75,
+          "checksum": "24094"
+        },
+        "app_projection": {
+          "ms": 604,
+          "ops": 86097932,
+          "rate": 142546.259,
+          "peak": 144783.528,
+          "checksum": "56"
+        },
+        "app_ast": {
+          "ms": 603,
+          "ops": 2620931040,
+          "rate": 4346485.348,
+          "peak": 4662430.555,
+          "checksum": "403"
+        },
+        "sched_looptick": {
+          "ms": 402,
+          "ops": 8058102,
+          "rate": 20045.027,
+          "peak": 21522.299,
+          "checksum": "2173751"
+        },
+        "sched_pingpong": {
+          "ms": 408,
+          "ops": 385784,
+          "rate": 945.549,
+          "peak": 1229.466,
+          "checksum": "75552"
+        },
+        "sched_restart": {
+          "ms": 410,
+          "ops": 320771,
+          "rate": 782.368,
+          "peak": 1257.387,
+          "checksum": "105854"
+        },
+        "sched_clonechurn": {
+          "ms": 402,
+          "ops": 701800,
+          "rate": 1745.771,
+          "peak": 2333.998,
+          "checksum": "233400"
+        },
+        "sched_threads": {
+          "ms": 407,
+          "ops": 11491275,
+          "rate": 28234.093,
+          "peak": 36645.798,
+          "checksum": "3057068"
+        },
+        "sched_fanout": {
+          "ms": 404,
+          "ops": 5402591,
+          "rate": 13372.752,
+          "peak": 14975.009,
+          "checksum": "1259975"
+        },
+        "sched_fanwait": {
+          "ms": 402,
+          "ops": 3829718,
+          "rate": 9526.66,
+          "peak": 10307.006,
+          "checksum": "853652"
+        },
+        "sched_waituntil": {
+          "ms": 402,
+          "ops": 1862757,
+          "rate": 4633.723,
+          "peak": 5141.409,
+          "checksum": "519282"
+        }
+      },
+      "score": {
+        "total": 21866926.771360222,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 659478794.2759509,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 117676384.97347957,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 135191396.9233085,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 216082102.01708823,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 129212436.81051175,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 85819189.65720665,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 4965048.902504165,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 5062.549709400343,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      }
+    },
+    {
+      "round": 1,
+      "label": "candidate",
+      "started": "2026-12-09T08:00:29.469Z",
+      "finished": "2026-12-09T08:01:02.000Z",
+      "wall_seconds": 32.529176015000004,
+      "diagnostics": {
+        "compile_ms": 477.798625,
+        "native": true,
+        "native_sites": 40
+      },
+      "fixed_checks": 39,
+      "samples": {
+        "loops_empty": {
+          "ms": 602,
+          "ops": 779568560000,
+          "rate": 1294963890.646,
+          "peak": 1411219982.957,
+          "checksum": "40000"
+        },
+        "loops_repeat": {
+          "ms": 602,
+          "ops": 415807740000,
+          "rate": 690710267.678,
+          "peak": 738001410.138,
+          "checksum": "20000"
+        },
+        "loops_until": {
+          "ms": 602,
+          "ops": 429028100000,
+          "rate": 712670990.185,
+          "peak": 741729160.329,
+          "checksum": "20000"
+        },
+        "loops_while": {
+          "ms": 602,
+          "ops": 420890740000,
+          "rate": 699153786.047,
+          "peak": 744344186.026,
+          "checksum": "20000"
+        },
+        "loops_foreach": {
+          "ms": 604,
+          "ops": 431491360000,
+          "rate": 714389736.834,
+          "peak": 735470165.727,
+          "checksum": "200010000"
+        },
+        "loops_nested": {
+          "ms": 602,
+          "ops": 429312441600,
+          "rate": 713143318.244,
+          "peak": 758534241.837,
+          "checksum": "19600"
+        },
+        "loops_ifelse": {
+          "ms": 604,
+          "ops": 171423432000,
+          "rate": 283813656.138,
+          "peak": 302524539.101,
+          "checksum": "16001"
+        },
+        "vars_setchange": {
+          "ms": 605,
+          "ops": 214524680000,
+          "rate": 354586181.625,
+          "peak": 374942576.648,
+          "checksum": "10000"
+        },
+        "vars_many": {
+          "ms": 602,
+          "ops": 41118530000,
+          "rate": 68303179.885,
+          "peak": 70610574.842,
+          "checksum": "1588830"
+        },
+        "vars_local": {
+          "ms": 605,
+          "ops": 39369012000,
+          "rate": 65072751.843,
+          "peak": 78859691.991,
+          "checksum": "1588830"
+        },
+        "math_arith": {
+          "ms": 602,
+          "ops": 109267175000,
+          "rate": 181506865.872,
+          "peak": 187835354.433,
+          "checksum": "620203352"
+        },
+        "math_round": {
+          "ms": 602,
+          "ops": 165932840000,
+          "rate": 275635841.538,
+          "peak": 294088405.007,
+          "checksum": "47241333"
+        },
+        "math_trig": {
+          "ms": 607,
+          "ops": 102975880000,
+          "rate": 169647297.482,
+          "peak": 180766344.106,
+          "checksum": "421876317"
+        },
+        "math_expsqrt": {
+          "ms": 604,
+          "ops": 105931915000,
+          "rate": 175383981.916,
+          "peak": 183193767.633,
+          "checksum": "718102"
+        },
+        "math_nbody": {
+          "ms": 604,
+          "ops": 42879074000,
+          "rate": 70991851.124,
+          "peak": 73350002.144,
+          "checksum": "51200"
+        },
+        "math_mandel": {
+          "ms": 603,
+          "ops": 42103819747,
+          "rate": 69823903.356,
+          "peak": 73569794.764,
+          "checksum": "1957"
+        },
+        "math_collatz": {
+          "ms": 604,
+          "ops": 66732617516,
+          "rate": 110484476.597,
+          "peak": 115779426.731,
+          "checksum": "3142"
+        },
+        "math_compare": {
+          "ms": 602,
+          "ops": 104673935000,
+          "rate": 173876902.009,
+          "peak": 185155640.321,
+          "checksum": "5738"
+        },
+        "math_strcompare": {
+          "ms": 604,
+          "ops": 85620480000,
+          "rate": 141755775.075,
+          "peak": 157793594.76,
+          "checksum": "12000"
+        },
+        "str_join": {
+          "ms": 603,
+          "ops": 429723560000,
+          "rate": 712642617.782,
+          "peak": 733783189.916,
+          "checksum": "40000"
+        },
+        "str_letter": {
+          "ms": 603,
+          "ops": 204987460000,
+          "rate": 339945987.851,
+          "peak": 391200420.675,
+          "checksum": "1000"
+        },
+        "str_contains": {
+          "ms": 604,
+          "ops": 41683308000,
+          "rate": 69012105.903,
+          "peak": 75460774.922,
+          "checksum": "2004000"
+        },
+        "str_cast": {
+          "ms": 603,
+          "ops": 103863880000,
+          "rate": 172245215.823,
+          "peak": 189834464.481,
+          "checksum": "3125625"
+        },
+        "list_append": {
+          "ms": 606,
+          "ops": 213742000000,
+          "rate": 352709771.705,
+          "peak": 375629619.733,
+          "checksum": "11000"
+        },
+        "list_read": {
+          "ms": 605,
+          "ops": 210361890000,
+          "rate": 347705718.93,
+          "peak": 374570807.249,
+          "checksum": "499895000"
+        },
+        "list_replace": {
+          "ms": 603,
+          "ops": 213684200000,
+          "rate": 354368440.182,
+          "peak": 364381685.756,
+          "checksum": "99999"
+        },
+        "list_insdel": {
+          "ms": 604,
+          "ops": 97369125000,
+          "rate": 161207175.932,
+          "peak": 175359703.768,
+          "checksum": "6000"
+        },
+        "list_search": {
+          "ms": 602,
+          "ops": 4211890200,
+          "rate": 6996492.676,
+          "peak": 7255355.743,
+          "checksum": "5150"
+        },
+        "algo_sort": {
+          "ms": 604,
+          "ops": 105146281350,
+          "rate": 174083263.829,
+          "peak": 187135346.609,
+          "checksum": "150504"
+        },
+        "algo_sieve": {
+          "ms": 602,
+          "ops": 45119425000,
+          "rate": 74949182.329,
+          "peak": 83829354.643,
+          "checksum": "669"
+        },
+        "algo_matmul": {
+          "ms": 606,
+          "ops": 71666454528,
+          "rate": 118261543.428,
+          "peak": 154719309.921,
+          "checksum": "710"
+        },
+        "algo_fib": {
+          "ms": 603,
+          "ops": 173629358658,
+          "rate": 287942510.478,
+          "peak": 303884965.088,
+          "checksum": "2584"
+        },
+        "algo_ack": {
+          "ms": 604,
+          "ops": 51316503552,
+          "rate": 84961106.678,
+          "peak": 88392173.873,
+          "checksum": "61002432"
+        },
+        "algo_primes": {
+          "ms": 603,
+          "ops": 12479811000,
+          "rate": 20696201.019,
+          "peak": 21682481.301,
+          "checksum": "110"
+        },
+        "app_life": {
+          "ms": 608,
+          "ops": 10707450048,
+          "rate": 17610942.239,
+          "peak": 20057785.673,
+          "checksum": "53"
+        },
+        "app_brainfuck": {
+          "ms": 604,
+          "ops": 19072266766,
+          "rate": 31576603.61,
+          "peak": 34684212.731,
+          "checksum": "931125"
+        },
+        "app_raycast": {
+          "ms": 603,
+          "ops": 6886368960,
+          "rate": 11420179.063,
+          "peak": 12497525.222,
+          "checksum": "24094"
+        },
+        "app_projection": {
+          "ms": 603,
+          "ops": 93124044,
+          "rate": 154434.545,
+          "peak": 156952.225,
+          "checksum": "56"
+        },
+        "app_ast": {
+          "ms": 602,
+          "ops": 2859928596,
+          "rate": 4750710.138,
+          "peak": 4946539.014,
+          "checksum": "403"
+        },
+        "sched_looptick": {
+          "ms": 402,
+          "ops": 9474911,
+          "rate": 23569.427,
+          "peak": 24844.945,
+          "checksum": "2509338"
+        },
+        "sched_pingpong": {
+          "ms": 403,
+          "ops": 1360454,
+          "rate": 3375.816,
+          "peak": 3801.377,
+          "checksum": "318707"
+        },
+        "sched_restart": {
+          "ms": 407,
+          "ops": 906483,
+          "rate": 2227.231,
+          "peak": 3032.309,
+          "checksum": "306263"
+        },
+        "sched_clonechurn": {
+          "ms": 402,
+          "ops": 439300,
+          "rate": 1092.786,
+          "peak": 1283.169,
+          "checksum": "129600"
+        },
+        "sched_threads": {
+          "ms": 402,
+          "ops": 13676208,
+          "rate": 34020.413,
+          "peak": 41038.023,
+          "checksum": "4144838"
+        },
+        "sched_fanout": {
+          "ms": 402,
+          "ops": 5450667,
+          "rate": 13558.871,
+          "peak": 16287.246,
+          "checksum": "1511061"
+        },
+        "sched_fanwait": {
+          "ms": 402,
+          "ops": 5382492,
+          "rate": 13389.282,
+          "peak": 14774.008,
+          "checksum": "1492174"
+        },
+        "sched_waituntil": {
+          "ms": 402,
+          "ops": 1531211,
+          "rate": 3808.982,
+          "peak": 4795.131,
+          "checksum": "484308"
+        }
+      },
+      "score": {
+        "total": 23939203.293357775,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 675896343.2489917,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 116373465.54375684,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 139567623.77863735,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 231653325.8039302,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 137426290.30785555,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 95968934.70672403,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 5415826.980332605,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 6797.037829509197,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      }
+    },
+    {
+      "round": 2,
+      "label": "candidate",
+      "started": "2026-12-09T08:01:02.001Z",
+      "finished": "2026-12-09T08:01:34.388Z",
+      "wall_seconds": 32.385880043,
+      "diagnostics": {
+        "compile_ms": 315.317426,
+        "native": true,
+        "native_sites": 40
+      },
+      "fixed_checks": 39,
+      "samples": {
+        "loops_empty": {
+          "ms": 603,
+          "ops": 838034560000,
+          "rate": 1389775190.894,
+          "peak": 1445827357.558,
+          "checksum": "40000"
+        },
+        "loops_repeat": {
+          "ms": 602,
+          "ops": 425153160000,
+          "rate": 706234215.236,
+          "peak": 722552376.867,
+          "checksum": "20000"
+        },
+        "loops_until": {
+          "ms": 603,
+          "ops": 396341680000,
+          "rate": 657282957.377,
+          "peak": 709523176.108,
+          "checksum": "20000"
+        },
+        "loops_while": {
+          "ms": 604,
+          "ops": 421493180000,
+          "rate": 697836093.96,
+          "peak": 757160747.021,
+          "checksum": "20000"
+        },
+        "loops_foreach": {
+          "ms": 604,
+          "ops": 411378040000,
+          "rate": 681089534.991,
+          "peak": 772696677.41,
+          "checksum": "200010000"
+        },
+        "loops_nested": {
+          "ms": 602,
+          "ops": 419334610800,
+          "rate": 696568854.809,
+          "peak": 721279573.965,
+          "checksum": "19600"
+        },
+        "loops_ifelse": {
+          "ms": 603,
+          "ops": 168544920000,
+          "rate": 279510606.779,
+          "peak": 297207343.687,
+          "checksum": "16001"
+        },
+        "vars_setchange": {
+          "ms": 604,
+          "ops": 195088500000,
+          "rate": 322994236.025,
+          "peak": 359814589.694,
+          "checksum": "10000"
+        },
+        "vars_many": {
+          "ms": 605,
+          "ops": 43526732000,
+          "rate": 71945035.495,
+          "peak": 75413674.963,
+          "checksum": "1588830"
+        },
+        "vars_local": {
+          "ms": 603,
+          "ops": 44186422000,
+          "rate": 73277637.941,
+          "peak": 78075032.668,
+          "checksum": "1588830"
+        },
+        "math_arith": {
+          "ms": 603,
+          "ops": 100386490000,
+          "rate": 166478357.338,
+          "peak": 177949996.535,
+          "checksum": "620203352"
+        },
+        "math_round": {
+          "ms": 604,
+          "ops": 173304136000,
+          "rate": 286927404.779,
+          "peak": 311971425.086,
+          "checksum": "47241333"
+        },
+        "math_trig": {
+          "ms": 603,
+          "ops": 114608210000,
+          "rate": 190063339.31,
+          "peak": 194666397.925,
+          "checksum": "421876317"
+        },
+        "math_expsqrt": {
+          "ms": 602,
+          "ops": 102482750000,
+          "rate": 170237061.207,
+          "peak": 186080189.524,
+          "checksum": "718102"
+        },
+        "math_nbody": {
+          "ms": 602,
+          "ops": 42767054000,
+          "rate": 71041590.799,
+          "peak": 77726032.969,
+          "checksum": "51200"
+        },
+        "math_mandel": {
+          "ms": 604,
+          "ops": 42696847500,
+          "rate": 70690151.592,
+          "peak": 73792272.851,
+          "checksum": "1957"
+        },
+        "math_collatz": {
+          "ms": 605,
+          "ops": 69671245282,
+          "rate": 115159061.576,
+          "peak": 120698506.269,
+          "checksum": "3142"
+        },
+        "math_compare": {
+          "ms": 603,
+          "ops": 112006110000,
+          "rate": 185748082.879,
+          "peak": 195569467.746,
+          "checksum": "5738"
+        },
+        "math_strcompare": {
+          "ms": 604,
+          "ops": 89879416000,
+          "rate": 148806994.289,
+          "peak": 155030108.039,
+          "checksum": "12000"
+        },
+        "str_join": {
+          "ms": 602,
+          "ops": 420828540000,
+          "rate": 699050463.827,
+          "peak": 771377334.761,
+          "checksum": "40000"
+        },
+        "str_letter": {
+          "ms": 602,
+          "ops": 217290920000,
+          "rate": 360948234.194,
+          "peak": 379671305.202,
+          "checksum": "1000"
+        },
+        "str_contains": {
+          "ms": 603,
+          "ops": 44550304000,
+          "rate": 73881090.591,
+          "peak": 76999667.587,
+          "checksum": "2004000"
+        },
+        "str_cast": {
+          "ms": 604,
+          "ops": 108318325000,
+          "rate": 179334992.226,
+          "peak": 186945338.777,
+          "checksum": "3125625"
+        },
+        "list_append": {
+          "ms": 603,
+          "ops": 212624220000,
+          "rate": 352610596.321,
+          "peak": 383921505.641,
+          "checksum": "11000"
+        },
+        "list_read": {
+          "ms": 605,
+          "ops": 228667160000,
+          "rate": 377962373.62,
+          "peak": 387864379.172,
+          "checksum": "499895000"
+        },
+        "list_replace": {
+          "ms": 605,
+          "ops": 209425260000,
+          "rate": 346157389.813,
+          "peak": 373167836.154,
+          "checksum": "99999"
+        },
+        "list_insdel": {
+          "ms": 603,
+          "ops": 105857610000,
+          "rate": 175551566.925,
+          "peak": 184865402.247,
+          "checksum": "6000"
+        },
+        "list_search": {
+          "ms": 603,
+          "ops": 4373202400,
+          "rate": 7252407.586,
+          "peak": 7749996.49,
+          "checksum": "5150"
+        },
+        "algo_sort": {
+          "ms": 609,
+          "ops": 103295664450,
+          "rate": 169615209.855,
+          "peak": 189186312.345,
+          "checksum": "150504"
+        },
+        "algo_sieve": {
+          "ms": 605,
+          "ops": 45119680000,
+          "rate": 74578008.271,
+          "peak": 81387521.57,
+          "checksum": "669"
+        },
+        "algo_matmul": {
+          "ms": 604,
+          "ops": 85078802432,
+          "rate": 140858957.824,
+          "peak": 148736551.031,
+          "checksum": "710"
+        },
+        "algo_fib": {
+          "ms": 602,
+          "ops": 180587650410,
+          "rate": 299979371.125,
+          "peak": 317618428.25,
+          "checksum": "2584"
+        },
+        "algo_ack": {
+          "ms": 602,
+          "ops": 50922624128,
+          "rate": 84589044.308,
+          "peak": 92162992.518,
+          "checksum": "61002432"
+        },
+        "algo_primes": {
+          "ms": 603,
+          "ops": 12495654000,
+          "rate": 20722474.647,
+          "peak": 21767441.228,
+          "checksum": "110"
+        },
+        "app_life": {
+          "ms": 604,
+          "ops": 10144198080,
+          "rate": 16795027.161,
+          "peak": 21032480.882,
+          "checksum": "53"
+        },
+        "app_brainfuck": {
+          "ms": 603,
+          "ops": 19404139405,
+          "rate": 32179331.06,
+          "peak": 35159249.848,
+          "checksum": "931125"
+        },
+        "app_raycast": {
+          "ms": 604,
+          "ops": 6574061440,
+          "rate": 10884208.718,
+          "peak": 12257778.229,
+          "checksum": "24094"
+        },
+        "app_projection": {
+          "ms": 603,
+          "ops": 89383444,
+          "rate": 148231.229,
+          "peak": 151549.789,
+          "checksum": "56"
+        },
+        "app_ast": {
+          "ms": 604,
+          "ops": 2612833650,
+          "rate": 4325883.938,
+          "peak": 4715279.476,
+          "checksum": "403"
+        },
+        "sched_looptick": {
+          "ms": 402,
+          "ops": 8346517,
+          "rate": 20762.477,
+          "peak": 21920.102,
+          "checksum": "2128583"
+        },
+        "sched_pingpong": {
+          "ms": 402,
+          "ops": 1460681,
+          "rate": 3633.534,
+          "peak": 4112.785,
+          "checksum": "359625"
+        },
+        "sched_restart": {
+          "ms": 402,
+          "ops": 747199,
+          "rate": 1858.704,
+          "peak": 2986.767,
+          "checksum": "298677"
+        },
+        "sched_clonechurn": {
+          "ms": 402,
+          "ops": 448500,
+          "rate": 1115.671,
+          "peak": 1286.139,
+          "checksum": "94900"
+        },
+        "sched_threads": {
+          "ms": 405,
+          "ops": 10578437,
+          "rate": 26119.601,
+          "peak": 36956.878,
+          "checksum": "1887892"
+        },
+        "sched_fanout": {
+          "ms": 411,
+          "ops": 6110500,
+          "rate": 14867.402,
+          "peak": 16001.009,
+          "checksum": "1583478"
+        },
+        "sched_fanwait": {
+          "ms": 406,
+          "ops": 5171301,
+          "rate": 12737.196,
+          "peak": 14840.204,
+          "checksum": "1171701"
+        },
+        "sched_waituntil": {
+          "ms": 402,
+          "ops": 1402776,
+          "rate": 3489.492,
+          "peak": 4074.854,
+          "checksum": "346204"
+        }
+      },
+      "score": {
+        "total": 23949998.840157434,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 668556247.7185658,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 119414121.60242726,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 142808980.6693417,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 240457289.00198406,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 142488852.69906327,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 98920095.85305068,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 5191750.71355721,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 6366.84172937867,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      }
+    },
+    {
+      "round": 2,
+      "label": "base",
+      "started": "2026-12-09T08:01:34.388Z",
+      "finished": "2026-12-09T08:02:06.697Z",
+      "wall_seconds": 32.307880225,
+      "diagnostics": {
+        "compile_ms": 307.578615,
+        "native": true,
+        "native_sites": 40
+      },
+      "fixed_checks": 39,
+      "samples": {
+        "loops_empty": {
+          "ms": 603,
+          "ops": 896055720000,
+          "rate": 1485996006.316,
+          "peak": 1564313450.929,
+          "checksum": "40000"
+        },
+        "loops_repeat": {
+          "ms": 602,
+          "ops": 448687460000,
+          "rate": 745327721.895,
+          "peak": 777884997.195,
+          "checksum": "20000"
+        },
+        "loops_until": {
+          "ms": 602,
+          "ops": 450804760000,
+          "rate": 748844830.186,
+          "peak": 777197729.741,
+          "checksum": "20000"
+        },
+        "loops_while": {
+          "ms": 603,
+          "ops": 448493360000,
+          "rate": 743769976.513,
+          "peak": 791543717.369,
+          "checksum": "20000"
+        },
+        "loops_foreach": {
+          "ms": 603,
+          "ops": 453923660000,
+          "rate": 752775447.862,
+          "peak": 767814137.833,
+          "checksum": "200010000"
+        },
+        "loops_nested": {
+          "ms": 602,
+          "ops": 436731531600,
+          "rate": 725467383.303,
+          "peak": 757083420.999,
+          "checksum": "19600"
+        },
+        "loops_ifelse": {
+          "ms": 604,
+          "ops": 155226752000,
+          "rate": 256997958.223,
+          "peak": 301574539.921,
+          "checksum": "16001"
+        },
+        "vars_setchange": {
+          "ms": 602,
+          "ops": 221398510000,
+          "rate": 367771470.79,
+          "peak": 390650563.101,
+          "checksum": "10000"
+        },
+        "vars_many": {
+          "ms": 602,
+          "ops": 44267456000,
+          "rate": 73533951.973,
+          "peak": 76695853.857,
+          "checksum": "1588830"
+        },
+        "vars_local": {
+          "ms": 603,
+          "ops": 43880838000,
+          "rate": 72770865.211,
+          "peak": 76756459.528,
+          "checksum": "1588830"
+        },
+        "math_arith": {
+          "ms": 603,
+          "ops": 110346650000,
+          "rate": 182996076.639,
+          "peak": 189060652.16,
+          "checksum": "620203352"
+        },
+        "math_round": {
+          "ms": 602,
+          "ops": 164304440000,
+          "rate": 272930859.183,
+          "peak": 301901637.176,
+          "checksum": "47241333"
+        },
+        "math_trig": {
+          "ms": 604,
+          "ops": 104441200000,
+          "rate": 172915910.489,
+          "peak": 181266489.308,
+          "checksum": "421876317"
+        },
+        "math_expsqrt": {
+          "ms": 603,
+          "ops": 107671300000,
+          "rate": 178559344.272,
+          "peak": 186862235.067,
+          "checksum": "718102"
+        },
+        "math_nbody": {
+          "ms": 602,
+          "ops": 44123294000,
+          "rate": 73294480.304,
+          "peak": 76597353.942,
+          "checksum": "51200"
+        },
+        "math_mandel": {
+          "ms": 602,
+          "ops": 44717158407,
+          "rate": 74280965.653,
+          "peak": 76010929.938,
+          "checksum": "1957"
+        },
+        "math_collatz": {
+          "ms": 603,
+          "ops": 70918898920,
+          "rate": 117610097.47,
+          "peak": 123577263.503,
+          "checksum": "3142"
+        },
+        "math_compare": {
+          "ms": 602,
+          "ops": 112146595000,
+          "rate": 186289953.746,
+          "peak": 196650904.005,
+          "checksum": "5738"
+        },
+        "math_strcompare": {
+          "ms": 604,
+          "ops": 81485956000,
+          "rate": 134910500.909,
+          "peak": 152914621.686,
+          "checksum": "12000"
+        },
+        "str_join": {
+          "ms": 602,
+          "ops": 424270040000,
+          "rate": 704767239.052,
+          "peak": 793652332.902,
+          "checksum": "40000"
+        },
+        "str_letter": {
+          "ms": 602,
+          "ops": 202284870000,
+          "rate": 336021250.362,
+          "peak": 391024362.779,
+          "checksum": "1000"
+        },
+        "str_contains": {
+          "ms": 603,
+          "ops": 44552628000,
+          "rate": 73884944.654,
+          "peak": 76550419.807,
+          "checksum": "2004000"
+        },
+        "str_cast": {
+          "ms": 603,
+          "ops": 114253780000,
+          "rate": 189475561.616,
+          "peak": 195409962.704,
+          "checksum": "3125625"
+        },
+        "list_append": {
+          "ms": 605,
+          "ops": 225425520000,
+          "rate": 372604289.194,
+          "peak": 387470065.844,
+          "checksum": "11000"
+        },
+        "list_read": {
+          "ms": 605,
+          "ops": 230853760000,
+          "rate": 381576589.698,
+          "peak": 392937550.376,
+          "checksum": "499895000"
+        },
+        "list_replace": {
+          "ms": 605,
+          "ops": 215874310000,
+          "rate": 356817159.977,
+          "peak": 378658433.338,
+          "checksum": "99999"
+        },
+        "list_insdel": {
+          "ms": 602,
+          "ops": 111671535000,
+          "rate": 185500817.834,
+          "peak": 190048870.544,
+          "checksum": "6000"
+        },
+        "list_search": {
+          "ms": 602,
+          "ops": 4572133800,
+          "rate": 7594903.743,
+          "peak": 7678593.378,
+          "checksum": "5150"
+        },
+        "algo_sort": {
+          "ms": 604,
+          "ops": 109260919350,
+          "rate": 180895579.046,
+          "peak": 192388671.876,
+          "checksum": "150504"
+        },
+        "algo_sieve": {
+          "ms": 602,
+          "ops": 47685735000,
+          "rate": 79212154.123,
+          "peak": 86618514.646,
+          "checksum": "669"
+        },
+        "algo_matmul": {
+          "ms": 603,
+          "ops": 93241221120,
+          "rate": 154628868.625,
+          "peak": 159087676.13,
+          "checksum": "710"
+        },
+        "algo_fib": {
+          "ms": 604,
+          "ops": 189348682455,
+          "rate": 313491225.94,
+          "peak": 324921975.436,
+          "checksum": "2584"
+        },
+        "algo_ack": {
+          "ms": 604,
+          "ops": 53342276864,
+          "rate": 88315036.322,
+          "peak": 91666948.015,
+          "checksum": "61002432"
+        },
+        "algo_primes": {
+          "ms": 603,
+          "ops": 13258548000,
+          "rate": 21987638.645,
+          "peak": 23098854.731,
+          "checksum": "110"
+        },
+        "app_life": {
+          "ms": 603,
+          "ops": 12226033728,
+          "rate": 20275343.249,
+          "peak": 22289564.528,
+          "checksum": "53"
+        },
+        "app_brainfuck": {
+          "ms": 603,
+          "ops": 19773918640,
+          "rate": 32792563.534,
+          "peak": 35522069.546,
+          "checksum": "931125"
+        },
+        "app_raycast": {
+          "ms": 605,
+          "ops": 6582744640,
+          "rate": 10880573.271,
+          "peak": 12328269.987,
+          "checksum": "24094"
+        },
+        "app_projection": {
+          "ms": 603,
+          "ops": 89490664,
+          "rate": 148409.04,
+          "peak": 153035.148,
+          "checksum": "56"
+        },
+        "app_ast": {
+          "ms": 603,
+          "ops": 2754284652,
+          "rate": 4567635.585,
+          "peak": 4839987.206,
+          "checksum": "403"
+        },
+        "sched_looptick": {
+          "ms": 402,
+          "ops": 9076250,
+          "rate": 22577.733,
+          "peak": 23977.885,
+          "checksum": "2366708"
+        },
+        "sched_pingpong": {
+          "ms": 402,
+          "ops": 597089,
+          "rate": 1485.296,
+          "peak": 1932.526,
+          "checksum": "183773"
+        },
+        "sched_restart": {
+          "ms": 427,
+          "ops": 461424,
+          "rate": 1080.618,
+          "peak": 1694.318,
+          "checksum": "171126"
+        },
+        "sched_clonechurn": {
+          "ms": 403,
+          "ops": 840700,
+          "rate": 2086.105,
+          "peak": 2759.408,
+          "checksum": "278700"
+        },
+        "sched_threads": {
+          "ms": 409,
+          "ops": 11315232,
+          "rate": 27665.604,
+          "peak": 36079.021,
+          "checksum": "3643979"
+        },
+        "sched_fanout": {
+          "ms": 402,
+          "ops": 6597219,
+          "rate": 16410.99,
+          "peak": 18184.01,
+          "checksum": "1836584"
+        },
+        "sched_fanwait": {
+          "ms": 402,
+          "ops": 4770230,
+          "rate": 11866.242,
+          "peak": 12319.007,
+          "checksum": "1111808"
+        },
+        "sched_waituntil": {
+          "ms": 402,
+          "ops": 1511844,
+          "rate": 3760.805,
+          "peak": 5067.26,
+          "checksum": "511793"
+        }
+      },
+      "score": {
+        "total": 24501970.143205516,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 705019616.4524101,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 125316376.08404326,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 142879912.11046198,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 239955330.29809028,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 148193338.32239488,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 105113419.53324126,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 5471538.167773373,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 5931.251402022147,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      }
+    },
+    {
+      "round": 3,
+      "label": "candidate",
+      "started": "2026-12-09T08:02:06.698Z",
+      "finished": "2026-12-09T08:02:39.021Z",
+      "wall_seconds": 32.322286772000005,
+      "diagnostics": {
+        "compile_ms": 292.417823,
+        "native": true,
+        "native_sites": 40
+      },
+      "fixed_checks": 39,
+      "samples": {
+        "loops_empty": {
+          "ms": 602,
+          "ops": 877191520000,
+          "rate": 1457128214.073,
+          "peak": 1518112290.773,
+          "checksum": "40000"
+        },
+        "loops_repeat": {
+          "ms": 603,
+          "ops": 429858820000,
+          "rate": 712866929.525,
+          "peak": 747289534.237,
+          "checksum": "20000"
+        },
+        "loops_until": {
+          "ms": 603,
+          "ops": 429457920000,
+          "rate": 712202087.165,
+          "peak": 741479360.545,
+          "checksum": "20000"
+        },
+        "loops_while": {
+          "ms": 603,
+          "ops": 434946180000,
+          "rate": 721303677.903,
+          "peak": 761680543.123,
+          "checksum": "20000"
+        },
+        "loops_foreach": {
+          "ms": 602,
+          "ops": 425918140000,
+          "rate": 707504945.647,
+          "peak": 758815877.431,
+          "checksum": "200010000"
+        },
+        "loops_nested": {
+          "ms": 603,
+          "ops": 421892587200,
+          "rate": 699655931.746,
+          "peak": 738342339.25,
+          "checksum": "19600"
+        },
+        "loops_ifelse": {
+          "ms": 602,
+          "ops": 169625912000,
+          "rate": 281770510.291,
+          "peak": 303014033.849,
+          "checksum": "16001"
+        },
+        "vars_setchange": {
+          "ms": 604,
+          "ops": 210103850000,
+          "rate": 347854089.383,
+          "peak": 371040680.013,
+          "checksum": "10000"
+        },
+        "vars_many": {
+          "ms": 602,
+          "ops": 42414122000,
+          "rate": 70455325.242,
+          "peak": 77283673.35,
+          "checksum": "1588830"
+        },
+        "vars_local": {
+          "ms": 604,
+          "ops": 44553356000,
+          "rate": 73763841.454,
+          "peak": 77255727.139,
+          "checksum": "1588830"
+        },
+        "math_arith": {
+          "ms": 603,
+          "ops": 112956055000,
+          "rate": 187323447.496,
+          "peak": 195659368.787,
+          "checksum": "620203352"
+        },
+        "math_round": {
+          "ms": 602,
+          "ops": 172910584000,
+          "rate": 287226773.987,
+          "peak": 305502272.889,
+          "checksum": "47241333"
+        },
+        "math_trig": {
+          "ms": 602,
+          "ops": 112617970000,
+          "rate": 187072968.397,
+          "peak": 192269684.186,
+          "checksum": "421876317"
+        },
+        "math_expsqrt": {
+          "ms": 603,
+          "ops": 112609930000,
+          "rate": 186749442.603,
+          "peak": 192762040.405,
+          "checksum": "718102"
+        },
+        "math_nbody": {
+          "ms": 602,
+          "ops": 43878782000,
+          "rate": 72888314.346,
+          "peak": 76881311.084,
+          "checksum": "51200"
+        },
+        "math_mandel": {
+          "ms": 602,
+          "ops": 40587223027,
+          "rate": 67420610.5,
+          "peak": 71356600.852,
+          "checksum": "1957"
+        },
+        "math_collatz": {
+          "ms": 604,
+          "ops": 69896746622,
+          "rate": 115723101.443,
+          "peak": 121208986.569,
+          "checksum": "3142"
+        },
+        "math_compare": {
+          "ms": 603,
+          "ops": 107223090000,
+          "rate": 177816044.213,
+          "peak": 183106094.315,
+          "checksum": "5738"
+        },
+        "math_strcompare": {
+          "ms": 603,
+          "ops": 87494644000,
+          "rate": 145098853.531,
+          "peak": 152827968.171,
+          "checksum": "12000"
+        },
+        "str_join": {
+          "ms": 603,
+          "ops": 437705360000,
+          "rate": 725879431.809,
+          "peak": 762912742.06,
+          "checksum": "40000"
+        },
+        "str_letter": {
+          "ms": 603,
+          "ops": 198801940000,
+          "rate": 329688078.871,
+          "peak": 366604565.092,
+          "checksum": "1000"
+        },
+        "str_contains": {
+          "ms": 601,
+          "ops": 41931662000,
+          "rate": 69769776.915,
+          "peak": 72161057.768,
+          "checksum": "2004000"
+        },
+        "str_cast": {
+          "ms": 605,
+          "ops": 106173455000,
+          "rate": 175493326.82,
+          "peak": 181142382.15,
+          "checksum": "3125625"
+        },
+        "list_append": {
+          "ms": 604,
+          "ops": 218406380000,
+          "rate": 361600001.287,
+          "peak": 393022761.055,
+          "checksum": "11000"
+        },
+        "list_read": {
+          "ms": 606,
+          "ops": 213740280000,
+          "rate": 352706567.534,
+          "peak": 381636850.875,
+          "checksum": "499895000"
+        },
+        "list_replace": {
+          "ms": 604,
+          "ops": 224010020000,
+          "rate": 370877551.838,
+          "peak": 392920619.674,
+          "checksum": "99999"
+        },
+        "list_insdel": {
+          "ms": 604,
+          "ops": 110768415000,
+          "rate": 183391433.009,
+          "peak": 191483277.301,
+          "checksum": "6000"
+        },
+        "list_search": {
+          "ms": 603,
+          "ops": 4573570800,
+          "rate": 7584693.442,
+          "peak": 7869020.32,
+          "checksum": "5150"
+        },
+        "algo_sort": {
+          "ms": 602,
+          "ops": 113731021800,
+          "rate": 188921890.946,
+          "peak": 195301537.071,
+          "checksum": "150504"
+        },
+        "algo_sieve": {
+          "ms": 602,
+          "ops": 41382970000,
+          "rate": 68742448.82,
+          "peak": 89393268.701,
+          "checksum": "669"
+        },
+        "algo_matmul": {
+          "ms": 603,
+          "ops": 87074177024,
+          "rate": 144401599.614,
+          "peak": 157605450.494,
+          "checksum": "710"
+        },
+        "algo_fib": {
+          "ms": 602,
+          "ops": 189230984658,
+          "rate": 314337063.726,
+          "peak": 321059698.427,
+          "checksum": "2584"
+        },
+        "algo_ack": {
+          "ms": 602,
+          "ops": 51256720128,
+          "rate": 85144020.84,
+          "peak": 90794943.083,
+          "checksum": "61002432"
+        },
+        "algo_primes": {
+          "ms": 602,
+          "ops": 12481486200,
+          "rate": 20733357.86,
+          "peak": 22060666.975,
+          "checksum": "110"
+        },
+        "app_life": {
+          "ms": 604,
+          "ops": 11185034112,
+          "rate": 18518270.159,
+          "peak": 21840170.213,
+          "checksum": "53"
+        },
+        "app_brainfuck": {
+          "ms": 605,
+          "ops": 20417402565,
+          "rate": 33747784.057,
+          "peak": 35272394.181,
+          "checksum": "931125"
+        },
+        "app_raycast": {
+          "ms": 602,
+          "ops": 6462406400,
+          "rate": 10734890.251,
+          "peak": 12107048.759,
+          "checksum": "24094"
+        },
+        "app_projection": {
+          "ms": 604,
+          "ops": 87241208,
+          "rate": 144439.1,
+          "peak": 149944.046,
+          "checksum": "56"
+        },
+        "app_ast": {
+          "ms": 604,
+          "ops": 2773347570,
+          "rate": 4591635.486,
+          "peak": 4824487.959,
+          "checksum": "403"
+        },
+        "sched_looptick": {
+          "ms": 404,
+          "ops": 8605687,
+          "rate": 21301.201,
+          "peak": 22931.171,
+          "checksum": "2133851"
+        },
+        "sched_pingpong": {
+          "ms": 402,
+          "ops": 1298382,
+          "rate": 3229.806,
+          "peak": 3622.2,
+          "checksum": "290253"
+        },
+        "sched_restart": {
+          "ms": 402,
+          "ops": 991146,
+          "rate": 2465.537,
+          "peak": 3582.052,
+          "checksum": "324106"
+        },
+        "sched_clonechurn": {
+          "ms": 402,
+          "ops": 655000,
+          "rate": 1629.353,
+          "peak": 1951.486,
+          "checksum": "158600"
+        },
+        "sched_threads": {
+          "ms": 402,
+          "ops": 14445525,
+          "rate": 35934.137,
+          "peak": 41577.024,
+          "checksum": "4199277"
+        },
+        "sched_fanout": {
+          "ms": 402,
+          "ops": 6475514,
+          "rate": 16108.241,
+          "peak": 17608.01,
+          "checksum": "1778408"
+        },
+        "sched_fanwait": {
+          "ms": 402,
+          "ops": 5301692,
+          "rate": 13188.287,
+          "peak": 15649.009,
+          "checksum": "1580549"
+        },
+        "sched_waituntil": {
+          "ms": 402,
+          "ops": 1625142,
+          "rate": 4042.641,
+          "peak": 5345.557,
+          "checksum": "487792"
+        }
+      },
+      "score": {
+        "total": 24774307.10576053,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 689953138.8057213,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 121819876.35399799,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 144565907.87711614,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 232661176.00548413,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 145759852.0190214,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 100666069.7531528,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 5366104.088938975,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 7351.306283529166,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      }
+    },
+    {
+      "round": 3,
+      "label": "base",
+      "started": "2026-12-09T08:02:39.021Z",
+      "finished": "2026-12-09T08:03:11.318Z",
+      "wall_seconds": 32.295611305,
+      "diagnostics": {
+        "compile_ms": 296.83589800000004,
+        "native": true,
+        "native_sites": 40
+      },
+      "fixed_checks": 39,
+      "samples": {
+        "loops_empty": {
+          "ms": 604,
+          "ops": 910529320000,
+          "rate": 1507499017.581,
+          "peak": 1552217913.16,
+          "checksum": "40000"
+        },
+        "loops_repeat": {
+          "ms": 602,
+          "ops": 436314260000,
+          "rate": 724774241.375,
+          "peak": 752131319.171,
+          "checksum": "20000"
+        },
+        "loops_until": {
+          "ms": 602,
+          "ops": 431644100000,
+          "rate": 717016503.475,
+          "peak": 756445579.052,
+          "checksum": "20000"
+        },
+        "loops_while": {
+          "ms": 604,
+          "ops": 410044980000,
+          "rate": 678882481.801,
+          "peak": 751815081.367,
+          "checksum": "20000"
+        },
+        "loops_foreach": {
+          "ms": 604,
+          "ops": 446189420000,
+          "rate": 738724275.573,
+          "peak": 770694735.349,
+          "checksum": "200010000"
+        },
+        "loops_nested": {
+          "ms": 602,
+          "ops": 438221837200,
+          "rate": 727942973.055,
+          "peak": 760676821.064,
+          "checksum": "19600"
+        },
+        "loops_ifelse": {
+          "ms": 602,
+          "ops": 179596280000,
+          "rate": 298332577.053,
+          "peak": 312507170.492,
+          "checksum": "16001"
+        },
+        "vars_setchange": {
+          "ms": 603,
+          "ops": 221588960000,
+          "rate": 367477397.257,
+          "peak": 378990673.157,
+          "checksum": "10000"
+        },
+        "vars_many": {
+          "ms": 604,
+          "ops": 44070002000,
+          "rate": 72963586.411,
+          "peak": 76293231.542,
+          "checksum": "1588830"
+        },
+        "vars_local": {
+          "ms": 603,
+          "ops": 44360200000,
+          "rate": 73565826.955,
+          "peak": 77357291.553,
+          "checksum": "1588830"
+        },
+        "math_arith": {
+          "ms": 602,
+          "ops": 114944965000,
+          "rate": 190938407.119,
+          "peak": 195088031.828,
+          "checksum": "620203352"
+        },
+        "math_round": {
+          "ms": 602,
+          "ops": 177625568000,
+          "rate": 295058970.33,
+          "peak": 314313008.935,
+          "checksum": "47241333"
+        },
+        "math_trig": {
+          "ms": 603,
+          "ops": 107429405000,
+          "rate": 178158145.326,
+          "peak": 191995634.422,
+          "checksum": "421876317"
+        },
+        "math_expsqrt": {
+          "ms": 602,
+          "ops": 112210415000,
+          "rate": 186395966.994,
+          "peak": 192254184.199,
+          "checksum": "718102"
+        },
+        "math_nbody": {
+          "ms": 602,
+          "ops": 43311116000,
+          "rate": 71945347.929,
+          "peak": 77094513.513,
+          "checksum": "51200"
+        },
+        "math_mandel": {
+          "ms": 603,
+          "ops": 42455868391,
+          "rate": 70407731.869,
+          "peak": 74806445.082,
+          "checksum": "1957"
+        },
+        "math_collatz": {
+          "ms": 602,
+          "ops": 69787254206,
+          "rate": 115925627.15,
+          "peak": 120127345.54,
+          "checksum": "3142"
+        },
+        "math_compare": {
+          "ms": 602,
+          "ops": 111611505000,
+          "rate": 185401100.265,
+          "peak": 196075880.903,
+          "checksum": "5738"
+        },
+        "math_strcompare": {
+          "ms": 604,
+          "ops": 89489520000,
+          "rate": 148161471.048,
+          "peak": 155696365.844,
+          "checksum": "12000"
+        },
+        "str_join": {
+          "ms": 603,
+          "ops": 440299720000,
+          "rate": 730181852.421,
+          "peak": 769151328.858,
+          "checksum": "40000"
+        },
+        "str_letter": {
+          "ms": 603,
+          "ops": 207796460000,
+          "rate": 344604361.977,
+          "peak": 369056981.724,
+          "checksum": "1000"
+        },
+        "str_contains": {
+          "ms": 605,
+          "ops": 42600582000,
+          "rate": 70414208.539,
+          "peak": 72683249.289,
+          "checksum": "2004000"
+        },
+        "str_cast": {
+          "ms": 604,
+          "ops": 110173610000,
+          "rate": 182406656.425,
+          "peak": 187350354.157,
+          "checksum": "3125625"
+        },
+        "list_append": {
+          "ms": 604,
+          "ops": 213946430000,
+          "rate": 354215977.405,
+          "peak": 371167934.025,
+          "checksum": "11000"
+        },
+        "list_read": {
+          "ms": 604,
+          "ops": 220720580000,
+          "rate": 365431458.605,
+          "peak": 372459716.939,
+          "checksum": "499895000"
+        },
+        "list_replace": {
+          "ms": 602,
+          "ops": 208140110000,
+          "rate": 345747558.938,
+          "peak": 370874680.156,
+          "checksum": "99999"
+        },
+        "list_insdel": {
+          "ms": 604,
+          "ops": 103698725000,
+          "rate": 171686647.127,
+          "peak": 183978241.336,
+          "checksum": "6000"
+        },
+        "list_search": {
+          "ms": 602,
+          "ops": 4279115200,
+          "rate": 7108162.068,
+          "peak": 7414493.606,
+          "checksum": "5150"
+        },
+        "algo_sort": {
+          "ms": 602,
+          "ops": 112180468950,
+          "rate": 186346222.744,
+          "peak": 194282219.488,
+          "checksum": "150504"
+        },
+        "algo_sieve": {
+          "ms": 604,
+          "ops": 35975465000,
+          "rate": 59562033.812,
+          "peak": 68440781.528,
+          "checksum": "669"
+        },
+        "algo_matmul": {
+          "ms": 603,
+          "ops": 87094972416,
+          "rate": 144436086.163,
+          "peak": 159767373.256,
+          "checksum": "710"
+        },
+        "algo_fib": {
+          "ms": 602,
+          "ops": 182280878325,
+          "rate": 302792041.005,
+          "peak": 323441912.492,
+          "checksum": "2584"
+        },
+        "algo_ack": {
+          "ms": 604,
+          "ops": 48273524352,
+          "rate": 79923061.166,
+          "peak": 90037985.711,
+          "checksum": "61002432"
+        },
+        "algo_primes": {
+          "ms": 603,
+          "ops": 13020276600,
+          "rate": 21592495.418,
+          "peak": 23030514.098,
+          "checksum": "110"
+        },
+        "app_life": {
+          "ms": 603,
+          "ops": 11032250112,
+          "rate": 18295602.875,
+          "peak": 20445453.728,
+          "checksum": "53"
+        },
+        "app_brainfuck": {
+          "ms": 604,
+          "ops": 19551757834,
+          "rate": 32370463.069,
+          "peak": 35626836.941,
+          "checksum": "931125"
+        },
+        "app_raycast": {
+          "ms": 603,
+          "ops": 6756461120,
+          "rate": 11204743.206,
+          "peak": 11965773.147,
+          "checksum": "24094"
+        },
+        "app_projection": {
+          "ms": 604,
+          "ops": 90632216,
+          "rate": 150053.352,
+          "peak": 152578.384,
+          "checksum": "56"
+        },
+        "app_ast": {
+          "ms": 602,
+          "ops": 2640762432,
+          "rate": 4386646.882,
+          "peak": 4714544.683,
+          "checksum": "403"
+        },
+        "sched_looptick": {
+          "ms": 402,
+          "ops": 8699706,
+          "rate": 21641.057,
+          "peak": 23318.746,
+          "checksum": "2310200"
+        },
+        "sched_pingpong": {
+          "ms": 402,
+          "ops": 725175,
+          "rate": 1803.918,
+          "peak": 2451.546,
+          "checksum": "177235"
+        },
+        "sched_restart": {
+          "ms": 410,
+          "ops": 512618,
+          "rate": 1250.288,
+          "peak": 1643.466,
+          "checksum": "165990"
+        },
+        "sched_clonechurn": {
+          "ms": 403,
+          "ops": 946400,
+          "rate": 2348.388,
+          "peak": 2601.982,
+          "checksum": "234000"
+        },
+        "sched_threads": {
+          "ms": 403,
+          "ops": 13034050,
+          "rate": 32342.55,
+          "peak": 42618.933,
+          "checksum": "3995257"
+        },
+        "sched_fanout": {
+          "ms": 402,
+          "ops": 6038992,
+          "rate": 15022.366,
+          "peak": 17750.01,
+          "checksum": "1792750"
+        },
+        "sched_fanwait": {
+          "ms": 402,
+          "ops": 5545708,
+          "rate": 13795.292,
+          "peak": 14204.628,
+          "checksum": "1342189"
+        },
+        "sched_waituntil": {
+          "ms": 402,
+          "ops": 1606314,
+          "rate": 3995.805,
+          "peak": 5137.151,
+          "checksum": "322563"
+        }
+      },
+      "score": {
+        "total": 24325421.801740147,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 703549809.9301379,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 125411580.75433144,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 146019377.1999333,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 238431262.04283524,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 140431782.46420577,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 97091424.04047188,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 5346322.890796693,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 6469.79276025195,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      }
+    },
+    {
+      "round": 4,
+      "label": "base",
+      "started": "2026-12-09T08:03:11.319Z",
+      "finished": "2026-12-09T08:03:43.591Z",
+      "wall_seconds": 32.271700235,
+      "diagnostics": {
+        "compile_ms": 253.500541,
+        "native": true,
+        "native_sites": 40
+      },
+      "fixed_checks": 39,
+      "samples": {
+        "loops_empty": {
+          "ms": 602,
+          "ops": 858801160000,
+          "rate": 1426579454.98,
+          "peak": 1510083097.697,
+          "checksum": "40000"
+        },
+        "loops_repeat": {
+          "ms": 605,
+          "ops": 434045800000,
+          "rate": 717431312.952,
+          "peak": 778603017.406,
+          "checksum": "20000"
+        },
+        "loops_until": {
+          "ms": 604,
+          "ops": 447029840000,
+          "rate": 740115699.547,
+          "peak": 768712714.747,
+          "checksum": "20000"
+        },
+        "loops_while": {
+          "ms": 602,
+          "ops": 437080200000,
+          "rate": 726046566.47,
+          "peak": 768641137.12,
+          "checksum": "20000"
+        },
+        "loops_foreach": {
+          "ms": 602,
+          "ops": 455573780000,
+          "rate": 756766787.292,
+          "peak": 785362625.213,
+          "checksum": "200010000"
+        },
+        "loops_nested": {
+          "ms": 604,
+          "ops": 446895699600,
+          "rate": 739893612.771,
+          "peak": 763807777.302,
+          "checksum": "19600"
+        },
+        "loops_ifelse": {
+          "ms": 603,
+          "ops": 168763080000,
+          "rate": 279872397.772,
+          "peak": 293913196.986,
+          "checksum": "16001"
+        },
+        "vars_setchange": {
+          "ms": 603,
+          "ops": 200823490000,
+          "rate": 333040565.953,
+          "peak": 363855850.656,
+          "checksum": "10000"
+        },
+        "vars_many": {
+          "ms": 602,
+          "ops": 43575074000,
+          "rate": 72383816.2,
+          "peak": 77144613.47,
+          "checksum": "1588830"
+        },
+        "vars_local": {
+          "ms": 602,
+          "ops": 41153600000,
+          "rate": 68361435.677,
+          "peak": 77120313.491,
+          "checksum": "1588830"
+        },
+        "math_arith": {
+          "ms": 604,
+          "ops": 109524035000,
+          "rate": 181331201.025,
+          "peak": 191310435.013,
+          "checksum": "620203352"
+        },
+        "math_round": {
+          "ms": 602,
+          "ops": 179578512000,
+          "rate": 298303062.114,
+          "peak": 309411813.162,
+          "checksum": "47241333"
+        },
+        "math_trig": {
+          "ms": 602,
+          "ops": 114138840000,
+          "rate": 189599329.558,
+          "peak": 194996581.834,
+          "checksum": "421876317"
+        },
+        "math_expsqrt": {
+          "ms": 603,
+          "ops": 109614620000,
+          "rate": 181782096.714,
+          "peak": 187766493.007,
+          "checksum": "718102"
+        },
+        "math_nbody": {
+          "ms": 604,
+          "ops": 44315258000,
+          "rate": 73369639.43,
+          "peak": 76171152.264,
+          "checksum": "51200"
+        },
+        "math_mandel": {
+          "ms": 602,
+          "ops": 44614286745,
+          "rate": 74110082.559,
+          "peak": 76446088.083,
+          "checksum": "1957"
+        },
+        "math_collatz": {
+          "ms": 602,
+          "ops": 66834569132,
+          "rate": 111020836.542,
+          "peak": 120105164.874,
+          "checksum": "3142"
+        },
+        "math_compare": {
+          "ms": 602,
+          "ops": 109804495000,
+          "rate": 182399423.67,
+          "peak": 190247185.93,
+          "checksum": "5738"
+        },
+        "math_strcompare": {
+          "ms": 602,
+          "ops": 88420208000,
+          "rate": 146877365.813,
+          "peak": 152542977.91,
+          "checksum": "12000"
+        },
+        "str_join": {
+          "ms": 603,
+          "ops": 425832860000,
+          "rate": 706190379.899,
+          "peak": 745872556.756,
+          "checksum": "40000"
+        },
+        "str_letter": {
+          "ms": 604,
+          "ops": 225066970000,
+          "rate": 372627469.223,
+          "peak": 388644478.626,
+          "checksum": "1000"
+        },
+        "str_contains": {
+          "ms": 605,
+          "ops": 45433136000,
+          "rate": 75096117.534,
+          "peak": 76536023.759,
+          "checksum": "2004000"
+        },
+        "str_cast": {
+          "ms": 602,
+          "ops": 112633800000,
+          "rate": 187099264.068,
+          "peak": 193197783.227,
+          "checksum": "3125625"
+        },
+        "list_append": {
+          "ms": 605,
+          "ops": 227737930000,
+          "rate": 376426455.754,
+          "peak": 387773983.081,
+          "checksum": "11000"
+        },
+        "list_read": {
+          "ms": 604,
+          "ops": 228016250000,
+          "rate": 377510383.595,
+          "peak": 387342165.954,
+          "checksum": "499895000"
+        },
+        "list_replace": {
+          "ms": 603,
+          "ops": 202052580000,
+          "rate": 335078857.535,
+          "peak": 386141803.934,
+          "checksum": "99999"
+        },
+        "list_insdel": {
+          "ms": 611,
+          "ops": 103338220000,
+          "rate": 169129646.173,
+          "peak": 193043033.519,
+          "checksum": "6000"
+        },
+        "list_search": {
+          "ms": 603,
+          "ops": 4408814600,
+          "rate": 7311465.952,
+          "peak": 7624847.424,
+          "checksum": "5150"
+        },
+        "algo_sort": {
+          "ms": 603,
+          "ops": 102898674450,
+          "rate": 170644543.498,
+          "peak": 193677492.972,
+          "checksum": "150504"
+        },
+        "algo_sieve": {
+          "ms": 603,
+          "ops": 43686365000,
+          "rate": 72448356.136,
+          "peak": 84261879.641,
+          "checksum": "669"
+        },
+        "algo_matmul": {
+          "ms": 603,
+          "ops": 92063469568,
+          "rate": 152675715.418,
+          "peak": 159989130.505,
+          "checksum": "710"
+        },
+        "algo_fib": {
+          "ms": 603,
+          "ops": 188626593051,
+          "rate": 312813542.397,
+          "peak": 325305916.824,
+          "checksum": "2584"
+        },
+        "algo_ack": {
+          "ms": 603,
+          "ops": 55134254720,
+          "rate": 91433245.161,
+          "peak": 95901654.254,
+          "checksum": "61002432"
+        },
+        "algo_primes": {
+          "ms": 602,
+          "ops": 13386834000,
+          "rate": 22237257.285,
+          "peak": 23433483.791,
+          "checksum": "110"
+        },
+        "app_life": {
+          "ms": 604,
+          "ops": 11231137728,
+          "rate": 18594600.656,
+          "peak": 22061263.091,
+          "checksum": "53"
+        },
+        "app_brainfuck": {
+          "ms": 605,
+          "ops": 19812011436,
+          "rate": 32747137.23,
+          "peak": 36219377.298,
+          "checksum": "931125"
+        },
+        "app_raycast": {
+          "ms": 605,
+          "ops": 6761555520,
+          "rate": 11176128.543,
+          "peak": 12373810.129,
+          "checksum": "24094"
+        },
+        "app_projection": {
+          "ms": 603,
+          "ops": 91723124,
+          "rate": 152111.295,
+          "peak": 152348.589,
+          "checksum": "56"
+        },
+        "app_ast": {
+          "ms": 602,
+          "ops": 2756291832,
+          "rate": 4578556.111,
+          "peak": 4810779.171,
+          "checksum": "403"
+        },
+        "sched_looptick": {
+          "ms": 402,
+          "ops": 8549709,
+          "rate": 21267.93,
+          "peak": 22760.904,
+          "checksum": "2230809"
+        },
+        "sched_pingpong": {
+          "ms": 402,
+          "ops": 310918,
+          "rate": 773.428,
+          "peak": 1028.803,
+          "checksum": "84434"
+        },
+        "sched_restart": {
+          "ms": 409,
+          "ops": 422534,
+          "rate": 1033.09,
+          "peak": 1477.884,
+          "checksum": "152222"
+        },
+        "sched_clonechurn": {
+          "ms": 404,
+          "ops": 679100,
+          "rate": 1680.94,
+          "peak": 2471.998,
+          "checksum": "247200"
+        },
+        "sched_threads": {
+          "ms": 407,
+          "ops": 11719838,
+          "rate": 28795.673,
+          "peak": 40699.023,
+          "checksum": "2718718"
+        },
+        "sched_fanout": {
+          "ms": 403,
+          "ops": 5460060,
+          "rate": 13548.539,
+          "peak": 16693.01,
+          "checksum": "1685993"
+        },
+        "sched_fanwait": {
+          "ms": 407,
+          "ops": 5666504,
+          "rate": 13922.615,
+          "peak": 14762.147,
+          "checksum": "1243512"
+        },
+        "sched_waituntil": {
+          "ms": 402,
+          "ops": 1223565,
+          "rate": 3043.694,
+          "peak": 3353.962,
+          "checksum": "338750"
+        }
+      },
+      "score": {
+        "total": 23783095.68658573,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 704561370.3629347,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 118118138.93980846,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 146004443.85349813,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 246587783.5372561,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 142559463.95844173,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 103092475.39729777,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 5434358.907951774,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 5120.025487673895,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      }
+    },
+    {
+      "round": 4,
+      "label": "candidate",
+      "started": "2026-12-09T08:03:43.592Z",
+      "finished": "2026-12-09T08:04:15.826Z",
+      "wall_seconds": 32.233669394000025,
+      "diagnostics": {
+        "compile_ms": 291.316839,
+        "native": true,
+        "native_sites": 40
+      },
+      "fixed_checks": 39,
+      "samples": {
+        "loops_empty": {
+          "ms": 604,
+          "ops": 834974520000,
+          "rate": 1382407917.502,
+          "peak": 1547699865.256,
+          "checksum": "40000"
+        },
+        "loops_repeat": {
+          "ms": 604,
+          "ops": 443707440000,
+          "rate": 734615036.772,
+          "peak": 784170347.307,
+          "checksum": "20000"
+        },
+        "loops_until": {
+          "ms": 602,
+          "ops": 456691420000,
+          "rate": 758623331.433,
+          "peak": 794452914.86,
+          "checksum": "20000"
+        },
+        "loops_while": {
+          "ms": 602,
+          "ops": 438746460000,
+          "rate": 728814439.167,
+          "peak": 757597546.644,
+          "checksum": "20000"
+        },
+        "loops_foreach": {
+          "ms": 602,
+          "ops": 430006140000,
+          "rate": 714295640.727,
+          "peak": 760981943.726,
+          "checksum": "200010000"
+        },
+        "loops_nested": {
+          "ms": 602,
+          "ops": 407259442800,
+          "rate": 676510443.867,
+          "peak": 717841287.773,
+          "checksum": "19600"
+        },
+        "loops_ifelse": {
+          "ms": 603,
+          "ops": 154914520000,
+          "rate": 256906298.238,
+          "peak": 296341079.556,
+          "checksum": "16001"
+        },
+        "vars_setchange": {
+          "ms": 605,
+          "ops": 193430060000,
+          "rate": 319719130.703,
+          "peak": 365696643.783,
+          "checksum": "10000"
+        },
+        "vars_many": {
+          "ms": 603,
+          "ops": 41264982000,
+          "rate": 68432796.18,
+          "peak": 78904511.952,
+          "checksum": "1588830"
+        },
+        "vars_local": {
+          "ms": 604,
+          "ops": 43422452000,
+          "rate": 71891483.66,
+          "peak": 76846637.797,
+          "checksum": "1588830"
+        },
+        "math_arith": {
+          "ms": 602,
+          "ops": 105209185000,
+          "rate": 174766021.271,
+          "peak": 189080186.936,
+          "checksum": "620203352"
+        },
+        "math_round": {
+          "ms": 603,
+          "ops": 169023104000,
+          "rate": 280303614.957,
+          "peak": 310088932.578,
+          "checksum": "47241333"
+        },
+        "math_trig": {
+          "ms": 605,
+          "ops": 116414190000,
+          "rate": 192420212.747,
+          "peak": 198017736.466,
+          "checksum": "421876317"
+        },
+        "math_expsqrt": {
+          "ms": 603,
+          "ops": 114989915000,
+          "rate": 190696349.17,
+          "peak": 198701103.191,
+          "checksum": "718102"
+        },
+        "math_nbody": {
+          "ms": 602,
+          "ops": 43379906000,
+          "rate": 72059616.988,
+          "peak": 77538713.13,
+          "checksum": "51200"
+        },
+        "math_mandel": {
+          "ms": 602,
+          "ops": 43851178079,
+          "rate": 72842460.674,
+          "peak": 76532391.708,
+          "checksum": "1957"
+        },
+        "math_collatz": {
+          "ms": 603,
+          "ops": 66380019134,
+          "rate": 110082934.722,
+          "peak": 117364124.485,
+          "checksum": "3142"
+        },
+        "math_compare": {
+          "ms": 602,
+          "ops": 104194665000,
+          "rate": 173080772.746,
+          "peak": 182352529.53,
+          "checksum": "5738"
+        },
+        "math_strcompare": {
+          "ms": 602,
+          "ops": 90919924000,
+          "rate": 151029716.386,
+          "peak": 156070105.404,
+          "checksum": "12000"
+        },
+        "str_join": {
+          "ms": 603,
+          "ops": 466950000000,
+          "rate": 774377998.668,
+          "peak": 794317514.977,
+          "checksum": "40000"
+        },
+        "str_letter": {
+          "ms": 603,
+          "ops": 203177900000,
+          "rate": 336945059.59,
+          "peak": 362839414.434,
+          "checksum": "1000"
+        },
+        "str_contains": {
+          "ms": 603,
+          "ops": 44083240000,
+          "rate": 73106523.538,
+          "peak": 75488042.965,
+          "checksum": "2004000"
+        },
+        "str_cast": {
+          "ms": 604,
+          "ops": 110621600000,
+          "rate": 183148361.794,
+          "peak": 194962437.697,
+          "checksum": "3125625"
+        },
+        "list_append": {
+          "ms": 605,
+          "ops": 202714880000,
+          "rate": 335066028.777,
+          "peak": 352110398.426,
+          "checksum": "11000"
+        },
+        "list_read": {
+          "ms": 603,
+          "ops": 203031550000,
+          "rate": 336702356.474,
+          "peak": 363249216.647,
+          "checksum": "499895000"
+        },
+        "list_replace": {
+          "ms": 602,
+          "ops": 226289230000,
+          "rate": 375895587.287,
+          "peak": 383064178.42,
+          "checksum": "99999"
+        },
+        "list_insdel": {
+          "ms": 604,
+          "ops": 105947235000,
+          "rate": 175409346.157,
+          "peak": 185503440.021,
+          "checksum": "6000"
+        },
+        "list_search": {
+          "ms": 604,
+          "ops": 4505011400,
+          "rate": 7458628.855,
+          "peak": 7725733.337,
+          "checksum": "5150"
+        },
+        "algo_sort": {
+          "ms": 604,
+          "ops": 109256038650,
+          "rate": 180887498.417,
+          "peak": 193164821.914,
+          "checksum": "150504"
+        },
+        "algo_sieve": {
+          "ms": 604,
+          "ops": 45524155000,
+          "rate": 75371124.72,
+          "peak": 80306330.743,
+          "checksum": "669"
+        },
+        "algo_matmul": {
+          "ms": 602,
+          "ops": 87536775168,
+          "rate": 145409869.975,
+          "peak": 157055782.634,
+          "checksum": "710"
+        },
+        "algo_fib": {
+          "ms": 602,
+          "ops": 185479696593,
+          "rate": 308105690.583,
+          "peak": 316818668.444,
+          "checksum": "2584"
+        },
+        "algo_ack": {
+          "ms": 604,
+          "ops": 52723257472,
+          "rate": 87290169.681,
+          "peak": 93471733.834,
+          "checksum": "61002432"
+        },
+        "algo_primes": {
+          "ms": 603,
+          "ops": 13330900200,
+          "rate": 22107625.693,
+          "peak": 23168704.019,
+          "checksum": "110"
+        },
+        "app_life": {
+          "ms": 604,
+          "ops": 12069077760,
+          "rate": 19981918.722,
+          "peak": 21911252.075,
+          "checksum": "53"
+        },
+        "app_brainfuck": {
+          "ms": 604,
+          "ops": 20606767034,
+          "rate": 34117167.209,
+          "peak": 36401466.253,
+          "checksum": "931125"
+        },
+        "app_raycast": {
+          "ms": 604,
+          "ops": 6896525760,
+          "rate": 11418090.093,
+          "peak": 12205412.095,
+          "checksum": "24094"
+        },
+        "app_projection": {
+          "ms": 603,
+          "ops": 91988100,
+          "rate": 152550.724,
+          "peak": 154648.246,
+          "checksum": "56"
+        },
+        "app_ast": {
+          "ms": 602,
+          "ops": 2814391692,
+          "rate": 4675067.47,
+          "peak": 4918958.898,
+          "checksum": "403"
+        },
+        "sched_looptick": {
+          "ms": 403,
+          "ops": 9187892,
+          "rate": 22798.744,
+          "peak": 23996.113,
+          "checksum": "2411316"
+        },
+        "sched_pingpong": {
+          "ms": 403,
+          "ops": 1649008,
+          "rate": 4091.832,
+          "peak": 4359.141,
+          "checksum": "440273"
+        },
+        "sched_restart": {
+          "ms": 403,
+          "ops": 1152692,
+          "rate": 2860.279,
+          "peak": 3337.626,
+          "checksum": "337100"
+        },
+        "sched_clonechurn": {
+          "ms": 403,
+          "ops": 664400,
+          "rate": 1648.636,
+          "peak": 2266.338,
+          "checksum": "228900"
+        },
+        "sched_threads": {
+          "ms": 405,
+          "ops": 10404616,
+          "rate": 25690.414,
+          "peak": 32967.019,
+          "checksum": "2294821"
+        },
+        "sched_fanout": {
+          "ms": 403,
+          "ops": 6305935,
+          "rate": 15647.485,
+          "peak": 17771.01,
+          "checksum": "1794871"
+        },
+        "sched_fanwait": {
+          "ms": 403,
+          "ops": 5071412,
+          "rate": 12584.152,
+          "peak": 16501.366,
+          "checksum": "1185134"
+        },
+        "sched_waituntil": {
+          "ms": 402,
+          "ops": 1803306,
+          "rate": 4485.835,
+          "peak": 4743.815,
+          "checksum": "468843"
+        }
+      },
+      "score": {
+        "total": 24965821.66480796,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 683521767.1289756,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 116297430.26290044,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 144314383.1335426,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 243118393.47343317,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 140874082.87317047,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 102778537.25597215,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 5608944.654874147,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 7497.312249262466,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      }
+    }
+  ],
+  "summary": {
+    "scores": {
+      "base": {
+        "total": 23850725.700236745,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 699320745.5080339,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 121954797.68271728,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 143430496.25662178,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 237846554.49757665,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 141367160.4087307,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 99534368.90720722,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 5360238.17773955,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 5671.367234820718,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      },
+      "candidate": {
+        "total": 24476907.449588984,
+        "coverage": 1,
+        "categories": {
+          "loops": {
+            "score": 682968378.0182512,
+            "coverage": 1,
+            "counted": 7,
+            "total": 7
+          },
+          "variables": {
+            "score": 119130939.99912262,
+            "coverage": 1,
+            "counted": 3,
+            "total": 3
+          },
+          "math": {
+            "score": 143174738.73917294,
+            "coverage": 1,
+            "counted": 9,
+            "total": 9
+          },
+          "strings": {
+            "score": 235680388.39210576,
+            "coverage": 1,
+            "counted": 4,
+            "total": 4
+          },
+          "lists": {
+            "score": 142035044.7947759,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "algorithms": {
+            "score": 100239828.50153747,
+            "coverage": 1,
+            "counted": 6,
+            "total": 6
+          },
+          "applications": {
+            "score": 5408288.455613691,
+            "coverage": 1,
+            "counted": 5,
+            "total": 5
+          },
+          "scheduler": {
+            "score": 7006.9106665650925,
+            "coverage": 1,
+            "counted": 8,
+            "total": 8
+          }
+        },
+        "projects": null
+      }
+    },
+    "score_ratio": 1.0262542011183342,
+    "wall_seconds": {
+      "base": 32.301745765,
+      "candidate": 32.3540834075
+    },
+    "higher": 24,
+    "pair_score_ratios": [
+      1.0947676161202349,
+      0.9774723705962418,
+      1.018453341022365,
+      1.0497296901046114
+    ],
+    "rows": [
+      {
+        "id": "loops_empty",
+        "category": "loops",
+        "unit": "iterations",
+        "base": 1456287730.648,
+        "candidate": 1386091554.198,
+        "ratio": 0.9517978659212043,
+        "faster_pairs": 1,
+        "base_range": [
+          1291328438.809,
+          1507499017.581
+        ],
+        "candidate_range": [
+          1294963890.646,
+          1457128214.073
+        ]
+      },
+      {
+        "id": "loops_repeat",
+        "category": "loops",
+        "unit": "iterations",
+        "base": 721102777.1635001,
+        "candidate": 709550572.3805,
+        "ratio": 0.9839798082203464,
+        "faster_pairs": 1,
+        "base_range": [
+          694757152.185,
+          745327721.895
+        ],
+        "candidate_range": [
+          690710267.678,
+          734615036.772
+        ]
+      },
+      {
+        "id": "loops_until",
+        "category": "loops",
+        "unit": "iterations",
+        "base": 728566101.511,
+        "candidate": 712436538.675,
+        "ratio": 0.9778612224717176,
+        "faster_pairs": 2,
+        "base_range": [
+          679389388.709,
+          748844830.186
+        ],
+        "candidate_range": [
+          657282957.377,
+          758623331.433
+        ]
+      },
+      {
+        "id": "loops_while",
+        "category": "loops",
+        "unit": "iterations",
+        "base": 710170775.1930001,
+        "candidate": 710228731.975,
+        "ratio": 1.0000816096409828,
+        "faster_pairs": 3,
+        "base_range": [
+          678882481.801,
+          743769976.513
+        ],
+        "candidate_range": [
+          697836093.96,
+          728814439.167
+        ]
+      },
+      {
+        "id": "loops_foreach",
+        "category": "loops",
+        "unit": "iterations",
+        "base": 745749861.7175,
+        "candidate": 710900293.187,
+        "ratio": 0.9532690915285729,
+        "faster_pairs": 1,
+        "base_range": [
+          708084144.139,
+          756766787.292
+        ],
+        "candidate_range": [
+          681089534.991,
+          714389736.834
+        ]
+      },
+      {
+        "id": "loops_nested",
+        "category": "loops",
+        "unit": "iterations",
+        "base": 726705178.1789999,
+        "candidate": 698112393.2775,
+        "ratio": 0.9606542160974433,
+        "faster_pairs": 1,
+        "base_range": [
+          656686972.371,
+          739893612.771
+        ],
+        "candidate_range": [
+          676510443.867,
+          713143318.244
+        ]
+      },
+      {
+        "id": "loops_ifelse",
+        "category": "loops",
+        "unit": "iterations",
+        "base": 277784066.3955,
+        "candidate": 280640558.53499997,
+        "ratio": 1.0102831389019735,
+        "faster_pairs": 2,
+        "base_range": [
+          256997958.223,
+          298332577.053
+        ],
+        "candidate_range": [
+          256906298.238,
+          283813656.138
+        ]
+      },
+      {
+        "id": "vars_setchange",
+        "category": "variables",
+        "unit": "iterations",
+        "base": 350258981.605,
+        "candidate": 335424162.704,
+        "ratio": 0.9576461427683536,
+        "faster_pairs": 1,
+        "base_range": [
+          327691123.889,
+          367771470.79
+        ],
+        "candidate_range": [
+          319719130.703,
+          354586181.625
+        ]
+      },
+      {
+        "id": "vars_many",
+        "category": "variables",
+        "unit": "iterations",
+        "base": 72673701.3055,
+        "candidate": 69444060.711,
+        "ratio": 0.9555597067923719,
+        "faster_pairs": 0,
+        "base_range": [
+          71301152.478,
+          73533951.973
+        ],
+        "candidate_range": [
+          68303179.885,
+          71945035.495
+        ]
+      },
+      {
+        "id": "vars_local",
+        "category": "variables",
+        "unit": "iterations",
+        "base": 71257422.6415,
+        "candidate": 72584560.8005,
+        "ratio": 1.018624560218476,
+        "faster_pairs": 3,
+        "base_range": [
+          68361435.677,
+          73565826.955
+        ],
+        "candidate_range": [
+          65072751.843,
+          73763841.454
+        ]
+      },
+      {
+        "id": "math_arith",
+        "category": "math",
+        "unit": "iterations",
+        "base": 182163638.83200002,
+        "candidate": 178136443.5715,
+        "ratio": 0.9778924307489593,
+        "faster_pairs": 1,
+        "base_range": [
+          178901622.979,
+          190938407.119
+        ],
+        "candidate_range": [
+          166478357.338,
+          187323447.496
+        ]
+      },
+      {
+        "id": "math_round",
+        "category": "math",
+        "unit": "iterations",
+        "base": 288666348.1875,
+        "candidate": 283615509.86800003,
+        "ratio": 0.982502850258738,
+        "faster_pairs": 1,
+        "base_range": [
+          272930859.183,
+          298303062.114
+        ],
+        "candidate_range": [
+          275635841.538,
+          287226773.987
+        ]
+      },
+      {
+        "id": "math_trig",
+        "category": "math",
+        "unit": "iterations",
+        "base": 175758467.3935,
+        "candidate": 188568153.8535,
+        "ratio": 1.0728823290847251,
+        "faster_pairs": 3,
+        "base_range": [
+          172915910.489,
+          189599329.558
+        ],
+        "candidate_range": [
+          169647297.482,
+          192420212.747
+        ]
+      },
+      {
+        "id": "math_expsqrt",
+        "category": "math",
+        "unit": "iterations",
+        "base": 180170720.493,
+        "candidate": 181066712.2595,
+        "ratio": 1.0049730153936682,
+        "faster_pairs": 3,
+        "base_range": [
+          173963189.352,
+          186395966.994
+        ],
+        "candidate_range": [
+          170237061.207,
+          190696349.17
+        ]
+      },
+      {
+        "id": "math_nbody",
+        "category": "math",
+        "unit": "steps",
+        "base": 72619914.1165,
+        "candidate": 71550603.8935,
+        "ratio": 0.9852752480361713,
+        "faster_pairs": 2,
+        "base_range": [
+          68972970.327,
+          73369639.43
+        ],
+        "candidate_range": [
+          70991851.124,
+          72888314.346
+        ]
+      },
+      {
+        "id": "math_mandel",
+        "category": "math",
+        "unit": "escape iterations",
+        "base": 72258907.214,
+        "candidate": 70257027.474,
+        "ratio": 0.9722957374089358,
+        "faster_pairs": 1,
+        "base_range": [
+          68200831.155,
+          74280965.653
+        ],
+        "candidate_range": [
+          67420610.5,
+          72842460.674
+        ]
+      },
+      {
+        "id": "math_collatz",
+        "category": "math",
+        "unit": "steps",
+        "base": 113473231.846,
+        "candidate": 112821769.0865,
+        "ratio": 0.9942588860041977,
+        "faster_pairs": 1,
+        "base_range": [
+          99489254.63,
+          117610097.47
+        ],
+        "candidate_range": [
+          110082934.722,
+          115723101.443
+        ]
+      },
+      {
+        "id": "math_compare",
+        "category": "math",
+        "unit": "iterations",
+        "base": 183900261.96749997,
+        "candidate": 175846473.111,
+        "ratio": 0.9562056694735798,
+        "faster_pairs": 1,
+        "base_range": [
+          159163251.896,
+          186289953.746
+        ],
+        "candidate_range": [
+          173080772.746,
+          185748082.879
+        ]
+      },
+      {
+        "id": "math_strcompare",
+        "category": "math",
+        "unit": "iterations",
+        "base": 140893933.361,
+        "candidate": 146952923.91,
+        "ratio": 1.0430039136850242,
+        "faster_pairs": 3,
+        "base_range": [
+          132973763.151,
+          148161471.048
+        ],
+        "candidate_range": [
+          141755775.075,
+          151029716.386
+        ]
+      },
+      {
+        "id": "str_join",
+        "category": "strings",
+        "unit": "joins",
+        "base": 705478809.4755001,
+        "candidate": 719261024.7955,
+        "ratio": 1.0195359734904674,
+        "faster_pairs": 2,
+        "base_range": [
+          573364365.666,
+          730181852.421
+        ],
+        "candidate_range": [
+          699050463.827,
+          774377998.668
+        ]
+      },
+      {
+        "id": "str_letter",
+        "category": "strings",
+        "unit": "lookups",
+        "base": 340312806.1695,
+        "candidate": 338445523.7205,
+        "ratio": 0.9945130408989958,
+        "faster_pairs": 2,
+        "base_range": [
+          326028380.425,
+          372627469.223
+        ],
+        "candidate_range": [
+          329688078.871,
+          360948234.194
+        ]
+      },
+      {
+        "id": "str_contains",
+        "category": "strings",
+        "unit": "iterations",
+        "base": 72149576.59650001,
+        "candidate": 71438150.2265,
+        "ratio": 0.9901395627866441,
+        "faster_pairs": 1,
+        "base_range": [
+          67006215.953,
+          75096117.534
+        ],
+        "candidate_range": [
+          69012105.903,
+          73881090.591
+        ]
+      },
+      {
+        "id": "str_cast",
+        "category": "strings",
+        "unit": "conversions",
+        "base": 184752960.24650002,
+        "candidate": 177414159.523,
+        "ratio": 0.9602777638111537,
+        "faster_pairs": 0,
+        "base_range": [
+          174049983.445,
+          189475561.616
+        ],
+        "candidate_range": [
+          172245215.823,
+          183148361.794
+        ]
+      },
+      {
+        "id": "list_append",
+        "category": "lists",
+        "unit": "appends",
+        "base": 363410133.2995,
+        "candidate": 352660184.013,
+        "ratio": 0.9704192362802373,
+        "faster_pairs": 2,
+        "base_range": [
+          339122350.142,
+          376426455.754
+        ],
+        "candidate_range": [
+          335066028.777,
+          361600001.287
+        ]
+      },
+      {
+        "id": "list_read",
+        "category": "lists",
+        "unit": "reads",
+        "base": 371470921.1,
+        "candidate": 350206143.232,
+        "ratio": 0.9427552019279712,
+        "faster_pairs": 0,
+        "base_range": [
+          348388125.947,
+          381576589.698
+        ],
+        "candidate_range": [
+          336702356.474,
+          377962373.62
+        ]
+      },
+      {
+        "id": "list_replace",
+        "category": "lists",
+        "unit": "writes",
+        "base": 340413208.2365,
+        "candidate": 362622996.01,
+        "ratio": 1.0652436134560026,
+        "faster_pairs": 3,
+        "base_range": [
+          315450924.049,
+          356817159.977
+        ],
+        "candidate_range": [
+          346157389.813,
+          375895587.287
+        ]
+      },
+      {
+        "id": "list_insdel",
+        "category": "lists",
+        "unit": "operations",
+        "base": 170408146.65,
+        "candidate": 175480456.541,
+        "ratio": 1.0297656537596056,
+        "faster_pairs": 3,
+        "base_range": [
+          155339772.781,
+          185500817.834
+        ],
+        "candidate_range": [
+          161207175.932,
+          183391433.009
+        ]
+      },
+      {
+        "id": "list_search",
+        "category": "lists",
+        "unit": "searches",
+        "base": 7209814.01,
+        "candidate": 7355518.2205,
+        "ratio": 1.0202091496809638,
+        "faster_pairs": 3,
+        "base_range": [
+          6221389.002,
+          7594903.743
+        ],
+        "candidate_range": [
+          6996492.676,
+          7584693.442
+        ]
+      },
+      {
+        "id": "algo_sort",
+        "category": "algorithms",
+        "unit": "comparisons",
+        "base": 175770061.272,
+        "candidate": 177485381.123,
+        "ratio": 1.0097588852082469,
+        "faster_pairs": 3,
+        "base_range": [
+          143652332.788,
+          186346222.744
+        ],
+        "candidate_range": [
+          169615209.855,
+          188921890.946
+        ]
+      },
+      {
+        "id": "algo_sieve",
+        "category": "algorithms",
+        "unit": "steps",
+        "base": 66005194.97400001,
+        "candidate": 74763595.3,
+        "ratio": 1.1326925907794076,
+        "faster_pairs": 3,
+        "base_range": [
+          44309728.321,
+          79212154.123
+        ],
+        "candidate_range": [
+          68742448.82,
+          75371124.72
+        ]
+      },
+      {
+        "id": "algo_matmul",
+        "category": "algorithms",
+        "unit": "multiply-adds",
+        "base": 148555900.7905,
+        "candidate": 142630278.71899998,
+        "ratio": 0.9601118364200385,
+        "faster_pairs": 0,
+        "base_range": [
+          135549121.157,
+          154628868.625
+        ],
+        "candidate_range": [
+          118261543.428,
+          145409869.975
+        ]
+      },
+      {
+        "id": "algo_fib",
+        "category": "algorithms",
+        "unit": "calls",
+        "base": 307802791.701,
+        "candidate": 304042530.854,
+        "ratio": 0.98778353884895,
+        "faster_pairs": 1,
+        "base_range": [
+          287967590.897,
+          313491225.94
+        ],
+        "candidate_range": [
+          287942510.478,
+          314337063.726
+        ]
+      },
+      {
+        "id": "algo_ack",
+        "category": "algorithms",
+        "unit": "calls",
+        "base": 84119048.74399999,
+        "candidate": 85052563.759,
+        "ratio": 1.0110975460248128,
+        "faster_pairs": 2,
+        "base_range": [
+          79827440.599,
+          91433245.161
+        ],
+        "candidate_range": [
+          84589044.308,
+          87290169.681
+        ]
+      },
+      {
+        "id": "algo_primes",
+        "category": "algorithms",
+        "unit": "numbers tested",
+        "base": 21790067.0315,
+        "candidate": 20727916.2535,
+        "ratio": 0.9512552771653,
+        "faster_pairs": 1,
+        "base_range": [
+          20141980.062,
+          22237257.285
+        ],
+        "candidate_range": [
+          20696201.019,
+          22107625.693
+        ]
+      },
+      {
+        "id": "app_life",
+        "category": "applications",
+        "unit": "cell updates",
+        "base": 18445101.7655,
+        "candidate": 18064606.199,
+        "ratio": 0.9793714574558929,
+        "faster_pairs": 3,
+        "base_range": [
+          15928031.096,
+          20275343.249
+        ],
+        "candidate_range": [
+          16795027.161,
+          19981918.722
+        ]
+      },
+      {
+        "id": "app_brainfuck",
+        "category": "applications",
+        "unit": "steps",
+        "base": 32558800.149499997,
+        "candidate": 32963557.5585,
+        "ratio": 1.0124315824643868,
+        "faster_pairs": 3,
+        "base_range": [
+          31417687.752,
+          32792563.534
+        ],
+        "candidate_range": [
+          31576603.61,
+          34117167.209
+        ]
+      },
+      {
+        "id": "app_raycast",
+        "category": "applications",
+        "unit": "rays",
+        "base": 11028350.907,
+        "candidate": 11151149.4055,
+        "ratio": 1.0111348015252268,
+        "faster_pairs": 3,
+        "base_range": [
+          9731668.211,
+          11204743.206
+        ],
+        "candidate_range": [
+          10734890.251,
+          11420179.063
+        ]
+      },
+      {
+        "id": "app_projection",
+        "category": "applications",
+        "unit": "frames",
+        "base": 149231.196,
+        "candidate": 150390.9765,
+        "ratio": 1.0077717027745325,
+        "faster_pairs": 2,
+        "base_range": [
+          142546.259,
+          152111.295
+        ],
+        "candidate_range": [
+          144439.1,
+          154434.545
+        ]
+      },
+      {
+        "id": "app_ast",
+        "category": "applications",
+        "unit": "characters",
+        "base": 4477141.2335,
+        "candidate": 4633351.478,
+        "ratio": 1.034890622464881,
+        "faster_pairs": 3,
+        "base_range": [
+          4346485.348,
+          4578556.111
+        ],
+        "candidate_range": [
+          4325883.938,
+          4750710.138
+        ]
+      },
+      {
+        "id": "sched_looptick",
+        "category": "scheduler",
+        "unit": "ticks",
+        "base": 21454.4935,
+        "candidate": 22049.9725,
+        "ratio": 1.0277554443315102,
+        "faster_pairs": 2,
+        "base_range": [
+          20045.027,
+          22577.733
+        ],
+        "candidate_range": [
+          20762.477,
+          23569.427
+        ]
+      },
+      {
+        "id": "sched_pingpong",
+        "category": "scheduler",
+        "unit": "round trips",
+        "base": 1215.4225000000001,
+        "candidate": 3504.675,
+        "ratio": 2.8835034730721207,
+        "faster_pairs": 4,
+        "base_range": [
+          773.428,
+          1803.918
+        ],
+        "candidate_range": [
+          3229.806,
+          4091.832
+        ]
+      },
+      {
+        "id": "sched_restart",
+        "category": "scheduler",
+        "unit": "restarts",
+        "base": 1056.8539999999998,
+        "candidate": 2346.384,
+        "ratio": 2.2201590758988474,
+        "faster_pairs": 4,
+        "base_range": [
+          782.368,
+          1250.288
+        ],
+        "candidate_range": [
+          1858.704,
+          2860.279
+        ]
+      },
+      {
+        "id": "sched_clonechurn",
+        "category": "scheduler",
+        "unit": "clones",
+        "base": 1915.938,
+        "candidate": 1372.5120000000002,
+        "ratio": 0.7163655608897574,
+        "faster_pairs": 0,
+        "base_range": [
+          1680.94,
+          2348.388
+        ],
+        "candidate_range": [
+          1092.786,
+          1648.636
+        ]
+      },
+      {
+        "id": "sched_threads",
+        "category": "scheduler",
+        "unit": "iterations",
+        "base": 28514.883,
+        "candidate": 30070.006999999998,
+        "ratio": 1.054537274447172,
+        "faster_pairs": 2,
+        "base_range": [
+          27665.604,
+          32342.55
+        ],
+        "candidate_range": [
+          25690.414,
+          35934.137
+        ]
+      },
+      {
+        "id": "sched_fanout",
+        "category": "scheduler",
+        "unit": "script starts",
+        "base": 14285.4525,
+        "candidate": 15257.443500000001,
+        "ratio": 1.0680406168443037,
+        "faster_pairs": 3,
+        "base_range": [
+          13372.752,
+          16410.99
+        ],
+        "candidate_range": [
+          13558.871,
+          16108.241
+        ]
+      },
+      {
+        "id": "sched_fanwait",
+        "category": "scheduler",
+        "unit": "script starts",
+        "base": 12830.767,
+        "candidate": 12962.7415,
+        "ratio": 1.0102857841623964,
+        "faster_pairs": 2,
+        "base_range": [
+          9526.66,
+          13922.615
+        ],
+        "candidate_range": [
+          12584.152,
+          13389.282
+        ]
+      },
+      {
+        "id": "sched_waituntil",
+        "category": "scheduler",
+        "unit": "ticks",
+        "base": 3878.305,
+        "candidate": 3925.8115,
+        "ratio": 1.0122492944727142,
+        "faster_pairs": 2,
+        "base_range": [
+          3043.694,
+          4633.723
+        ],
+        "candidate_range": [
+          3489.492,
+          4485.835
+        ]
+      }
+    ]
+  },
+  "finished": "2026-12-09T08:04:15.828Z"
+}

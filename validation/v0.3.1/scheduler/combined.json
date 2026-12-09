@@ -1,0 +1,282 @@
+{
+  "single": {
+    "raw": [
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 439.0534169997409,
+        "candidate": 201.6995650010358
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 260.5540189997555,
+        "baseline": 465.0946399997338
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 489.9319230007677,
+        "candidate": 227.98599300040223
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 213.01783200033242,
+        "baseline": 448.4067789999244
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 547.9006990008202,
+        "candidate": 228.2459709986142
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 220.90019999996002,
+        "baseline": 499.72207700011495
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 569.904404999761,
+        "candidate": 230.31377400002384
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 239.6603219985991,
+        "baseline": 469.8628550013382
+      }
+    ],
+    "baseline": 479.89738900105294,
+    "candidate": 228.11598199950822
+  },
+  "dynamic": {
+    "raw": [
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 277.2121190009784,
+        "baseline": 466.5505110006052
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 534.0740030005691,
+        "candidate": 254.72330899901863
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 277.2939749993384,
+        "baseline": 483.39139399831765
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 566.9041990004189,
+        "candidate": 250.2228590001323
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 283.17032599989034,
+        "baseline": 499.2080760002864
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 516.9772310000553,
+        "candidate": 324.0565920004883
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 295.31470599977183,
+        "baseline": 589.0479150002648
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 625.5101240003569,
+        "candidate": 333.49248400008946
+      }
+    ],
+    "baseline": 525.5256170003122,
+    "candidate": 280.23215049961436
+  },
+  "multi": {
+    "raw": [
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 341.56545999940136,
+        "candidate": 357.0651939990057
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 329.911839999113,
+        "baseline": 329.3392049999966
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 340.6395349993545,
+        "candidate": 306.35101799998665
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 369.15848500029824,
+        "baseline": 293.26416900039476
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 317.2093789999053,
+        "candidate": 265.2896360013983
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 283.9815080005792,
+        "baseline": 316.25776500004577
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 347.89050299878,
+        "candidate": 289.7668670011626
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 285.0714459982555,
+        "baseline": 393.4391370003141
+      }
+    ],
+    "baseline": 334.98936999967555,
+    "candidate": 298.05894250057463
+  },
+  "burst": {
+    "raw": [
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 406.8435409990343,
+        "baseline": 424.4364989990572
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 389.7844549992442,
+        "candidate": 310.92579500000284
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 279.38426499895286,
+        "baseline": 365.4744350005785
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 382.9299089993583,
+        "candidate": 277.53492100055155
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 396.06997600094473,
+        "baseline": 369.8668670003826
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 399.9944589995721,
+        "candidate": 295.7567930006917
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": 280.8287849984481,
+        "baseline": 389.7052519987483
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": 381.3809340008447,
+        "candidate": 298.5775119996106
+      }
+    ],
+    "baseline": 386.3175804990533,
+    "candidate": 297.16715250015113
+  }
+}
