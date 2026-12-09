@@ -1,0 +1,75 @@
+{
+  "node_version": "v24.22.3",
+  "upstream_lockfile": {
+    "file": "bun.lock",
+    "sha256": "77558dc991b0eeb40814b5ca8d7c9a41d74bd3255daf5a1b23d758a15ddd2b3d",
+    "url": "https://git.rotur.dev/Mist/scratch-bench/raw/commit/5912806787ca0fc04dca19ee3b0f03299fa8c941/bun.lock"
+  },
+  "packages": {
+    "fractch@0.9.0": {
+      "tarball": "https://registry.npmjs.org/fractch/-/fractch-0.9.0.tgz",
+      "integrity_verified_against_bun_lock": "sha512-QTneSZtTUhzbji2aSgj0F128POZ/ONzrGwJ/DaY7ifAfNaAr+/ZgsGL+YbCYKiriMBmq+GH5F7PSAyiMJAT+Gg=="
+    },
+    "adm-zip@0.5.18": {
+      "tarball": "https://registry.npmjs.org/adm-zip/-/adm-zip-0.5.18.tgz",
+      "integrity_verified_against_bun_lock": "sha512-ufJnssQGbxzLNS1Ho9bCtX4rQKCCvoVuDLHoJyc3F9dOGDB4BkWs2Ci0kv53lqocAEQ/Cbi+I2XCsNYGqVYqng=="
+    },
+    "@scratch/scratch-vm@15.3.0": {
+      "tarball": "https://registry.npmjs.org/@scratch/scratch-vm/-/scratch-vm-15.3.0.tgz",
+      "integrity_verified_against_bun_lock": "sha512-V4B9sKsfGbVCNYrXz1NWvVW4O7pZ21JxEQcSo4aZLGJMAd4w3ZI+mBuDy0qlHcU6LxzLJnJtN83D1EhO9gyrvg=="
+    }
+  },
+  "project_rebuild": {
+    "source_directory": "performance/project",
+    "source_files_byte_equal_to_upstream": 12,
+    "source_tree_sha256": "e8bd5be3e73450889bcccbfc7ab57da860142aeba798727e2c85000825a3354f",
+    "scratchbench_source_hash": "e8bd5be3e7345088",
+    "compiler_checks": {
+      "files": 12,
+      "problems": 0
+    },
+    "origin_sb3_passed_to_compiler": false,
+    "frozen_sb3_sha256": "ddcfe6206eeee6bc94149ef37c7f1fe7573964e41ce086c55004328748f8de32",
+    "independent_rebuild_sb3_sha256": "77bc89be8a24b5404a8516a102a59b6ad7f22db4a4dfe8bcef20fbf6de04bd0f",
+    "zip_comparison": "Exact member name set and exact uncompressed bytes of each entry. ZIP timestamps and compressed payload sizes differ. The frozen SB3 was used for all speed measurements.",
+    "identical_members": {
+      "project.json": {
+        "uncompressed_size": 365002,
+        "sha256": "4400740a7f5be3d6df3d7b20c7015bd2e1d7694141784de817466489ec57d3df"
+      },
+      "c3d7ff782edb43ba0e0a79849362613c.svg": {
+        "uncompressed_size": 118,
+        "sha256": "16e0c4d86e01a24fba20e1fe9163246e40e2b75817bd242163f5a191ef3b9547"
+      }
+    },
+    "block_counts": {
+      "Stage": 2230,
+      "Churn": 3,
+      "Hub": 62,
+      "Worker": 15
+    }
+  },
+  "checksum_reference": {
+    "program": "verify-reference.cjs",
+    "program_sha256": "b80f7c5522d3f66e8cd25ed7f62b30849d48e3e8db36d214e15673175acdc8c1",
+    "expected_file": "reference-checksums.json",
+    "expected_file_sha256": "fc199bdc254b12e1bea9fbf014c5c7a10995a0532e04b429cdbb1678c0fabbbf",
+    "deterministic_items_matched": 39,
+    "timing_dependent_scheduler_items_excluded": 8,
+    "stdout": "39 deterministic reference checksums matched.",
+    "modules_from_verified_package": {
+      "src/blocks/scratch3_operators.js": "ed930199c8234962bea5233726b699b808c0e0bbeb5264df9c7ac8ee02d3cec8",
+      "src/blocks/scratch3_data.js": "a965be129f6727a92fcce707f000018243d3566eace4074aa73d4ca3ed4d2cb2",
+      "src/util/cast.js": "a62f91e1da7c0dd653780b5af073ace608e0cf36f7113e741a8718569cd04c77",
+      "src/util/color.js": "a67f2902286cb6026caf8db7ed79f9984b092d188ee17fff42e64cade2355677",
+      "src/util/math-util.js": "284660a7ba5961745dd128d1dfa52ba6e687c0d8de43156b3f6550bd956088d4"
+    },
+    "method": "A small independent block walker uses the packaged Scratch operator and data primitives and Scratch casts. Its test-only clock executes a single complete chunk in each timed workload. It checks values independently of the optimized runtime, and does not measure speed, validate general Scratch parity, or run the eight scheduler workloads."
+  },
+  "reproduction": [
+    "From the release directory, use Node.js and unpack the three npm tarballs above. Place adm-zip under fractch/node_modules/adm-zip. Verify each archive against its recorded SHA-512.",
+    "FRACTCH=absolute/path/to/unpacked/fractch node --input-type=module -e 'import fs from \"node:fs\"; import {pathToFileURL} from \"node:url\"; const base=pathToFileURL(process.env.FRACTCH+\"/src/\"); const {checkProject}=await import(new URL(\"check.js\",base)); const {packFromBuildDir}=await import(new URL(\"packSb3.js\",base)); const buildDir=\"performance/project\"; const {files,problems}=await checkProject({buildDir,fs}); if(files!==12||problems.length) throw Error(JSON.stringify(problems)); await packFromBuildDir({buildDir,fs,outSb3:\"rebuilt.sb3\"});'",
+    "Compare every uncompressed ZIP entry to the identical_members metadata above. The outer hash of a fresh pack can vary.",
+    "node verify-reference.cjs /absolute/path/to/unpacked/scratch-vm"
+  ]
+}

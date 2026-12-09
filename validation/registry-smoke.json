@@ -1,0 +1,1284 @@
+{
+  "purpose": "Local registry integration check, independent of paired benchmark statistics",
+  "registry": {
+    "repository": "https://git.rotur.dev/Mist/scratch-bench",
+    "commit": "5912806787ca0fc04dca19ee3b0f03299fa8c941",
+    "patch_sha256": "a355b878714a3fca97e53b49c9e588e6eb1d0df39cafec7016e6b0aaa22cf695",
+    "verification": "The final patch uses one context line to apply on both registries. Its applied Mistium tree is byte-identical to all 15 added or modified paths from the smoke-tested patch.",
+    "smoke_tested_patch_sha256": "f29ae1a33b787825b2ff863c0cfc8159acad213c6973fdac65624aca0c52d849"
+  },
+  "project": {
+    "name": "performance.sb3",
+    "sha256": "ddcfe6206eeee6bc94149ef37c7f1fe7573964e41ce086c55004328748f8de32",
+    "official_source_hash": "e8bd5be3e7345088"
+  },
+  "setup": {
+    "version": "0.3.0",
+    "detail": {
+      "engine": "Node.js",
+      "fps": "30",
+      "nativeLoops": "automatic on Linux with cc"
+    }
+  },
+  "bun": "1.3.2",
+  "node_process_version": "v24.22.3",
+  "runner": "src/runtimes/index.ts selectRuntimes → adapter.setup({offline:true,gui:false}) → src/measure-suite.ts measureSuite(performance, adapter.headless, performance.sb3, {runs:1,timeoutMs:150000,displayKind:\"auto\",cpus:\"8\"})",
+  "effective_launch": [
+    "taskset",
+    "-c",
+    "8",
+    "node",
+    "runtimes/sumire/sumire.cjs",
+    "/path/to/performance.sb3",
+    "--print-list",
+    "output",
+    "--fps",
+    "30"
+  ],
+  "started_utc": "2026-12-09T05:42:41.457Z",
+  "finished_utc": "2026-12-09T05:43:13.843Z",
+  "end_to_end_ms": 32386.2,
+  "published": false,
+  "parsed_benchmarks": 47,
+  "fixed_checksums_matched": 39,
+  "parsed_scheduler_rows": 8,
+  "harness": {
+    "runs": [
+      {
+        "ok": true,
+        "startup_ms": 458.8,
+        "run_ms": 31910.3,
+        "wall_ms": 32369,
+        "peak_rss_mb": 0.1,
+        "data": {
+          "loops_empty": {
+            "total_ms": 602,
+            "ops": 867307320000,
+            "ops_per_ms": 1440709283.469,
+            "best_ops_per_ms": 1538836672.9,
+            "checksum": "40000"
+          },
+          "loops_repeat": {
+            "total_ms": 604,
+            "ops": 423508760000,
+            "ops_per_ms": 701173510.412,
+            "best_ops_per_ms": 737817363.703,
+            "checksum": "20000"
+          },
+          "loops_until": {
+            "total_ms": 602,
+            "ops": 439798700000,
+            "ops_per_ms": 730562345.476,
+            "best_ops_per_ms": 765674139.679,
+            "checksum": "20000"
+          },
+          "loops_while": {
+            "total_ms": 604,
+            "ops": 409552900000,
+            "ops_per_ms": 678067779.737,
+            "best_ops_per_ms": 752501220.371,
+            "checksum": "20000"
+          },
+          "loops_foreach": {
+            "total_ms": 604,
+            "ops": 420150660000,
+            "ops_per_ms": 695613741.671,
+            "best_ops_per_ms": 755027162.403,
+            "checksum": "200010000"
+          },
+          "loops_nested": {
+            "total_ms": 602,
+            "ops": 408025900800,
+            "ops_per_ms": 677783629.427,
+            "best_ops_per_ms": 735730053.503,
+            "checksum": "19600"
+          },
+          "loops_ifelse": {
+            "total_ms": 604,
+            "ops": 176021320000,
+            "ops_per_ms": 291426054.214,
+            "best_ops_per_ms": 312843410.202,
+            "checksum": "16001"
+          },
+          "vars_setchange": {
+            "total_ms": 602,
+            "ops": 221682180000,
+            "ops_per_ms": 368242683.234,
+            "best_ops_per_ms": 380951171.466,
+            "checksum": "10000"
+          },
+          "vars_many": {
+            "total_ms": 604,
+            "ops": 45163620000,
+            "ops_per_ms": 74774212.411,
+            "best_ops_per_ms": 78036717.683,
+            "checksum": "1588830"
+          },
+          "vars_local": {
+            "total_ms": 602,
+            "ops": 44935140000,
+            "ops_per_ms": 74643061.184,
+            "best_ops_per_ms": 77315905.391,
+            "checksum": "1588830"
+          },
+          "math_arith": {
+            "total_ms": 604,
+            "ops": 111356745000,
+            "ops_per_ms": 184365489.393,
+            "best_ops_per_ms": 193870357.868,
+            "checksum": "620203352"
+          },
+          "math_round": {
+            "total_ms": 602,
+            "ops": 173891440000,
+            "ops_per_ms": 288856102.268,
+            "best_ops_per_ms": 298452222.613,
+            "checksum": "47241333"
+          },
+          "math_trig": {
+            "total_ms": 604,
+            "ops": 112144735000,
+            "ops_per_ms": 185670108.723,
+            "best_ops_per_ms": 191967934.446,
+            "checksum": "421876317"
+          },
+          "math_expsqrt": {
+            "total_ms": 603,
+            "ops": 104675665000,
+            "ops_per_ms": 173591459.411,
+            "best_ops_per_ms": 188499737.437,
+            "checksum": "718102"
+          },
+          "math_nbody": {
+            "total_ms": 604,
+            "ops": 44152294000,
+            "ops_per_ms": 73099831.457,
+            "best_ops_per_ms": 78198732.561,
+            "checksum": "51200"
+          },
+          "math_mandel": {
+            "total_ms": 604,
+            "ops": 44262240058,
+            "ops_per_ms": 73281861.372,
+            "best_ops_per_ms": 77499657.694,
+            "checksum": "1957"
+          },
+          "math_collatz": {
+            "total_ms": 602,
+            "ops": 72445694122,
+            "ops_per_ms": 120341638.612,
+            "best_ops_per_ms": 123052427.799,
+            "checksum": "3142"
+          },
+          "math_compare": {
+            "total_ms": 604,
+            "ops": 114177480000,
+            "ops_per_ms": 189035580.897,
+            "best_ops_per_ms": 193846100.428,
+            "checksum": "5738"
+          },
+          "math_strcompare": {
+            "total_ms": 602,
+            "ops": 89520156000,
+            "ops_per_ms": 148704521.261,
+            "best_ops_per_ms": 156674584.222,
+            "checksum": "12000"
+          },
+          "str_join": {
+            "total_ms": 604,
+            "ops": 456398920000,
+            "ops_per_ms": 755627422.877,
+            "best_ops_per_ms": 787642720.733,
+            "checksum": "40000"
+          },
+          "str_letter": {
+            "total_ms": 604,
+            "ops": 227729040000,
+            "ops_per_ms": 377034870.305,
+            "best_ops_per_ms": 391669232.823,
+            "checksum": "1000"
+          },
+          "str_contains": {
+            "total_ms": 603,
+            "ops": 46174156000,
+            "ops_per_ms": 76574045.43,
+            "best_ops_per_ms": 77724083.841,
+            "checksum": "2004000"
+          },
+          "str_cast": {
+            "total_ms": 602,
+            "ops": 117148680000,
+            "ops_per_ms": 194599061.867,
+            "best_ops_per_ms": 199161548.998,
+            "checksum": "3125625"
+          },
+          "list_append": {
+            "total_ms": 604,
+            "ops": 223386250000,
+            "ops_per_ms": 369844819.952,
+            "best_ops_per_ms": 394663788.982,
+            "checksum": "11000"
+          },
+          "list_read": {
+            "total_ms": 603,
+            "ops": 222960180000,
+            "ops_per_ms": 369751489.391,
+            "best_ops_per_ms": 383630614.386,
+            "checksum": "499895000"
+          },
+          "list_replace": {
+            "total_ms": 604,
+            "ops": 214028280000,
+            "ops_per_ms": 354351490.663,
+            "best_ops_per_ms": 382730069.932,
+            "checksum": "99999"
+          },
+          "list_insdel": {
+            "total_ms": 604,
+            "ops": 109985070000,
+            "ops_per_ms": 182094504.078,
+            "best_ops_per_ms": 188589067.733,
+            "checksum": "6000"
+          },
+          "list_search": {
+            "total_ms": 602,
+            "ops": 4404069800,
+            "ops_per_ms": 7315727.77,
+            "best_ops_per_ms": 7694701.364,
+            "checksum": "5150"
+          },
+          "algo_sort": {
+            "total_ms": 604,
+            "ops": 110764184850,
+            "ops_per_ms": 183384429.449,
+            "best_ops_per_ms": 193346783.757,
+            "checksum": "150504"
+          },
+          "algo_sieve": {
+            "total_ms": 604,
+            "ops": 48833825000,
+            "ops_per_ms": 80850711.334,
+            "best_ops_per_ms": 85631533.886,
+            "checksum": "669"
+          },
+          "algo_matmul": {
+            "total_ms": 604,
+            "ops": 89583067136,
+            "ops_per_ms": 148316350.427,
+            "best_ops_per_ms": 161120104.376,
+            "checksum": "710"
+          },
+          "algo_fib": {
+            "total_ms": 604,
+            "ops": 191998868625,
+            "ops_per_ms": 317878951.805,
+            "best_ops_per_ms": 325658983.015,
+            "checksum": "2584"
+          },
+          "algo_ack": {
+            "total_ms": 602,
+            "ops": 54757097728,
+            "ops_per_ms": 90958599.349,
+            "best_ops_per_ms": 93728785.728,
+            "checksum": "61002432"
+          },
+          "algo_primes": {
+            "total_ms": 604,
+            "ops": 13099401600,
+            "ops_per_ms": 21687753.057,
+            "best_ops_per_ms": 22666224.782,
+            "checksum": "110"
+          },
+          "app_life": {
+            "total_ms": 604,
+            "ops": 9753054912,
+            "ops_per_ms": 16147439.242,
+            "best_ops_per_ms": 21871553.676,
+            "checksum": "53"
+          },
+          "app_brainfuck": {
+            "total_ms": 604,
+            "ops": 21122928330,
+            "ops_per_ms": 34971738.973,
+            "best_ops_per_ms": 36347614.464,
+            "checksum": "931125"
+          },
+          "app_raycast": {
+            "total_ms": 604,
+            "ops": 7111735360,
+            "ops_per_ms": 11774397.411,
+            "best_ops_per_ms": 12465961.947,
+            "checksum": "24094"
+          },
+          "app_projection": {
+            "total_ms": 603,
+            "ops": 86219868,
+            "ops_per_ms": 142984.835,
+            "best_ops_per_ms": 149117.867,
+            "checksum": "56"
+          },
+          "app_ast": {
+            "total_ms": 603,
+            "ops": 2733100146,
+            "ops_per_ms": 4532503.74,
+            "best_ops_per_ms": 4927585.854,
+            "checksum": "403"
+          },
+          "sched_looptick": {
+            "total_ms": 402,
+            "ops": 8294228,
+            "ops_per_ms": 20632.405,
+            "best_ops_per_ms": 21758.953,
+            "checksum": "2175401"
+          },
+          "sched_pingpong": {
+            "total_ms": 402,
+            "ops": 570577,
+            "ops_per_ms": 1419.346,
+            "best_ops_per_ms": 2000.038,
+            "checksum": "131860"
+          },
+          "sched_restart": {
+            "total_ms": 408,
+            "ops": 426593,
+            "ops_per_ms": 1045.571,
+            "best_ops_per_ms": 1536.773,
+            "checksum": "139152"
+          },
+          "sched_clonechurn": {
+            "total_ms": 402,
+            "ops": 1054800,
+            "ops_per_ms": 2623.88,
+            "best_ops_per_ms": 2961.388,
+            "checksum": "299100"
+          },
+          "sched_threads": {
+            "total_ms": 405,
+            "ops": 12487236,
+            "ops_per_ms": 30832.674,
+            "best_ops_per_ms": 40376.023,
+            "checksum": "2501164"
+          },
+          "sched_fanout": {
+            "total_ms": 402,
+            "ops": 7290483,
+            "ops_per_ms": 18135.527,
+            "best_ops_per_ms": 19229.011,
+            "checksum": "1655188"
+          },
+          "sched_fanwait": {
+            "total_ms": 402,
+            "ops": 5465312,
+            "ops_per_ms": 13595.302,
+            "best_ops_per_ms": 16285.226,
+            "checksum": "1261389"
+          },
+          "sched_waituntil": {
+            "total_ms": 402,
+            "ops": 1887447,
+            "ops_per_ms": 4695.141,
+            "best_ops_per_ms": 5072.826,
+            "checksum": "507283"
+          }
+        }
+      }
+    ],
+    "stats": {
+      "startup_ms": {
+        "n": 1,
+        "median": 458.8,
+        "mean": 458.8,
+        "stddev": 0,
+        "min": 458.8,
+        "max": 458.8
+      },
+      "run_ms": {
+        "n": 1,
+        "median": 31910.3,
+        "mean": 31910.3,
+        "stddev": 0,
+        "min": 31910.3,
+        "max": 31910.3
+      },
+      "wall_ms": {
+        "n": 1,
+        "median": 32369,
+        "mean": 32369,
+        "stddev": 0,
+        "min": 32369,
+        "max": 32369
+      },
+      "peak_rss_mb": {
+        "n": 1,
+        "median": 0.1,
+        "mean": 0.1,
+        "stddev": 0,
+        "min": 0.1,
+        "max": 0.1
+      }
+    },
+    "results": {
+      "loops_empty": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 1440709283.469,
+          "mean": 1440709283.469,
+          "stddev": 0,
+          "min": 1440709283.469,
+          "max": 1440709283.469
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "loops_repeat": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 701173510.412,
+          "mean": 701173510.412,
+          "stddev": 0,
+          "min": 701173510.412,
+          "max": 701173510.412
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "loops_until": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 730562345.476,
+          "mean": 730562345.476,
+          "stddev": 0,
+          "min": 730562345.476,
+          "max": 730562345.476
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "loops_while": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 678067779.737,
+          "mean": 678067779.737,
+          "stddev": 0,
+          "min": 678067779.737,
+          "max": 678067779.737
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "loops_foreach": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 695613741.671,
+          "mean": 695613741.671,
+          "stddev": 0,
+          "min": 695613741.671,
+          "max": 695613741.671
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "loops_nested": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 677783629.427,
+          "mean": 677783629.427,
+          "stddev": 0,
+          "min": 677783629.427,
+          "max": 677783629.427
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "loops_ifelse": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 291426054.214,
+          "mean": 291426054.214,
+          "stddev": 0,
+          "min": 291426054.214,
+          "max": 291426054.214
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "vars_setchange": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 368242683.234,
+          "mean": 368242683.234,
+          "stddev": 0,
+          "min": 368242683.234,
+          "max": 368242683.234
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "vars_many": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 74774212.411,
+          "mean": 74774212.411,
+          "stddev": 0,
+          "min": 74774212.411,
+          "max": 74774212.411
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "vars_local": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 74643061.184,
+          "mean": 74643061.184,
+          "stddev": 0,
+          "min": 74643061.184,
+          "max": 74643061.184
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "math_arith": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 184365489.393,
+          "mean": 184365489.393,
+          "stddev": 0,
+          "min": 184365489.393,
+          "max": 184365489.393
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "math_round": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 288856102.268,
+          "mean": 288856102.268,
+          "stddev": 0,
+          "min": 288856102.268,
+          "max": 288856102.268
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "math_trig": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 185670108.723,
+          "mean": 185670108.723,
+          "stddev": 0,
+          "min": 185670108.723,
+          "max": 185670108.723
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "math_expsqrt": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 173591459.411,
+          "mean": 173591459.411,
+          "stddev": 0,
+          "min": 173591459.411,
+          "max": 173591459.411
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 603,
+          "mean": 603,
+          "stddev": 0,
+          "min": 603,
+          "max": 603
+        }
+      },
+      "math_nbody": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 73099831.457,
+          "mean": 73099831.457,
+          "stddev": 0,
+          "min": 73099831.457,
+          "max": 73099831.457
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "math_mandel": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 73281861.372,
+          "mean": 73281861.372,
+          "stddev": 0,
+          "min": 73281861.372,
+          "max": 73281861.372
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "math_collatz": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 120341638.612,
+          "mean": 120341638.612,
+          "stddev": 0,
+          "min": 120341638.612,
+          "max": 120341638.612
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "math_compare": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 189035580.897,
+          "mean": 189035580.897,
+          "stddev": 0,
+          "min": 189035580.897,
+          "max": 189035580.897
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "math_strcompare": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 148704521.261,
+          "mean": 148704521.261,
+          "stddev": 0,
+          "min": 148704521.261,
+          "max": 148704521.261
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "str_join": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 755627422.877,
+          "mean": 755627422.877,
+          "stddev": 0,
+          "min": 755627422.877,
+          "max": 755627422.877
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "str_letter": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 377034870.305,
+          "mean": 377034870.305,
+          "stddev": 0,
+          "min": 377034870.305,
+          "max": 377034870.305
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "str_contains": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 76574045.43,
+          "mean": 76574045.43,
+          "stddev": 0,
+          "min": 76574045.43,
+          "max": 76574045.43
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 603,
+          "mean": 603,
+          "stddev": 0,
+          "min": 603,
+          "max": 603
+        }
+      },
+      "str_cast": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 194599061.867,
+          "mean": 194599061.867,
+          "stddev": 0,
+          "min": 194599061.867,
+          "max": 194599061.867
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "list_append": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 369844819.952,
+          "mean": 369844819.952,
+          "stddev": 0,
+          "min": 369844819.952,
+          "max": 369844819.952
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "list_read": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 369751489.391,
+          "mean": 369751489.391,
+          "stddev": 0,
+          "min": 369751489.391,
+          "max": 369751489.391
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 603,
+          "mean": 603,
+          "stddev": 0,
+          "min": 603,
+          "max": 603
+        }
+      },
+      "list_replace": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 354351490.663,
+          "mean": 354351490.663,
+          "stddev": 0,
+          "min": 354351490.663,
+          "max": 354351490.663
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "list_insdel": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 182094504.078,
+          "mean": 182094504.078,
+          "stddev": 0,
+          "min": 182094504.078,
+          "max": 182094504.078
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "list_search": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 7315727.77,
+          "mean": 7315727.77,
+          "stddev": 0,
+          "min": 7315727.77,
+          "max": 7315727.77
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "algo_sort": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 183384429.449,
+          "mean": 183384429.449,
+          "stddev": 0,
+          "min": 183384429.449,
+          "max": 183384429.449
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "algo_sieve": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 80850711.334,
+          "mean": 80850711.334,
+          "stddev": 0,
+          "min": 80850711.334,
+          "max": 80850711.334
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "algo_matmul": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 148316350.427,
+          "mean": 148316350.427,
+          "stddev": 0,
+          "min": 148316350.427,
+          "max": 148316350.427
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "algo_fib": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 317878951.805,
+          "mean": 317878951.805,
+          "stddev": 0,
+          "min": 317878951.805,
+          "max": 317878951.805
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "algo_ack": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 90958599.349,
+          "mean": 90958599.349,
+          "stddev": 0,
+          "min": 90958599.349,
+          "max": 90958599.349
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 602,
+          "mean": 602,
+          "stddev": 0,
+          "min": 602,
+          "max": 602
+        }
+      },
+      "algo_primes": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 21687753.057,
+          "mean": 21687753.057,
+          "stddev": 0,
+          "min": 21687753.057,
+          "max": 21687753.057
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "app_life": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 16147439.242,
+          "mean": 16147439.242,
+          "stddev": 0,
+          "min": 16147439.242,
+          "max": 16147439.242
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "app_brainfuck": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 34971738.973,
+          "mean": 34971738.973,
+          "stddev": 0,
+          "min": 34971738.973,
+          "max": 34971738.973
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "app_raycast": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 11774397.411,
+          "mean": 11774397.411,
+          "stddev": 0,
+          "min": 11774397.411,
+          "max": 11774397.411
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 604,
+          "mean": 604,
+          "stddev": 0,
+          "min": 604,
+          "max": 604
+        }
+      },
+      "app_projection": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 142984.835,
+          "mean": 142984.835,
+          "stddev": 0,
+          "min": 142984.835,
+          "max": 142984.835
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 603,
+          "mean": 603,
+          "stddev": 0,
+          "min": 603,
+          "max": 603
+        }
+      },
+      "app_ast": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 4532503.74,
+          "mean": 4532503.74,
+          "stddev": 0,
+          "min": 4532503.74,
+          "max": 4532503.74
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 603,
+          "mean": 603,
+          "stddev": 0,
+          "min": 603,
+          "max": 603
+        }
+      },
+      "sched_looptick": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 20632.405,
+          "mean": 20632.405,
+          "stddev": 0,
+          "min": 20632.405,
+          "max": 20632.405
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 402,
+          "mean": 402,
+          "stddev": 0,
+          "min": 402,
+          "max": 402
+        }
+      },
+      "sched_pingpong": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 1419.346,
+          "mean": 1419.346,
+          "stddev": 0,
+          "min": 1419.346,
+          "max": 1419.346
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 402,
+          "mean": 402,
+          "stddev": 0,
+          "min": 402,
+          "max": 402
+        }
+      },
+      "sched_restart": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 1045.571,
+          "mean": 1045.571,
+          "stddev": 0,
+          "min": 1045.571,
+          "max": 1045.571
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 408,
+          "mean": 408,
+          "stddev": 0,
+          "min": 408,
+          "max": 408
+        }
+      },
+      "sched_clonechurn": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 2623.88,
+          "mean": 2623.88,
+          "stddev": 0,
+          "min": 2623.88,
+          "max": 2623.88
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 402,
+          "mean": 402,
+          "stddev": 0,
+          "min": 402,
+          "max": 402
+        }
+      },
+      "sched_threads": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 30832.674,
+          "mean": 30832.674,
+          "stddev": 0,
+          "min": 30832.674,
+          "max": 30832.674
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 405,
+          "mean": 405,
+          "stddev": 0,
+          "min": 405,
+          "max": 405
+        }
+      },
+      "sched_fanout": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 18135.527,
+          "mean": 18135.527,
+          "stddev": 0,
+          "min": 18135.527,
+          "max": 18135.527
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 402,
+          "mean": 402,
+          "stddev": 0,
+          "min": 402,
+          "max": 402
+        }
+      },
+      "sched_fanwait": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 13595.302,
+          "mean": 13595.302,
+          "stddev": 0,
+          "min": 13595.302,
+          "max": 13595.302
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 402,
+          "mean": 402,
+          "stddev": 0,
+          "min": 402,
+          "max": 402
+        }
+      },
+      "sched_waituntil": {
+        "ops_per_ms": {
+          "n": 1,
+          "median": 4695.141,
+          "mean": 4695.141,
+          "stddev": 0,
+          "min": 4695.141,
+          "max": 4695.141
+        },
+        "total_ms": {
+          "n": 1,
+          "median": 402,
+          "mean": 402,
+          "stddev": 0,
+          "min": 402,
+          "max": 402
+        }
+      }
+    },
+    "display": null,
+    "cpus": "8"
+  },
+  "registration_checks": [
+    {
+      "registry": "Mistium",
+      "commit": "5912806787ca0fc04dca19ee3b0f03299fa8c941",
+      "check": "git apply --check and git apply, exact runtime sources and checked adapter execution"
+    },
+    {
+      "registry": "GitHub upstream",
+      "commit": "ad595a28d4fc6a1409b977a84e53b8d65164f0e0",
+      "check": "git apply --check and git apply, exact runtime sources"
+    }
+  ],
+  "measurement_notes": "This run checks adapter integration. The harness peak RSS value is implausibly low in the sandbox and is unsuitable for a memory comparison."
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "category": "loops",
+    "items": 7,
+    "sumire": 682611834.6787108,
+    "xyo": 61392694.95099349,
+    "published_leader": "libscratchcpp",
+    "published": 151824075.10643077,
+    "ratio_published": 4.496071088858539
+  },
+  {
+    "category": "variables",
+    "items": 3,
+    "sumire": 115823540.87546197,
+    "xyo": 14846882.04017389,
+    "published_leader": "xyo-cpp",
+    "published": 16752750.911118884,
+    "ratio_published": 6.913702799615394
+  },
+  {
+    "category": "math",
+    "items": 9,
+    "sumire": 138118045.22278097,
+    "xyo": 786570.6848833045,
+    "published_leader": "xyo-cpp",
+    "published": 879722.4406460964,
+    "ratio_published": 157.00184381035302
+  },
+  {
+    "category": "strings",
+    "items": 4,
+    "sumire": 237362014.80264643,
+    "xyo": 158210.1843741787,
+    "published_leader": "xyo-cpp",
+    "published": 147223.36714371867,
+    "ratio_published": 1612.2577509787213
+  },
+  {
+    "category": "lists",
+    "items": 5,
+    "sumire": 136178172.0715656,
+    "xyo": 171104.43959368288,
+    "published_leader": "xyo-cpp",
+    "published": 153184.8108101823,
+    "ratio_published": 888.9796015109465
+  },
+  {
+    "category": "algorithms",
+    "items": 6,
+    "sumire": 102740680.3662515,
+    "xyo": 149930.8834893147,
+    "published_leader": "MistWarp",
+    "published": 142424.15184729366,
+    "ratio_published": 721.3711932538623
+  },
+  {
+    "category": "applications",
+    "items": 5,
+    "sumire": 5284549.419001369,
+    "xyo": 7204.1078392455365,
+    "published_leader": "MistWarp",
+    "published": 9338.300151469468,
+    "ratio_published": 565.9005743320208
+  },
+  {
+    "category": "scheduler",
+    "items": 8,
+    "sumire": 6462.340133687316,
+    "xyo": 1311.4646771441965,
+    "published_leader": "forkphorus",
+    "published": 1674.6683657492902,
+    "ratio_published": 3.8588775341175663
+  }
+]

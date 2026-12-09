@@ -1,0 +1,96 @@
+var output = [];
+
+// timing stuff
+var b_budget = 100;
+var b_t0 = 0;
+var b_t1 = 0;
+var b_n = 0;
+var b_ms = 0;
+var b_round = 0;
+var b_total = 0;
+var b_chunks = 0;
+var b_bestrate = 0;
+var b_chk = 0;
+
+// stuff (very descriptive ik)
+var k_i = 0;
+var k_j = 0;
+var k_n = 0;
+var k_a = 0;
+var k_b = 0;
+var k_c = 0;
+var k_d = 0;
+var k_e = 0;
+var k_f = 0;
+var k_g = 0;
+var k_h = 0;
+var k_x = 0;
+var k_y = 0;
+var k_z = 0;
+var k_acc = 0;
+var k_s = "";
+var k_s2 = "";
+var k_t = "";
+var k_seed = 1;
+var fib_acc = 0;
+var ack_acc = 0;
+
+var l_a = [];
+var l_b = [];
+var l_c = [];
+var l_flags = [];
+
+// stuff but schedular edition
+var sc_n = 0;
+var sc_hits = 0;
+var sc_ready = 0;
+var sc_gate = 0;
+var sc_tick = 0;
+var sc_x = 0;
+var sc_stop = 0;
+var sc_done = 0;
+
+def @log_text(text) "log text %s" warp {
+  procedures.call(arg0: text, mutation: {"tagName":"mutation","children":[],"proccode":"​​log​​ %s","argumentids":"[\"arg0\"]","warp":"false"});
+  append(output, text);
+}
+
+def @bench_begin() {
+  b_round = 0;
+  b_total = 0;
+  b_chunks = 0;
+  b_bestrate = 0;
+  b_chk = 0;
+}
+
+def @bench_round() {
+  b_ms = (b_t1 - b_t0) * 86400000;
+  if b_round > 0 {
+    b_total += b_ms;
+    b_chunks += b_n;
+    if b_n / b_ms > b_bestrate {
+      b_bestrate = b_n / b_ms;
+    }
+  }
+  b_round += 1;
+}
+
+def @bench_end(id, opc) {
+  @log_text(arg("id") ++ " | " ++ round(b_total * 1000) / 1000 ++ " | " ++ b_chunks * arg("opc") ++ " | " ++ round(b_chunks * arg("opc") / b_total * 1000) / 1000 ++ " | " ++ round(b_bestrate * arg("opc") * 1000) / 1000 ++ " | " ++ b_chk);
+}
+
+when flag {
+  clear(output);
+  @log_text("id | total_ms | ops | ops_per_ms | best_ops_per_ms | checksum");
+
+  @suite_loops();
+  @suite_vars();
+  @suite_math();
+  @suite_strings();
+  @suite_lists();
+  @suite_algos();
+  @suite_apps();
+  @suite_sched();
+
+  @log_text("DONE");
+}
