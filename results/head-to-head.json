@@ -11,7 +11,7 @@
     "project_sha256": "ddcfe6206eeee6bc94149ef37c7f1fe7573964e41ce086c55004328748f8de32",
     "runtime_sha256": "c1f568971ebd3b05cef40b39f042c58a85116a4177d3bd5c2087187d65856760",
     "runtime_sources": {
-      "sumire.cjs": "c1f568971ebd3b05cef40b39f042c58a85116a4177d3bd5c2087187d65856760",
+      "glaucus.cjs": "c1f568971ebd3b05cef40b39f042c58a85116a4177d3bd5c2087187d65856760",
       "loop-plans.cjs": "68b51fc8a0ea66d0a1a6852f2149c6ed48edd768b49a21dcb625845923bab8e0",
       "marker-loops.cjs": "0415d793b58a605145f04bea7b79143eea36eac3aa9ee42929fe03c6a485f03b",
       "fixed-point.cjs": "05b6c9c0e8ff7e64f9868d3294818051ee58e0f1a4923928f3b0179e9b140b04",
@@ -24,13 +24,13 @@
     "xyo_sha256": "aab4db0e7323b5dc430444ba09e67b51e64c858fbf4b31400e102c00fca26dd6",
     "xyo_mode": "hotspot",
     "labels": [
-      "sumire",
+      "glaucus",
       "xyo"
     ],
     "repetitions": 3
   },
   "runs": {
-    "sumire": [
+    "glaucus": [
       {
         "build": {
           "compile_ms": 307.170938,
@@ -2056,7 +2056,7 @@
   },
   "order": [
     {
-      "label": "sumire",
+      "label": "glaucus",
       "round": 1,
       "finished_at": "2026-12-09T05:40:19.234Z"
     },
@@ -2071,12 +2071,12 @@
       "finished_at": "2026-12-09T05:46:54.035Z"
     },
     {
-      "label": "sumire",
+      "label": "glaucus",
       "round": 2,
       "finished_at": "2026-12-09T05:47:26.831Z"
     },
     {
-      "label": "sumire",
+      "label": "glaucus",
       "round": 3,
       "finished_at": "2026-12-09T05:47:59.180Z"
     },
@@ -2088,7 +2088,7 @@
   ],
   "complete": true,
   "scores": {
-    "sumire": {
+    "glaucus": {
       "total": 23926527.458073027,
       "coverage": 1,
       "categories": {

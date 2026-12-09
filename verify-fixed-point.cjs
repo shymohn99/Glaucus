@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const {compileProject,runProject} = require('./sumire.cjs');
+const {compileProject,runProject} = require('./glaucus.cjs');
 
 function builder() {
     const blocks={}, variables={}, lists={output:['output',[]], data:['data',[12,99]]};

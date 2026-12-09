@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {runProject}=require('./sumire.cjs');
+const {runProject}=require('./glaucus.cjs');
 const {performance}=require('node:perf_hooks');
 
 async function main(){

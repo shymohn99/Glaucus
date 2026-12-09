@@ -3,7 +3,7 @@ const path=require('node:path');
 const fs=require('node:fs');
 const zlib=require('node:zlib');
 const assert=require('node:assert/strict');
-const {readProject}=require('./sumire.cjs');
+const {readProject}=require('./glaucus.cjs');
 
 function referenceChecks(project, Cast, Operators, Data) {
     const ops=new Operators({}), data=new Data({});

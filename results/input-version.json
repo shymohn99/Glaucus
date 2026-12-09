@@ -15,12 +15,12 @@
     "xyo_sha256": null,
     "xyo_mode": null,
     "labels": [
-      "sumire"
+      "glaucus"
     ],
     "repetitions": 3
   },
   "runs": {
-    "sumire": [
+    "glaucus": [
       {
         "seconds": 32.279368891,
         "samples": {
@@ -1027,24 +1027,24 @@
   },
   "order": [
     {
-      "label": "sumire",
+      "label": "glaucus",
       "round": 1,
       "finished_at": "2026-12-09T05:30:51.181Z"
     },
     {
-      "label": "sumire",
+      "label": "glaucus",
       "round": 2,
       "finished_at": "2026-12-09T05:31:23.375Z"
     },
     {
-      "label": "sumire",
+      "label": "glaucus",
       "round": 3,
       "finished_at": "2026-12-09T05:31:55.570Z"
     }
   ],
   "complete": true,
   "scores": {
-    "sumire": {
+    "glaucus": {
       "total": 339159.1543575638,
       "coverage": 1,
       "categories": {

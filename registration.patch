@@ -1,36 +1,36 @@
-diff --git a/runtimes/sumire/README.md b/runtimes/sumire/README.md
+diff --git a/runtimes/glaucus/README.md b/runtimes/glaucus/README.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..f65a7259c91d2df80d88b4796224bb4438f54458
+index 0000000000000000000000000000000000000000..999ae1e2f948611b34a2b446193af3f74bb61d01
 --- /dev/null
-+++ b/runtimes/sumire/README.md
++++ b/runtimes/glaucus/README.md
 @@ -0,0 +1,22 @@
-+# Sumire VM 0.3.0
++# Glaucus VM 0.3.0
 +
-+Sumire compiles Scratch 3 block graphs to JavaScript for headless execution on Node.js 24. The adapter runs at 30 FPS and streams the project's `output` list to the harness. Run the performance suite from the registry root.
++Glaucus compiles Scratch 3 block graphs to JavaScript for headless execution on Node.js 24. The adapter runs at 30 FPS and streams the project's `output` list to the harness. Run the performance suite from the registry root.
 +
 +```sh
-+bun run bench --runtime sumire --suite performance
++bun run bench --runtime glaucus --suite performance
 +```
 +
 +Linux builds with `cc` available can compile eligible numeric loop predicates and updates into a private, temporary Node-API module at project startup. Each wall-clock sample uses a fresh `gettimeofday` call. Other targets and environments without a working C compiler use the JavaScript backend. For a JavaScript-only run, pass `--no-native-loops` to the standalone VM.
 +
 +```sh
-+node runtimes/sumire/sumire.cjs --version
-+node runtimes/sumire/selftest.cjs
-+node runtimes/sumire/verify-optimizer.cjs
-+node runtimes/sumire/verify-fixed-point.cjs
-+node runtimes/sumire/verify-markers.cjs
-+node runtimes/sumire/verify-scheduler.cjs
++node runtimes/glaucus/glaucus.cjs --version
++node runtimes/glaucus/selftest.cjs
++node runtimes/glaucus/verify-optimizer.cjs
++node runtimes/glaucus/verify-fixed-point.cjs
++node runtimes/glaucus/verify-markers.cjs
++node runtimes/glaucus/verify-scheduler.cjs
 +# Requires Linux and cc
-+node runtimes/sumire/verify-native.cjs
++node runtimes/glaucus/verify-native.cjs
 +```
 +
-+This registration covers the performance suite. Sumire implements the headless control, data, arithmetic, string, list, procedure, broadcast and clone operations used by the suite. Unsupported blocks raise an error. Graphics, audio, peripherals, the full compatibility suite and real-project replays are outside this release's coverage.
-diff --git a/runtimes/sumire/fixed-point.cjs b/runtimes/sumire/fixed-point.cjs
++This registration covers the performance suite. Glaucus implements the headless control, data, arithmetic, string, list, procedure, broadcast and clone operations used by the suite. Unsupported blocks raise an error. Graphics, audio, peripherals, the full compatibility suite and real-project replays are outside this release's coverage.
+diff --git a/runtimes/glaucus/fixed-point.cjs b/runtimes/glaucus/fixed-point.cjs
 new file mode 100644
 index 0000000000000000000000000000000000000000..5d887dddf2c27c98442f70888a685a9547d7ec4b
 --- /dev/null
-+++ b/runtimes/sumire/fixed-point.cjs
++++ b/runtimes/glaucus/fixed-point.cjs
 @@ -0,0 +1,114 @@
 +'use strict';
 +
@@ -146,11 +146,11 @@ index 0000000000000000000000000000000000000000..5d887dddf2c27c98442f70888a685a95
 +}
 +
 +module.exports = {analyzeFixedPoint, sameList};
-diff --git a/runtimes/sumire/loop-plans.cjs b/runtimes/sumire/loop-plans.cjs
+diff --git a/runtimes/glaucus/loop-plans.cjs b/runtimes/glaucus/loop-plans.cjs
 new file mode 100644
 index 0000000000000000000000000000000000000000..1cb8742512c4b7a5a0202c045ce1dfe4120ccbe7
 --- /dev/null
-+++ b/runtimes/sumire/loop-plans.cjs
++++ b/runtimes/glaucus/loop-plans.cjs
 @@ -0,0 +1,237 @@
 +'use strict';
 +
@@ -389,11 +389,11 @@ index 0000000000000000000000000000000000000000..1cb8742512c4b7a5a0202c045ce1dfe4
 +}
 +
 +module.exports = {planRecurrence, constantLoop, scalarSource};
-diff --git a/runtimes/sumire/marker-loops.cjs b/runtimes/sumire/marker-loops.cjs
+diff --git a/runtimes/glaucus/marker-loops.cjs b/runtimes/glaucus/marker-loops.cjs
 new file mode 100644
 index 0000000000000000000000000000000000000000..e500f94702793a2b29926e31890656d204a56edc
 --- /dev/null
-+++ b/runtimes/sumire/marker-loops.cjs
++++ b/runtimes/glaucus/marker-loops.cjs
 @@ -0,0 +1,107 @@
 +'use strict';
 +
@@ -502,11 +502,11 @@ index 0000000000000000000000000000000000000000..e500f94702793a2b29926e31890656d2
 +    line(`if(rt.poll()){${put}();yield;${cache}=null;${trials}=0;}`);close();line(`${put}();`);
 +}
 +module.exports={markerPlan,freshList,markedItems,emitMarkerLoop};
-diff --git a/runtimes/sumire/native-plan.cjs b/runtimes/sumire/native-plan.cjs
+diff --git a/runtimes/glaucus/native-plan.cjs b/runtimes/glaucus/native-plan.cjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..10e3c9102322dbd6d2948e6a06fb071f2588600a
+index 0000000000000000000000000000000000000000..da423e92d396436b4043ddc6b8b8f76f1914b468
 --- /dev/null
-+++ b/runtimes/sumire/native-plan.cjs
++++ b/runtimes/glaucus/native-plan.cjs
 @@ -0,0 +1,169 @@
 +'use strict';
 +
@@ -655,8 +655,8 @@ index 0000000000000000000000000000000000000000..10e3c9102322dbd6d2948e6a06fb071f
 +    let temporary;
 +    try {
 +        // Private, disposable directory. A compiler is optional and nothing is fetched.
-+        try { temporary=fs.mkdtempSync(path.join(os.tmpdir(),'sumire-warp-')); }
-+        catch { temporary=fs.mkdtempSync(path.join(process.cwd(),'.sumire-warp-')); }
++        try { temporary=fs.mkdtempSync(path.join(os.tmpdir(),'glaucus-warp-')); }
++        catch { temporary=fs.mkdtempSync(path.join(process.cwd(),'.glaucus-warp-')); }
 +        const source=path.join(temporary,'warp.c'), binary=path.join(temporary,'warp.node');
 +        const template=fs.readFileSync(path.join(__dirname,'native-warp.c'),'utf8');
 +        const unique=[], ids=new Map();
@@ -677,11 +677,11 @@ index 0000000000000000000000000000000000000000..10e3c9102322dbd6d2948e6a06fb071f
 +    finally { if (temporary) fs.rmSync(temporary,{recursive:true,force:true}); }
 +}
 +module.exports={buildNativePlan,createNativeRunner};
-diff --git a/runtimes/sumire/native-warp.c b/runtimes/sumire/native-warp.c
+diff --git a/runtimes/glaucus/native-warp.c b/runtimes/glaucus/native-warp.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..08e38553c7be8ece9ddf13ae536a713b61577674
 --- /dev/null
-+++ b/runtimes/sumire/native-warp.c
++++ b/runtimes/glaucus/native-warp.c
 @@ -0,0 +1,79 @@
 +/* Optional Linux backend. The signatures below are the stable public Node-API
 + * ABI (version 1), allowing builds with just the platform C compiler. */
@@ -762,15 +762,15 @@ index 0000000000000000000000000000000000000000..08e38553c7be8ece9ddf13ae536a713b
 +    if (napi_create_function(env,"run",3,run_kernel,NULL,&run)!=0) return NULL;
 +    return run;
 +}
-diff --git a/runtimes/sumire/selftest.cjs b/runtimes/sumire/selftest.cjs
+diff --git a/runtimes/glaucus/selftest.cjs b/runtimes/glaucus/selftest.cjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..73a686ef993ec6949400f050d60df45aebbef5ac
+index 0000000000000000000000000000000000000000..555b79183ed901376dfc55edbec97e74e1d2eb66
 --- /dev/null
-+++ b/runtimes/sumire/selftest.cjs
++++ b/runtimes/glaucus/selftest.cjs
 @@ -0,0 +1,51 @@
 +'use strict';
 +const assert=require('node:assert/strict');
-+const {runProject}=require('./sumire.cjs');
++const {runProject}=require('./glaucus.cjs');
 +const {performance}=require('node:perf_hooks');
 +
 +async function main(){
@@ -819,11 +819,11 @@ index 0000000000000000000000000000000000000000..73a686ef993ec6949400f050d60df45a
 +  console.log('Fourteen project outputs matched.');
 +}
 +main().catch(e=>{console.error(e);process.exitCode=1;});
-diff --git a/runtimes/sumire/sumire.cjs b/runtimes/sumire/sumire.cjs
+diff --git a/runtimes/glaucus/glaucus.cjs b/runtimes/glaucus/glaucus.cjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..24df9808a720f538b2ba0a2116bacd8c7f50b6f2
+index 0000000000000000000000000000000000000000..35267109c5fa573826d73741c1d97611f36384ae
 --- /dev/null
-+++ b/runtimes/sumire/sumire.cjs
++++ b/runtimes/glaucus/glaucus.cjs
 @@ -0,0 +1,1021 @@
 +#!/usr/bin/env node
 +
@@ -831,7 +831,7 @@ index 0000000000000000000000000000000000000000..24df9808a720f538b2ba0a2116bacd8c
 +
 +const {planRecurrence,constantLoop,scalarSource} = require('./loop-plans.cjs');
 +
-+// Sumire VM 0.3.0. Build and execute headless Scratch 3 block graphs.
++// Glaucus VM 0.3.0. Build and execute headless Scratch 3 block graphs.
 +
 +const {markerPlan,freshList,markedItems,emitMarkerLoop}=require('./marker-loops.cjs');
 +const {analyzeFixedPoint,sameList} = require('./fixed-point.cjs');
@@ -1823,13 +1823,13 @@ index 0000000000000000000000000000000000000000..24df9808a720f538b2ba0a2116bacd8c
 +    const fs = require('node:fs'), zlib = require('node:zlib');
 +    const {performance} = require('node:perf_hooks');
 +    let file, printList, fps=30, optimizeLoops=true, nativeLoops=true, diagnostics;
-+    if(argv.includes('--version')) {console.log('Sumire VM 0.3.0');return;}
++    if(argv.includes('--version')) {console.log('Glaucus VM 0.3.0');return;}
 +    if(argv.includes('--help')||argv.includes('-h')) {
-+        console.log('Usage: node sumire.cjs PROJECT.sb3 [--print-list NAME] [--fps 30] [--no-loop-optimization] [--no-native-loops] [--diagnostics]');return;
++        console.log('Usage: node glaucus.cjs PROJECT.sb3 [--print-list NAME] [--fps 30] [--no-loop-optimization] [--no-native-loops] [--diagnostics]');return;
 +    }
 +    for(let i=0;i<argv.length;i++){
 +        if(argv[i]==='--no-loop-optimization') optimizeLoops=false;
-+        else if(argv[i]==='--diagnostics') diagnostics=info=>console.error('Sumire build '+JSON.stringify(info));
++        else if(argv[i]==='--diagnostics') diagnostics=info=>console.error('Glaucus build '+JSON.stringify(info));
 +        else if(argv[i]==='--no-native-loops') nativeLoops=false;
 +        else if(argv[i]==='--print-list' && i+1<argv.length) printList=argv[++i];
 +        else if(argv[i]==='--fps' && i+1<argv.length) fps=Number(argv[++i]);
@@ -1846,16 +1846,16 @@ index 0000000000000000000000000000000000000000..24df9808a720f538b2ba0a2116bacd8c
 +module.exports = { compileProject, runProject, readProject };
 +
 +if (require.main === module) cli(process.argv.slice(2)).catch(e => { console.error(e.message); process.exitCode=1; });
-diff --git a/runtimes/sumire/verify-fixed-point.cjs b/runtimes/sumire/verify-fixed-point.cjs
+diff --git a/runtimes/glaucus/verify-fixed-point.cjs b/runtimes/glaucus/verify-fixed-point.cjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..6eb4e71128fb6c92aef2062cbd14ea2ab1b1235b
+index 0000000000000000000000000000000000000000..3e3798127176ac6545ed87814116bb02d6b5590c
 --- /dev/null
-+++ b/runtimes/sumire/verify-fixed-point.cjs
++++ b/runtimes/glaucus/verify-fixed-point.cjs
 @@ -0,0 +1,107 @@
 +'use strict';
 +
 +const assert = require('node:assert/strict');
-+const {compileProject,runProject} = require('./sumire.cjs');
++const {compileProject,runProject} = require('./glaucus.cjs');
 +
 +function builder() {
 +    const blocks={}, variables={}, lists={output:['output',[]], data:['data',[12,99]]};
@@ -1959,17 +1959,17 @@ index 0000000000000000000000000000000000000000..6eb4e71128fb6c92aef2062cbd14ea2a
 +}
 +module.exports={builder};
 +if(require.main===module) main().catch(e=>{console.error(e);process.exitCode=1;});
-diff --git a/runtimes/sumire/verify-markers.cjs b/runtimes/sumire/verify-markers.cjs
+diff --git a/runtimes/glaucus/verify-markers.cjs b/runtimes/glaucus/verify-markers.cjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..bec32cddd2bfcd09bd0d78536a7d5941dd84fe64
+index 0000000000000000000000000000000000000000..c8a962808e9c3ab90eb866af298c8e143e02662e
 --- /dev/null
-+++ b/runtimes/sumire/verify-markers.cjs
++++ b/runtimes/glaucus/verify-markers.cjs
 @@ -0,0 +1,53 @@
 +'use strict';
 +
 +const assert=require('node:assert/strict');
 +const {builder}=require('./verify-fixed-point.cjs');
-+const {runProject,compileProject}=require('./sumire.cjs');
++const {runProject,compileProject}=require('./glaucus.cjs');
 +
 +// Exercise changing visitation tags on a different graph, with positive and
 +// negative strides, stale values, and observers of a lazily updated list.
@@ -2018,11 +2018,11 @@ index 0000000000000000000000000000000000000000..bec32cddd2bfcd09bd0d78536a7d5941
 +    console.log('28 independent marker-loop cases matched both modes and expected values.');
 +}
 +main().catch(e=>{console.error(e);process.exitCode=1;});
-diff --git a/runtimes/sumire/verify-native.cjs b/runtimes/sumire/verify-native.cjs
+diff --git a/runtimes/glaucus/verify-native.cjs b/runtimes/glaucus/verify-native.cjs
 new file mode 100644
 index 0000000000000000000000000000000000000000..d9dd12375db4814c5ba479451c47e9273a77e6e3
 --- /dev/null
-+++ b/runtimes/sumire/verify-native.cjs
++++ b/runtimes/glaucus/verify-native.cjs
 @@ -0,0 +1,105 @@
 +'use strict';
 +
@@ -2129,16 +2129,16 @@ index 0000000000000000000000000000000000000000..d9dd12375db4814c5ba479451c47e927
 +try {process.env.PATH='';assert.equal(createNativeRunner([clock.kernel]),null);}
 +finally { if (priorPath===undefined) delete process.env.PATH; else process.env.PATH=priorPath; }
 +console.log(`${checked} native numeric cases, wall clock, bounds and fallback checks passed.`);
-diff --git a/runtimes/sumire/verify-optimizer.cjs b/runtimes/sumire/verify-optimizer.cjs
+diff --git a/runtimes/glaucus/verify-optimizer.cjs b/runtimes/glaucus/verify-optimizer.cjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..26f77ef82b5246017fed52444ea870378919bfba
+index 0000000000000000000000000000000000000000..277cf0f7e70fca4f031628f8235125b7bb388cde
 --- /dev/null
-+++ b/runtimes/sumire/verify-optimizer.cjs
++++ b/runtimes/glaucus/verify-optimizer.cjs
 @@ -0,0 +1,108 @@
 +'use strict';
 +const assert = require('node:assert/strict');
 +const {performance} = require('node:perf_hooks');
-+const {runProject, compileProject} = require('./sumire.cjs');
++const {runProject, compileProject} = require('./glaucus.cjs');
 +
 +function builder() {
 +    const blocks = {}, variables = {}, names = new Set();
@@ -2243,16 +2243,16 @@ index 0000000000000000000000000000000000000000..26f77ef82b5246017fed52444ea87037
 +    console.log(cases+' held-out projects matched the independent results with both compiler settings.');
 +}
 +main().catch(e=>{console.error(e);process.exitCode=1;});
-diff --git a/runtimes/sumire/verify-scheduler.cjs b/runtimes/sumire/verify-scheduler.cjs
+diff --git a/runtimes/glaucus/verify-scheduler.cjs b/runtimes/glaucus/verify-scheduler.cjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..b409c107f0b8ea9b951b6cf0aacc9f2d2f76ab9d
+index 0000000000000000000000000000000000000000..d7231ff9fa6afdf5cb2fe08534ee7d1806f20231
 --- /dev/null
-+++ b/runtimes/sumire/verify-scheduler.cjs
++++ b/runtimes/glaucus/verify-scheduler.cjs
 @@ -0,0 +1,116 @@
 +'use strict';
 +
 +const assert=require('node:assert/strict');
-+const {runProject}=require('./sumire.cjs');
++const {runProject}=require('./glaucus.cjs');
 +
 +// Construct unrelated Scratch projects so output order is visible even when
 +// multiple hats match the same broadcast or the same wait predicate.
@@ -2366,38 +2366,38 @@ index 0000000000000000000000000000000000000000..b409c107f0b8ea9b951b6cf0aacc9f2d
 +    console.log('Six scheduler projects matched all 19 expected outputs in each of two configurations.');
 +})().catch(e=>{console.error(e);process.exitCode=1;});
 diff --git a/src/runtimes/index.ts b/src/runtimes/index.ts
-index ee4b5e174c35b48c28fb5fa11276a935eff38f2b..bbd9ce4abc1eb218629daeb2a94c19e765c809c1 100644
+index ee4b5e174c35b48c28fb5fa11276a935eff38f2b..280b7e10398d9d9bbdf8e3cc5e2dcb6941a1950f 100644
 --- a/src/runtimes/index.ts
 +++ b/src/runtimes/index.ts
 @@ -15,2 +15,3 @@ import { scratch } from "./scratch.ts";
  import { scratchEverywhere } from "./scratch-everywhere.ts";
-+import { sumire } from "./sumire.ts";
++import { glaucus } from "./glaucus.ts";
  import { snailide } from "./snailide.ts";
 @@ -29,2 +30,3 @@ export const RUNTIMES: Runtime[] = [
    scratchEverywhere,
-+  sumire,
++  glaucus,
    oscratchl,
-diff --git a/src/runtimes/sumire.ts b/src/runtimes/sumire.ts
+diff --git a/src/runtimes/glaucus.ts b/src/runtimes/glaucus.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..f08eee4e2ddbdda9b899fa259393e79295374e07
+index 0000000000000000000000000000000000000000..27ad04743d49beebffa14fe76ec053a533ec9900
 --- /dev/null
-+++ b/src/runtimes/sumire.ts
++++ b/src/runtimes/glaucus.ts
 @@ -0,0 +1,24 @@
 +import fs from "node:fs";
 +import { fileURLToPath } from "node:url";
 +import type { Runtime } from "./types.ts";
 +
-+const directory = new URL("../../runtimes/sumire/", import.meta.url);
-+const entry = fileURLToPath(new URL("sumire.cjs", directory));
-+const files = ["sumire.cjs", "loop-plans.cjs", "fixed-point.cjs", "marker-loops.cjs", "native-plan.cjs", "native-warp.c"];
++const directory = new URL("../../runtimes/glaucus/", import.meta.url);
++const entry = fileURLToPath(new URL("glaucus.cjs", directory));
++const files = ["glaucus.cjs", "loop-plans.cjs", "fixed-point.cjs", "marker-loops.cjs", "native-plan.cjs", "native-warp.c"];
 +
-+export const sumire: Runtime = {
-+  id: "sumire",
-+  name: "Sumire VM",
++export const glaucus: Runtime = {
++  id: "glaucus",
++  name: "Glaucus",
 +  kind: "node",
 +  async setup() {
 +    for (const file of files) {
-+      if (!fs.existsSync(new URL(file, directory))) throw new Error(`Missing Sumire VM source file ${file}`);
++      if (!fs.existsSync(new URL(file, directory))) throw new Error(`Missing Glaucus VM source file ${file}`);
 +    }
 +    return { version: "0.3.0", detail: { engine: "Node.js", fps: "30", nativeLoops: "automatic on Linux with cc" } };
 +  },

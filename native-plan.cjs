@@ -145,8 +145,8 @@ function createNativeRunner(specs) {
     let temporary;
     try {
         // Private, disposable directory. A compiler is optional and nothing is fetched.
-        try { temporary=fs.mkdtempSync(path.join(os.tmpdir(),'sumire-warp-')); }
-        catch { temporary=fs.mkdtempSync(path.join(process.cwd(),'.sumire-warp-')); }
+        try { temporary=fs.mkdtempSync(path.join(os.tmpdir(),'glaucus-warp-')); }
+        catch { temporary=fs.mkdtempSync(path.join(process.cwd(),'.glaucus-warp-')); }
         const source=path.join(temporary,'warp.c'), binary=path.join(temporary,'warp.node');
         const template=fs.readFileSync(path.join(__dirname,'native-warp.c'),'utf8');
         const unique=[], ids=new Map();

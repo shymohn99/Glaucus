@@ -25,11 +25,11 @@ const median=xs=>{
     const values=xs.slice().sort((a,b)=>a-b), i=Math.floor(values.length/2);
     return values.length%2?values[i]:(values[i-1]+values[i])/2;
 };
-const runtimes={sumire:'sumire.cjs',initial:'versions/initial.cjs',indexed:'versions/indexed.cjs'};
+const runtimes={glaucus:'glaucus.cjs',initial:'versions/initial.cjs',indexed:'versions/indexed.cjs'};
 function measure(label){
     const isXyo=label==='xyo';
     const command=isXyo?xyo:process.execPath;
-    const parameters=isXyo?['run',suite]:[join(root,runtimes[label]),suite,...(label==='sumire'?['--diagnostics']:[])];
+    const parameters=isXyo?['run',suite]:[join(root,runtimes[label]),suite,...(label==='glaucus'?['--diagnostics']:[])];
     const start=performance.now();
     const result=spawnSync(command,[...parameters,'--print-list','output','--fps','30'],{
         encoding:'utf8',timeout:600000,maxBuffer:8*1024*1024,
@@ -49,17 +49,17 @@ function measure(label){
         samples[id]={total_ms:+ms,ops:+ops,ops_per_ms:+rate,best_ops_per_ms:+peak,checksum};
     }
     if(Object.keys(samples).length!==BENCHMARKS.length||BENCHMARKS.some(b=>!Object.hasOwn(samples,b.id))) throw Error('Incomplete benchmark coverage');
-    const info=label==='sumire'?JSON.parse(result.stderr.match(/^Sumire build (.+)$/m)?.[1]??'null'):null;
-    if(label==='sumire'&&!info)throw Error('Missing compiler diagnostics.');
+    const info=label==='glaucus'?JSON.parse(result.stderr.match(/^Glaucus build (.+)$/m)?.[1]??'null'):null;
+    if(label==='glaucus'&&!info)throw Error('Missing compiler diagnostics.');
     return {...(info?{build:info}:{}),seconds:(performance.now()-start)/1000,samples};
 }
-const labels=['sumire',...(history?['initial','indexed']:[]),...(xyo?['xyo']:[])];
+const labels=['glaucus',...(history?['initial','indexed']:[]),...(xyo?['xyo']:[])];
 const affinity=platform()==='linux'?readFileSync('/proc/self/status','utf8').match(/^Cpus_allowed_list:\s*(.+)$/m)?.[1]:null;
 const setup={
     score_kind:'Performance suite only, no real-project replays',score_version:SCORE_VERSION,
     platform:platform(),arch:arch(),cpu:cpus()[0]?.model,node:process.version,affinity:affinity??null,fps:30,
-    project_sha256:hash(suite),runtime_sha256:hash(join(root,'sumire.cjs')),
-    runtime_sources:Object.fromEntries(['sumire.cjs','loop-plans.cjs','marker-loops.cjs','fixed-point.cjs','native-plan.cjs','native-warp.c'].map(p=>[p,hash(join(root,p))])),
+    project_sha256:hash(suite),runtime_sha256:hash(join(root,'glaucus.cjs')),
+    runtime_sources:Object.fromEntries(['glaucus.cjs','loop-plans.cjs','marker-loops.cjs','fixed-point.cjs','native-plan.cjs','native-warp.c'].map(p=>[p,hash(join(root,p))])),
     scoring_sha256:hash(join(root,'official','scoring.ts')),categories_sha256:hash(join(root,'official','benchmarks.ts')),
     compiler:spawnSync('cc',['--version'],{encoding:'utf8'}).stdout?.split('\n')[0]??null,
     xyo_sha256:xyo?hash(xyo):null,xyo_mode:xyo?'hotspot':null,labels,repetitions:runs

@@ -2,7 +2,7 @@
 
 const assert=require('node:assert/strict');
 const {builder}=require('./verify-fixed-point.cjs');
-const {runProject,compileProject}=require('./sumire.cjs');
+const {runProject,compileProject}=require('./glaucus.cjs');
 
 // Exercise changing visitation tags on a different graph, with positive and
 // negative strides, stale values, and observers of a lazily updated list.

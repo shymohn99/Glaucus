@@ -1,7 +1,7 @@
 'use strict';
 
 const assert=require('node:assert/strict');
-const {runProject}=require('./sumire.cjs');
+const {runProject}=require('./glaucus.cjs');
 
 // Construct unrelated Scratch projects so output order is visible even when
 // multiple hats match the same broadcast or the same wait predicate.

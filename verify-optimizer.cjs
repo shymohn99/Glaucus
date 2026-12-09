@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const {performance} = require('node:perf_hooks');
-const {runProject, compileProject} = require('./sumire.cjs');
+const {runProject, compileProject} = require('./glaucus.cjs');
 
 function builder() {
     const blocks = {}, variables = {}, names = new Set();

@@ -4,7 +4,7 @@
 
 const {planRecurrence,constantLoop,scalarSource} = require('./loop-plans.cjs');
 
-// Sumire VM 0.2.0. Build and execute headless Scratch 3 block graphs.
+// Glaucus VM 0.2.0. Build and execute headless Scratch 3 block graphs.
 
 function primitives() {
     const day = 86400000;
@@ -668,9 +668,9 @@ async function cli(argv) {
     const fs = require('node:fs'), zlib = require('node:zlib');
     const {performance} = require('node:perf_hooks');
     let file, printList, fps=30, optimizeLoops=true;
-    if(argv.includes('--version')) {console.log('Sumire VM 0.2.0');return;}
+    if(argv.includes('--version')) {console.log('Glaucus VM 0.2.0');return;}
     if(argv.includes('--help')||argv.includes('-h')) {
-        console.log('Usage: node sumire.cjs PROJECT.sb3 [--print-list NAME] [--fps 30] [--no-loop-optimization]');return;
+        console.log('Usage: node glaucus.cjs PROJECT.sb3 [--print-list NAME] [--fps 30] [--no-loop-optimization]');return;
     }
     for(let i=0;i<argv.length;i++){
         if(argv[i]==='--no-loop-optimization') optimizeLoops=false;

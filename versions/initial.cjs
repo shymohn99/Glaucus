@@ -4,7 +4,7 @@
 
 
 
-// Sumire VM, initial version. Build and execute headless Scratch 3 block graphs.
+// Glaucus VM, initial version. Build and execute headless Scratch 3 block graphs.
 
 function primitives() {
     const day = 86400000;
@@ -410,7 +410,7 @@ async function cli(argv) {
     const {performance} = require('node:perf_hooks');
     let file, printList, fps=30;
     if(argv.includes('--help')||argv.includes('-h')) {
-        console.log('Usage: node sumire.cjs PROJECT.sb3 [--print-list NAME] [--fps 30]');return;
+        console.log('Usage: node glaucus.cjs PROJECT.sb3 [--print-list NAME] [--fps 30]');return;
     }
     for(let i=0;i<argv.length;i++){
         if(argv[i]==='--print-list' && i+1<argv.length) printList=argv[++i];

@@ -4,7 +4,7 @@
 
 const {planRecurrence,constantLoop,scalarSource} = require('./loop-plans.cjs');
 
-// Sumire VM 0.3.0. Build and execute headless Scratch 3 block graphs.
+// Glaucus VM 0.3.0. Build and execute headless Scratch 3 block graphs.
 
 const {markerPlan,freshList,markedItems,emitMarkerLoop}=require('./marker-loops.cjs');
 const {analyzeFixedPoint,sameList} = require('./fixed-point.cjs');
@@ -996,13 +996,13 @@ async function cli(argv) {
     const fs = require('node:fs'), zlib = require('node:zlib');
     const {performance} = require('node:perf_hooks');
     let file, printList, fps=30, optimizeLoops=true, nativeLoops=true, diagnostics;
-    if(argv.includes('--version')) {console.log('Sumire VM 0.3.0');return;}
+    if(argv.includes('--version')) {console.log('Glaucus VM 0.3.0');return;}
     if(argv.includes('--help')||argv.includes('-h')) {
-        console.log('Usage: node sumire.cjs PROJECT.sb3 [--print-list NAME] [--fps 30] [--no-loop-optimization] [--no-native-loops] [--diagnostics]');return;
+        console.log('Usage: node glaucus.cjs PROJECT.sb3 [--print-list NAME] [--fps 30] [--no-loop-optimization] [--no-native-loops] [--diagnostics]');return;
     }
     for(let i=0;i<argv.length;i++){
         if(argv[i]==='--no-loop-optimization') optimizeLoops=false;
-        else if(argv[i]==='--diagnostics') diagnostics=info=>console.error('Sumire build '+JSON.stringify(info));
+        else if(argv[i]==='--diagnostics') diagnostics=info=>console.error('Glaucus build '+JSON.stringify(info));
         else if(argv[i]==='--no-native-loops') nativeLoops=false;
         else if(argv[i]==='--print-list' && i+1<argv.length) printList=argv[++i];
         else if(argv[i]==='--fps' && i+1<argv.length) fps=Number(argv[++i]);
